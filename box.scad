@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// Blumentopf für den ESP32 D1 mini mit Sitz und Rastnasen für den Deckel
-// Ursprung: Mitte der Unterseite, USB-Seite zeigt nach +y
+// Flower pot for the ESP32 D1 mini with seat and snap-fit noses for the lid
+// Origin: center of the underside, USB side points toward +y
 
 include <defines.scad>
 use <fonts/Space_Mono/SpaceMono-Bold.ttf>
@@ -15,41 +15,41 @@ module box() {
                 pot_outer();
                 pot_cavity();
             }
-            // Material um die USB-Nische
+            // Material around the USB niche
             intersection() {
                 pot_outer();
                 usb_shape(d_usb_plug + 2*a_wall_thick, y_usb_inner, true);
             }
             esp_holder();
 
-            // Rastnasen für den Deckel
+            // Snap-fit noses for the lid
             for (s = [-1, 1])
                 translate([0, s*r_pot_seat, z_lid_seat + h_lid/2])
                     rotate([0, 90, 0]) cylinder(d = d_lid_nose, h = l_lid_nose, center = true);
         }
 
-        // Nische für den USB-Stecker von außen
+        // Niche for the USB plug from the outside
         usb_shape(d_usb_plug, y_usb_face);
 
-        // USB-Öffnung
+        // USB opening
         translate([0, (y_usb_inner + y_usb_face)/2, z_usb]) rotate([90, 0, 0])
             linear_extrude(height = a_usb_wall + 2*epsilon, center = true)
                 usb_profile(h_usb);
 
-        // Drückloch mit Fase
+        // Push-out hole with chamfer
         translate([0, y_press_hole, -epsilon]) {
             cylinder(d = d_press_hole, h = a_wall_thick + 2*epsilon);
             cylinder(d1 = d_press_hole + 2*c_pot, d2 = d_press_hole, h = c_pot);
         }
 
-        // Logo auf der Unterseite
+        // Logo on the underside
         rotate([0, 0, 180]) mirror([1, 0, 0]) translate([0, -d_pot_bottom/6, -epsilon])
             linear_extrude(height = a_logo_depth + epsilon)
                 text(txt_logo, font = "Space Mono:style=Bold", size = h_logo, valign = "center", halign = "center");
     }
 }
 
-// Außenform: Kegel, 45°-Ansatz und Rand, Fasen oben und unten
+// Outer shape: cone, 45° transition and rim, chamfers at top and bottom
 module pot_outer() {
     rotate_extrude($fn = fn_pot)
         polygon([
@@ -64,7 +64,7 @@ module pot_outer() {
         ]);
 }
 
-// Innenraum: folgt dem Kegel, oben der Sitz für den Deckel
+// Cavity: follows the cone, with the lid seat at the top
 module pot_cavity() {
     r_top = r_pot_body - a_wall_thick;
     z_seat = z_lid_seat;
@@ -81,14 +81,14 @@ module pot_cavity() {
         ]);
 }
 
-// Langloch in der xy-Ebene, Gesamthöhe d, Mitte im Ursprung
+// Slot in the xy plane, total height d, centered on the origin
 module usb_profile(d) {
     hull()
         for (x = [-1, 1])
             translate([x*(w_usb - h_usb)/2, 0]) circle(d = d);
 }
 
-// Dünne Scheibe des Steckerprofils bei y, optional bis zur Unterseite verlängert
+// Thin slice of the plug profile at y, optionally extended down to the underside
 module usb_slice(d, y, dz = 0, to_floor = false) {
     translate([0, y, z_usb + dz]) rotate([90, 0, 0])
         linear_extrude(height = epsilon, center = true) {
@@ -99,7 +99,7 @@ module usb_slice(d, y, dz = 0, to_floor = false) {
         }
 }
 
-// Vertikale Rückwand bei y_back, nach außen waagerechter Boden und Decke mit 45°
+// Vertical back wall at y_back, toward the outside a horizontal floor and a 45° ceiling
 module usb_shape(d, y_back, to_floor = false) {
     y_out = r_pot_rim + 1;
     hull() {
@@ -109,7 +109,7 @@ module usb_shape(d, y_back, to_floor = false) {
     }
 }
 
-// Halter für die Platine, die USB-Kante liegt an der Innenwand der Nische
+// Holder for the board, the USB edge rests against the inner wall of the niche
 module esp_holder() {
     h = h_esp_air + h_esp + h_usb/2;
     l = l_esp_holder;
@@ -119,19 +119,19 @@ module esp_holder() {
         union() {
             difference() {
                 cube([w_esp_holder, l, h], center = true);
-                // Raum unter der Platine
+                // Space below the board
                 translate([0, a_wall_thick/2 + epsilon, 0])
                     cube([w_esp - a_esp_overlap, l_esp, h + epsilon], center = true);
-                // Raum für die Platine und darüber
+                // Space for the board and above it
                 translate([0, a_wall_thick/2 + epsilon, h - h_usb/2 - h_esp])
                     cube([w_esp, l_esp, h + epsilon], center = true);
             }
-            // Klemmung für die Platine
+            // Clamp for the board
             for (i = [0:3])
                 translate([0, -l_esp/2 + a_wall_thick/2, h/2 - h_usb/2 + a_esp_clamp/2 + i*a_esp_clamp/2])
                     rotate([0, 90, 0]) cylinder(d = a_esp_clamp, h = w_esp, center = true);
         }
-        // Mittelteil entfernen, nur die Eckstücke bleiben
+        // Remove the center section, only the corner pieces remain
         cube([w_esp - 2*l_esp_clamp, l + epsilon, h + epsilon], center = true);
     }
 }

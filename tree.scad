@@ -1,18 +1,18 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// Grüner Baum als ein Druckteil und transluzente Lichtkanäle
-// Koordinaten: Ursprung Mitte der Deckelunterseite, vor der Drehung um a_tree_rot
-// light_channel(): Ast zeigt nach +x
-// tree(): eine Säulenecke zeigt nach +x, die Äste liegen bei 180/N_corners + i*360/N_corners
+// Green tree as a single printed part and translucent light channels
+// Coordinates: origin at the center of the underside of the lid, before rotating by a_tree_rot
+// light_channel(): branch points toward +x
+// tree(): one column corner points toward +x, the branches are at 180/N_corners + i*360/N_corners
 
 include <defines.scad>
 
-tier_overlap = 0.35;    // Anteil, um den sich die Ebenen überlappen
-r_tree_tip = x_tree_in + a_wall_thick + 2;  // Radius der Silhouette an der Spitze
+tier_overlap = 0.35;    // Fraction by which the tiers overlap
+r_tree_tip = x_tree_in + a_wall_thick + 2;  // Radius of the silhouette at the top
 
-// Hohlkehle: Kreis tangential an beide Schenkel, x_t = Tangentenpunkt in Astrichtung
+// Fillet: circle tangent to both legs, x_t = tangent point along the branch direction
 fillet_alpha = 180/N_corners;
-fillet_grow = 0.45;     // Anteil, um den die Kehle nach unten in Richtung Astspitze wächst
+fillet_grow = 0.45;     // Fraction by which the fillet grows downward toward the branch tip
 x_fillet_top = min((r_column + 0.3 + a_wall_thick - y_leg_out) / (1 - sin(fillet_alpha)) * cos(fillet_alpha),
                    r_tree_tip - 1);
 x_fillet_bottom = x_fillet_top + fillet_grow*(d_tree/2 - a_wall_thin - x_fillet_top);
@@ -20,15 +20,15 @@ function fillet_center(x_t) = x_t / cos(fillet_alpha);
 function fillet_radius(x_t) = fillet_center(x_t)*sin(fillet_alpha) - y_leg_out;
 function fillet_chord(x_t) = x_t*cos(fillet_alpha) + y_leg_out*sin(fillet_alpha);
 
-// Kontur der Spitze: Deckplatte um Rand und Spiel verkleinert
+// Topper contour: top plate reduced by rim and clearance
 x_fillet_plate = x_fillet_top + (x_fillet_bottom - x_fillet_top)/(z_tree_top - z_tree_bottom + 2);
 a_topper_inset = a_wall_thin + a_topper_gap;
 x_topper_face = a_column + h_strip + a_wall_thick - a_topper_inset;
 y_topper_corner = fillet_center(x_fillet_plate)*sin(fillet_alpha)
     - sqrt(pow(fillet_radius(x_fillet_plate) + a_topper_inset, 2) - pow(x_topper_face - x_fillet_plate, 2));
-r_topper = sqrt(pow(x_topper_face, 2) + pow(y_topper_corner, 2));   // größter Radius des Fußes
+r_topper = sqrt(pow(x_topper_face, 2) + pow(y_topper_corner, 2));   // Largest radius of the base
 
-// Silhouette in der Astebene: x = Abstand zur Achse, y = Höhe
+// Silhouette in the branch plane: x = distance from the axis, y = height
 module tree_silhouette() {
     $fn = 24;
     r_out = d_tree/2 - a_wall_thin;
@@ -37,28 +37,28 @@ module tree_silhouette() {
     h_tier = h_total / (N_tiers - (N_tiers - 1)*tier_overlap);
     z_min = z_tree_bottom + a_wall_thin;
 
-    // Täler runden
+    // Round the valleys
     offset(r = -r_tree_round) offset(delta = r_tree_round)
     union() {
         for (i = [0 : N_tiers - 1]) {
             z_b = z_min + i*h_tier*(1 - tier_overlap);
-            // Jede Reihe läuft nach oben bis zur Spitze zusammen, das ergibt tiefe Stufen
+            // Each tier tapers upward to the top, which creates deep steps
             r_b = r_tip + (r_out - r_tip)*pow((N_tiers - i)/N_tiers, 0.8);
             x_c = r_b - r_tree_round;
             z_c = z_b + r_tree_round;
-            // Berührpunkt der 45°-Unterseite an der gerundeten Astspitze
+            // Contact point of the 45° underside on the rounded branch tip
             x_45 = x_c + r_tree_round*cos(45);
             z_45 = z_c - r_tree_round*sin(45);
-            // Die Oberseite läuft höchstens unter 45° nach innen, das hält auch die Decke im Lichtkanal druckbar
+            // The top face runs inward at no more than 45°, which also keeps the light channel ceiling printable
             r_t = max(r_tip, r_b - (h_tier - 2*r_tree_round));
 
-            // Unter der Baumunterkante wird die 45°-Fläche abgeschnitten
+            // The 45° face is cut off below the bottom edge of the tree
             intersection() {
                 hull() {
                     translate([x_c, z_c]) circle(r = r_tree_round);
                     translate([r_t - r_tree_round, z_b + h_tier - r_tree_round]) circle(r = r_tree_round);
                     translate([-20, z_b]) square([1, h_tier]);
-                    // Höhere Reihen: Unterseite läuft unter 45° nach innen und unten
+                    // Higher tiers: the underside runs inward and downward at 45°
                     if (i > 0) translate([-19, z_45 - (x_45 + 19)]) square(epsilon);
                 }
                 translate([-30, z_min]) square([d_tree + 30, 2*z_tree_top]);
@@ -67,7 +67,7 @@ module tree_silhouette() {
     }
 }
 
-// Außenkontur des Lichtkanals inklusive Kappe
+// Outer contour of the light channel including the cap
 module light_channel_outer() {
     intersection() {
         offset(r = a_wall_thin, $fn = 24) tree_silhouette();
@@ -75,21 +75,21 @@ module light_channel_outer() {
     }
 }
 
-// 2D-Profil quer zur y-Achse symmetrisch extrudieren
+// Extrude a 2D profile symmetrically along the y axis
 module y_slab(y_half) {
     rotate([90, 0, 0]) linear_extrude(height = 2*y_half, center = true) children();
 }
 
-// U-Profil, zur Säule offen, mit bündiger Kappe
+// U-profile, open toward the column, with a flush cap
 module light_channel() {
-    x_cap = x_tree_in + a_wall_thick + a_glue_gap;  // Kappe beginnt hinter den Stegen
-    z_cut = z_top - a_glue_gap;                     // Unterkante der Aussparung für die Deckplatte
+    x_cap = x_tree_in + a_wall_thick + a_glue_gap;  // Cap starts behind the webs
+    z_cut = z_top - a_glue_gap;                     // Bottom edge of the cutout for the top plate
     dx = x_cap - x_tree_in + 1;
 
     difference() {
         union() {
             y_slab(y_light_outer) light_channel_outer();
-            // Kappe um die Silhouette
+            // Cap around the silhouette
             y_slab(y_leg_out) difference() {
                 light_channel_outer();
                 tree_silhouette();
@@ -97,23 +97,23 @@ module light_channel() {
             }
         }
 
-        // Hohlraum, unten bleibt eine dünne Wand stehen
+        // Cavity, a thin wall remains at the bottom
         y_slab(y_light_inner) intersection() {
             tree_silhouette();
             translate([-d_tree, z_channel_bottom + a_wall_thin]) square([3*d_tree, 2*z_tree_top]);
         }
 
-        // Aussparung für die Deckplatte mit 45°-Schräge
+        // Cutout for the top plate with a 45° slope
         y_slab(y_leg_out + 1)
             polygon([[x_cap - dx, z_cut - dx], [x_cap, z_cut], [x_cap, z_tree_top + 1], [x_cap - dx, z_tree_top + 1]]);
 
-        // Unten bündig auf dem Baumboden
+        // Flush on the tree floor at the bottom
         translate([0, -y_leg_out - 1, z_tree_bottom - 1])
             cube([d_tree, 2*(y_leg_out + 1), z_channel_bottom - z_tree_bottom + 1]);
     }
 }
 
-// Ein Schenkel in der Astebene, liegt auf der -y-Seite des Astes
+// One leg in the branch plane, on the -y side of the branch
 module tree_leg() {
     y_mid = (y_leg_in + y_leg_out)/2;
 
@@ -124,7 +124,7 @@ module tree_leg() {
         }
 }
 
-// Schräger Kegel der Hohlkehle, oben klein und unten groß, dr vergrößert den Radius
+// Oblique fillet cone, small at the top and large at the bottom, dr increases the radius
 module fillet_cone(dr = 0) {
     $fn = fn_fillet;
     hull() {
@@ -135,7 +135,7 @@ module fillet_cone(dr = 0) {
     }
 }
 
-// Freiraum für Säule und LED-Streifen über die ganze Höhe
+// Clearance for column and LED strips over the full height
 module tree_clearance() {
     translate([0, 0, z_tree_bottom - 2]) linear_extrude(height = z_tree_top - z_tree_bottom + 4)
         union() {
@@ -146,7 +146,7 @@ module tree_clearance() {
         }
 }
 
-// Bereich zwischen den Schenkeln, auf der zur Säule zeigenden Seite des Kehlenkreises
+// Area between the legs, on the column-facing side of the fillet circle
 module fillet_sector() {
     intersection() {
         translate([0, 0, z_tree_bottom - 1]) linear_extrude(height = z_tree_top - z_tree_bottom + 2)
@@ -163,7 +163,7 @@ module fillet_sector() {
     }
 }
 
-// Geschlossener Boden, Zungen über die volle Astbreite greifen in die Stammnuten
+// Closed floor, tongues across the full branch width engage the trunk grooves
 module tree_floor() {
     intersection() {
         translate([-d_tree, -d_tree, z_tree_bottom])
@@ -184,7 +184,7 @@ module tree_floor() {
     }
 }
 
-// Konkav gebogene Wand zwischen den beiden Schenkeln, wird nach unten breiter
+// Concave curved wall between the two legs, widening toward the bottom
 module tree_fillet() {
     difference() {
         intersection() {
@@ -193,7 +193,7 @@ module tree_fillet() {
                 fillet_cone(0);
             }
             fillet_sector();
-            // An der Silhouette beider Äste beschneiden
+            // Trim at the silhouette of both branches
             rotate(fillet_alpha) y_slab(d_tree) offset(delta = -a_glue_gap) tree_silhouette();
             rotate(-fillet_alpha) y_slab(d_tree) offset(delta = -a_glue_gap) tree_silhouette();
         }
@@ -201,7 +201,7 @@ module tree_fillet() {
     }
 }
 
-// Winkelteil aus zwei Schenkeln und Hohlkehle
+// Corner piece made of two legs and a fillet
 module tree_corner() {
     alpha = 180/N_corners;
     rotate(alpha) tree_leg();
@@ -209,7 +209,7 @@ module tree_corner() {
     tree_fillet();
 }
 
-// Deckplatte, ihre Ecken folgen den Hohlkehlen
+// Top plate, its corners follow the fillets
 module tree_plate() {
     difference() {
         translate([0, 0, z_top]) linear_extrude(height = a_wall_thick)
@@ -219,7 +219,7 @@ module tree_plate() {
     }
 }
 
-// Kontur der Deckplatte mit den Hohlkehlen
+// Contour of the top plate with the fillets
 module tree_plate_outline() {
     difference() {
         offset(delta = h_strip + a_wall_thick) circle(r = r_column, $fn = N_corners);
@@ -230,7 +230,7 @@ module tree_plate_outline() {
     }
 }
 
-// Alle Winkelteile mit gemeinsamer Deckplatte, hängt auf der Säulenoberkante
+// All corner pieces with a shared top plate, hangs on the top edge of the column
 module tree() {
     difference() {
         union() {
@@ -239,13 +239,13 @@ module tree() {
             tree_plate();
             tree_floor();
         }
-        // Vertiefung für die Spitze
+        // Recess for the topper
         translate([0, 0, z_tree_top - h_topper_recess]) linear_extrude(height = h_topper_recess + 1)
             offset(delta = -a_wall_thin) tree_plate_outline();
     }
 }
 
-// Druckposition: aufrecht, die ebene Unterseite steht auf dem Druckbett
+// Print position: upright, the flat underside stands on the print bed
 module light_channel_print() {
     translate([0, 0, -z_channel_bottom]) light_channel();
 }

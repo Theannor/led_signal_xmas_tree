@@ -1,158 +1,172 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// Gemeinsame Parameter, Einbindung mit: include <defines.scad>
-// Alle Längen in mm
+// Shared parameters, include with: include <defines.scad>
+// All lengths in mm
 
-// LED-Streifen
-w_led = 10;         // Breite des LED-Streifens
-l_led = 16;         // Länge einer LED im Streifen
-N_leds = 6;         // Anzahl der LEDs pro Seite der Säule
+// ============================================================================
+// Adjustable parameters
+// ============================================================================
 
-// Baum
-N_corners = 4;      // Anzahl der Ecken des Baumes (3 bis 6)
-h_trunk = 10;       // Höhe des Baumstamms unter den LEDs
+// Tree
+N_corners = 4;          // Number of tree corners, 3 to 6 (see README.md)
+N_tiers = 5;            // Number of branch tiers, 3 to 5 (see README.md)
+d_tree = 100;           // Tree diameter at the lowest tier (see README.md)
+h_trunk = 10;           // Height of the trunk below the LEDs (see README.md)
+r_tree_round = 2;       // Rounding of the silhouette
+fn_fillet = 144;        // Segments per full circle of the fillets
 
-// Wände
-a_wall_thick = 2;   // normale Wände
-a_wall_thin = 0.8;  // dünne Wände
+// LED strip
+N_leds = 6;             // Number of LEDs per column side (see README.md)
+w_led = 10;             // Width of the LED strip (see README.md)
+l_led = 16;             // Length of one LED in the strip (see README.md)
+h_strip = 2;            // Height of the LED strip, distance of the branches from the column (see README.md)
+a_strip_gap = 0.3;      // Clearance between LED strip and tree when sliding it on
 
-// Blumentopf für ESP32 D1 mini
-d_pot_bottom = 68;  // Außendurchmesser unten
-d_pot_top = 84;     // größter Außendurchmesser, am Rand
-h_pot = 50;         // Gesamthöhe
-h_pot_rim = 10;     // Höhe des Rands inklusive 45°-Ansatz
-a_pot_rim = 2;      // Überstand des Rands über den Kegel
-c_pot = 0.6;        // Fase oben und unten
-fn_pot = 96;        // Segmente von Topf und Deckel
-a_esp_gap = 0.5;    // Mindestluft der Halterecken zur Innenwand
+// Walls
+a_wall_thick = 2;       // normal walls
+a_wall_thin = 0.8;      // thin walls
+
+// Flower pot for ESP32 D1 mini
+d_pot_bottom = 68;      // Outer diameter at the bottom (see README.md)
+d_pot_top = 84;         // Largest outer diameter, at the rim (see README.md)
+h_pot = 50;             // Total height (see README.md)
+h_pot_rim = 10;         // Height of the rim including the 45° transition (see README.md)
+a_pot_rim = 2;          // Protrusion of the rim beyond the cone (see README.md)
+c_pot = 0.6;            // Chamfer at top and bottom
+fn_pot = 96;            // Segments of pot and lid
+a_esp_gap = 0.5;        // Minimum clearance from the holder corners to the inner wall
 
 // ESP32 D1 mini
-w_esp = 31.7;           // Breite der Platine
-l_esp = 39.5;           // Länge der Platine
-h_esp = 1.2;            // Dicke der Platine
-h_esp_air = 3;          // Luft unter der Platine
-a_esp_overlap = 1.4;    // Auflagebreite der Platine, beide Seiten zusammen
-l_esp_clamp = 5;        // Länge der Halterstücke an den Ecken
-a_esp_clamp = 0.5;      // Überstand der Klemmung
+w_esp = 31.7;           // Width of the board
+l_esp = 39.5;           // Length of the board
+h_esp = 1.2;            // Thickness of the board
+h_esp_air = 3;          // Air gap below the board
+a_esp_overlap = 1.4;    // Support width of the board, both sides combined
+l_esp_clamp = 5;        // Length of the holder pieces at the corners
+a_esp_clamp = 0.5;      // Protrusion of the clamp
 
-// USB-Buchse
-w_usb = 9.4;            // Breite der Öffnung
-h_usb = 3.8;            // Höhe der Öffnung
-a_usb_wall = 1.6;       // Restwand an der Buchse
-d_usb_plug = 10;        // Höhe der Vertiefung für den Stecker
-d_press_hole = 4;       // Loch im Boden zum Herausdrücken der Platine
+// USB socket
+w_usb = 9.4;            // Width of the opening
+h_usb = 3.8;            // Height of the opening
+a_usb_wall = 1.6;       // Remaining wall at the socket
+d_usb_plug = 10;        // Height of the recess for the plug
+d_press_hole = 4;       // Hole in the floor for pushing out the board
 
-// Deckel
-h_lid = 4;              // Dicke des Deckels, liegt bündig in der Box
-a_lid_gap = 0.3;        // Spiel zwischen Deckel und Box je Seite
-d_lid_nose = h_lid/3;   // Durchmesser von Rastnase und Nut
-l_lid_nose = 7;         // Länge der Rastnase
-a_lid_nose_gap = 0.2;   // Spiel der Rastnase in ihrer Nut je Seite, sichert gegen Verdrehen
-h_lid_drop = 3;         // Absenkung der Deckeloberseite unter die Topfoberkante
+// Lid
+h_lid = 4;              // Thickness of the lid, sits flush in the box
+a_lid_gap = 0.3;        // Clearance between lid and box per side
+l_lid_nose = 7;         // Length of the snap-fit nose
+a_lid_nose_gap = 0.2;   // Clearance of the snap-fit nose in its groove per side, prevents rotation
+h_lid_drop = 3;         // Drop of the lid's top face below the top edge of the pot (see README.md)
 
-// Erd-Struktur auf dem Deckel
-N_soil = 600;         // Anzahl der Krümel
-d_soil = 3;             // größter Fußdurchmesser eines Krümels
-h_soil = 0.8;           // größte Höhe eines Krümels
-a_soil_margin = 1;      // Abstand der Krümel zu Mittelloch und Außenkante
-seed_soil = 42;         // Startwert der Zufallsverteilung, hält die Form reproduzierbar
+// Soil texture on the lid
+N_soil = 600;           // Number of crumbs (see README.md)
+d_soil = 3;             // Largest base diameter of a crumb (see README.md)
+h_soil = 0.8;           // Largest height of a crumb (see README.md)
+a_soil_margin = 1;      // Distance of the crumbs from the center hole and outer edge
+seed_soil = 42;         // Seed of the random distribution, keeps the shape reproducible (see README.md)
 
-// Verbindung von LED-Halter und Deckel
-h_stem_flange = 2;      // Dicke des Flansches unter dem Deckel
-a_stem_flange = 3;      // Überstand des Flansches über den Stamm
-a_stem_gap = 0.15;      // Spiel von Stamm und Passfeder im Deckelloch je Seite
-w_stem_key = 3;         // Breite der Passfeder
-d_stem_key = 1.2;       // Überstand der Passfeder über den Stamm
+// Connection between LED holder and lid
+h_stem_flange = 2;      // Thickness of the flange below the lid (see README.md)
+a_stem_flange = 3;      // Protrusion of the flange beyond the trunk (see README.md)
+a_stem_gap = 0.15;      // Clearance of trunk and key in the lid hole per side (see README.md)
+w_stem_key = 3;         // Width of the key
+d_stem_key = 1.2;       // Protrusion of the key beyond the trunk
 
-// Topf (berechnet)
-r_pot_bottom = d_pot_bottom/2;              // Außenradius unten
-r_pot_rim = d_pot_top/2;                    // Außenradius am Rand
-r_pot_body = r_pot_rim - a_pot_rim;         // Außenradius am oberen Ende des Kegels
-z_pot_rim = h_pot - h_pot_rim;              // Beginn des 45°-Ansatzes
-k_pot = (r_pot_body - r_pot_bottom) / z_pot_rim;    // Radiuszunahme je mm Höhe
-function r_pot(z) = r_pot_bottom + k_pot*z;         // Außenradius des Kegels
-r_pot_seat = r_pot_rim - a_wall_thick;      // Radius des Deckelsitzes
-d_lid = 2*(r_pot_seat - a_lid_gap);         // Durchmesser des Deckels
-z_lid_seat = h_pot - h_lid - h_lid_drop;    // Höhe des Deckelsitzes im Topf
+// Column
+w_cable_slot = 5;       // Width of the cable slots
+h_cable_slot = 2;       // Height of the cable slots
 
-// Lage von ESP32 und USB (berechnet): Platine so nah wie möglich an die Topfwand
-r_esp_free = r_pot(a_wall_thick) - a_wall_thick - a_esp_gap;    // nutzbarer Radius am Boden
-w_esp_holder = w_esp + 2*a_wall_thick;      // Außenbreite des Halters
-l_esp_holder = l_esp + a_wall_thick;        // Außenlänge des Halters
-y_usb_inner = sqrt(max(0, pow(r_esp_free, 2) - pow(w_esp_holder/2, 2)));    // Anschlag der Platine
-y_usb_face = y_usb_inner + a_usb_wall;      // vertikale Rückwand der USB-Nische
-z_usb = a_wall_thick + h_esp_air + h_esp + h_usb/2;     // Mitte der USB-Buchse
-z_usb_niche_top = z_usb + d_usb_plug/2;     // Oberkante der Nische an der Rückwand
-z_usb_chamfer = (r_pot_bottom - y_usb_face + z_usb_niche_top) / (1 - k_pot);    // Ende der 45°-Fase
+// Branches
+w_light_channel = 6;    // Inner width of the light channels (see README.md)
+a_glue_gap = 0.1;       // Glue gap between light channel and tree (see README.md)
+a_slot_cover = 4;       // Extension of the tree below the cable slots, reaches into the trunk grooves
+a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per side (see README.md)
+d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
 
-assert(k_pot >= 0 && k_pot < 1, str("Topfwand muss steiler als 45° sein, k_pot = ", k_pot));
-assert(h_pot_rim >= a_pot_rim + h_lid + h_lid_drop, "h_pot_rim zu klein für 45°-Ansatz und abgesenkten Deckelsitz");
-assert(2*y_usb_inner >= l_esp_holder, str("ESP32-Halter passt nicht in den Topfboden, d_pot_bottom vergrößern"));
-assert(y_usb_face < r_pot(z_usb), "USB-Rückwand liegt außerhalb der Topfwand");
-assert(z_usb_chamfer < z_pot_rim, str("45°-Fase endet bei z = ", z_usb_chamfer, ", über dem Rand bei z = ", z_pot_rim));
-
-// Säule (berechnet)
-s_column = w_led + 2*a_wall_thin;                   // Breite einer Seitenfläche
-r_column = s_column / (2*sin(180/N_corners));       // Radius über die Ecken
-r_column_bore = r_column - a_wall_thin/cos(180/N_corners);  // Radius des Innenraums
-h_column = h_trunk + N_leds*l_led + a_wall_thick;   // Höhe über dem Deckel
-w_cable_slot = w_led - 2;   // Breite der Kabelschlitze
-h_cable_slot = 2;           // Höhe der Kabelschlitze
-
-// Äste
-d_tree = 100;           // Durchmesser des Baumes an der untersten Ebene
-N_tiers = 5;            // Anzahl der Astreihen (3 bis 5)
-r_tree_round = 2;       // Rundung der Silhouette
-fn_fillet = 144;        // Segmente je Vollkreis der Hohlkehlen
-w_light_channel = 6;    // Innenbreite der Lichtkanäle
-h_strip = 2;            // Höhe des LED-Streifens, Abstand der Äste zur Säule
-a_glue_gap = 0.1;       // Klebespalt zwischen Lichtkanal und Baum
-a_slot_cover = 4;       // Überstand des Baumes unter den Kabelschlitzen, taucht in die Stammnuten
-a_trunk_gap = 0.15;     // Spiel der Äste in den Stammnuten je Seite
-d_trunk_groove = 1;     // Tiefe der Stammnuten an ihren Kanten
-a_strip_gap = 0.3;      // Luft zwischen LED-Streifen und Baum beim Aufschieben
-
-// Spitze
-h_topper_base = 6;      // Höhe des Fußes
-d_topper_ball = 11;     // Durchmesser der Kugel
-d_topper_neck = 5;      // Durchmesser des Halses
-h_topper_spike = 22;    // Höhe der Spitze über der Kugel
-h_topper_recess = 1;    // Tiefe der Vertiefung für die Spitze in der Deckplatte
-a_topper_gap = 0.15;    // Spiel der Spitze in der Vertiefung je Seite
-
-// Erlaubte Bereiche
-assert(N_corners >= 3 && N_corners <= 6, str("N_corners muss 3 bis 6 sein, ist ", N_corners));
-assert(N_tiers >= 3 && N_tiers <= 5, str("N_tiers muss 3 bis 5 sein, ist ", N_tiers));
-
-// Äste (berechnet)
-a_column = r_column * cos(180/N_corners);   // Abstand der Seitenfläche zur Mitte
-z_led = h_lid + h_trunk;                    // Beginn des LED-Bereichs über der Deckelunterseite
-z_led_top = z_led + N_leds*l_led;           // Ende des LED-Bereichs
-z_top = h_lid + h_column;                   // Oberkante der Säule
-a_tree_rot = -90 - 180/N_corners;           // Drehung von Säule und Baum, ein Ast zeigt nach -y
-z_tree_top = z_top + a_wall_thick;          // Oberseite von Baum und Lichtkanälen
-z_tree_bottom = z_led - h_cable_slot - a_slot_cover;    // Unterseite des Baumes
-z_tree_floor = z_tree_bottom + a_wall_thick;    // Oberseite des Baumbodens
-z_channel_bottom = z_tree_floor + a_glue_gap;   // Unterseite der Lichtkanäle, stehen auf dem Baumboden
-y_light_inner = w_light_channel/2;          // halbe Innenbreite des Lichtkanals
-y_light_outer = y_light_inner + a_wall_thin;    // halbe Außenbreite des Lichtkanals
-y_leg_in = y_light_outer + a_glue_gap;      // Innenseite des Schenkels
-y_leg_out = y_leg_in + a_wall_thick;        // Außenseite des Schenkels, halbe Kappenbreite
-x_tree_in = a_column + h_strip + a_strip_gap;             // Innenkante der Äste
-z_trunk_top = z_led - h_cable_slot;         // Oberkante des runden Stamms
-r_trunk = sqrt(pow(x_tree_in - a_trunk_gap + d_trunk_groove, 2) + pow(y_leg_out + a_trunk_gap, 2));  // Radius des Stamms
-z_stem_bottom = -h_lid_drop - h_stem_flange;    // Unterseite des Flansches, z = 0 ist die Höhe ohne Absenkung
-r_stem_flange = r_trunk + a_stem_flange;    // Außenradius des Flansches
-r_lid_hole = r_trunk + a_stem_gap;          // Radius des Mittellochs im Deckel
+// Topper
+h_topper_base = 6;      // Height of the base
+d_topper_ball = 11;     // Diameter of the ball (see README.md)
+d_topper_neck = 5;      // Diameter of the neck
+h_topper_spike = 22;    // Height of the spike above the ball
+h_topper_recess = 1;    // Depth of the topper recess in the top plate
+a_topper_gap = 0.15;    // Clearance of the topper in the recess per side (see README.md)
 
 // Logo
-txt_logo = "{kd}";      // Text des Logos
-h_logo = 12;            // Schriftgröße
-a_logo_depth = 0.6;     // Gravurtiefe im Boden
-h_logo_lid = 8;         // Schriftgröße auf der Deckelunterseite
-y_logo_lid = (r_stem_flange + d_lid/2 - c_pot) / 2;   // Mitte zwischen Flansch und Fase
+txt_logo = "{kd}";      // Logo text
+h_logo = 12;            // Font size
+a_logo_depth = 0.6;     // Engraving depth in the floor
+h_logo_lid = 8;         // Font size on the underside of the lid
 
-// Allgemein
-a_section = 1000;       // Kantenlänge des Quaders für die Schnittansicht
-epsilon = 0.01;         // Überlappung für saubere Boolesche Operationen
+// General
+a_section = 1000;       // Edge length of the cuboid for the section view
+epsilon = 0.01;         // Overlap for clean Boolean operations
 $fn = 64;
+
+// Allowed ranges
+assert(N_corners >= 3 && N_corners <= 6, str("N_corners must be 3 to 6, is ", N_corners));
+assert(N_tiers >= 3 && N_tiers <= 5, str("N_tiers must be 3 to 5, is ", N_tiers));
+
+// ============================================================================
+// Derived values, do not edit
+// ============================================================================
+
+// Lid
+d_lid_nose = h_lid/3;   // Diameter of snap-fit nose and groove
+
+// Pot
+r_pot_bottom = d_pot_bottom/2;              // Outer radius at the bottom
+r_pot_rim = d_pot_top/2;                    // Outer radius at the rim
+r_pot_body = r_pot_rim - a_pot_rim;         // Outer radius at the upper end of the cone
+z_pot_rim = h_pot - h_pot_rim;              // Start of the 45° transition
+k_pot = (r_pot_body - r_pot_bottom) / z_pot_rim;    // Radius increase per mm of height
+function r_pot(z) = r_pot_bottom + k_pot*z;         // Outer radius of the cone
+r_pot_seat = r_pot_rim - a_wall_thick;      // Radius of the lid seat
+d_lid = 2*(r_pot_seat - a_lid_gap);         // Diameter of the lid
+z_lid_seat = h_pot - h_lid - h_lid_drop;    // Height of the lid seat in the pot
+
+// Position of ESP32 and USB: board as close as possible to the pot wall
+r_esp_free = r_pot(a_wall_thick) - a_wall_thick - a_esp_gap;    // usable radius at the floor
+w_esp_holder = w_esp + 2*a_wall_thick;      // Outer width of the holder
+l_esp_holder = l_esp + a_wall_thick;        // Outer length of the holder
+y_usb_inner = sqrt(max(0, pow(r_esp_free, 2) - pow(w_esp_holder/2, 2)));    // Stop for the board
+y_usb_face = y_usb_inner + a_usb_wall;      // vertical back wall of the USB niche
+z_usb = a_wall_thick + h_esp_air + h_esp + h_usb/2;     // Center of the USB socket
+z_usb_niche_top = z_usb + d_usb_plug/2;     // Top edge of the niche at the back wall
+z_usb_chamfer = (r_pot_bottom - y_usb_face + z_usb_niche_top) / (1 - k_pot);    // End of the 45° chamfer
+
+assert(k_pot >= 0 && k_pot < 1, str("Pot wall must be steeper than 45°, k_pot = ", k_pot));
+assert(h_pot_rim >= a_pot_rim + h_lid + h_lid_drop, "h_pot_rim too small for 45° transition and lowered lid seat");
+assert(2*y_usb_inner >= l_esp_holder, str("ESP32 holder does not fit into the pot floor, increase d_pot_bottom"));
+assert(y_usb_face < r_pot(z_usb), "USB back wall lies outside the pot wall");
+assert(z_usb_chamfer < z_pot_rim, str("45° chamfer ends at z = ", z_usb_chamfer, ", above the rim at z = ", z_pot_rim));
+
+// Column
+s_column = w_led + 2*a_wall_thin;                   // Width of one side face
+r_column = s_column / (2*sin(180/N_corners));       // Radius across the corners
+r_column_bore = r_column - a_wall_thin/cos(180/N_corners);  // Radius of the cavity
+h_column = h_trunk + N_leds*l_led + a_wall_thick;   // Height above the lid
+
+// Branches
+a_column = r_column * cos(180/N_corners);   // Distance of the side face from the center
+z_led = h_lid + h_trunk;                    // Start of the LED area above the underside of the lid
+z_led_top = z_led + N_leds*l_led;           // End of the LED area
+z_top = h_lid + h_column;                   // Top edge of the column
+a_tree_rot = -90 - 180/N_corners;           // Rotation of column and tree, one branch points toward -y
+z_tree_top = z_top + a_wall_thick;          // Top face of tree and light channels
+z_tree_bottom = z_led - h_cable_slot - a_slot_cover;    // Underside of the tree
+z_tree_floor = z_tree_bottom + a_wall_thick;    // Top face of the tree floor
+z_channel_bottom = z_tree_floor + a_glue_gap;   // Underside of the light channels, which stand on the tree floor
+y_light_inner = w_light_channel/2;          // half the inner width of the light channel
+y_light_outer = y_light_inner + a_wall_thin;    // half the outer width of the light channel
+y_leg_in = y_light_outer + a_glue_gap;      // Inner side of the leg
+y_leg_out = y_leg_in + a_wall_thick;        // Outer side of the leg, half the cap width
+x_tree_in = a_column + h_strip + a_strip_gap;             // Inner edge of the branches
+z_trunk_top = z_led - h_cable_slot;         // Top edge of the round trunk
+r_trunk = sqrt(pow(x_tree_in - a_trunk_gap + d_trunk_groove, 2) + pow(y_leg_out + a_trunk_gap, 2));  // Radius of the trunk
+z_stem_bottom = -h_lid_drop - h_stem_flange;    // Underside of the flange, z = 0 is the height without the drop
+r_stem_flange = r_trunk + a_stem_flange;    // Outer radius of the flange
+r_lid_hole = r_trunk + a_stem_gap;          // Radius of the center hole in the lid
+
+// Logo
+y_logo_lid = (r_stem_flange + d_lid/2 - c_pot) / 2;   // Midway between flange and chamfer

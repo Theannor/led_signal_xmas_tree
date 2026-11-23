@@ -1,11 +1,11 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// Einstieg zum Rendern, Auswahl über build_mode
+// Rendering entry point, selection via build_mode
 // Kommandozeile: openscad -o out.stl -D 'build_mode="all"' build.scad
 
-build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, topper]
+build_mode = "section"; // [all, section, box, lid, stem, tree, light_channel, topper]
 
-// include statt use, damit Parameter von der Kommandozeile in allen Teilen gelten
+// include instead of use, so that command-line parameters apply in all parts
 include <defines.scad>
 include <box.scad>
 include <lid.scad>
@@ -21,9 +21,9 @@ else if (build_mode == "stem") stem_print();
 else if (build_mode == "tree") tree_print();
 else if (build_mode == "light_channel") light_channel_print();
 else if (build_mode == "topper") topper_print();
-else assert(false, str("Unbekannter build_mode: ", build_mode));
+else assert(false, str("Unknown build_mode: ", build_mode));
 
-// Teile der Gesamtansicht: Name, Farbe, Deckkraft, transparente Teile zuletzt
+// Parts of the assembly view: name, color, opacity, transparent parts last
 assembly_parts = [
     ["box", "BurlyWood", 1],
     ["lid", "#3B2412", 1],
@@ -33,7 +33,7 @@ assembly_parts = [
     ["light_channel", "White", 0.8]
 ];
 
-// Ein Teil an seiner Einbauposition
+// One part in its installed position
 module assembly_part(part) {
     if (part == "box") box();
     if (part == "lid") translate([0, 0, z_lid_seat]) lid();
@@ -47,14 +47,14 @@ module assembly_part(part) {
     }
 }
 
-// Gesamtansicht: alle Teile an ihrer Einbauposition
+// Assembly view: all parts in their installed positions
 module assembly() {
     for (p = assembly_parts)
         color(p[1], p[2]) assembly_part(p[0]);
 }
 
-// Schnitt in der y-z-Ebene, die Hälfte x <= 0 bleibt stehen
-// render() je Teil gibt auch den Schnittflächen in F5 die Teilefarbe
+// Section in the y-z plane, the half x <= 0 remains
+// render() per part also gives the cut faces the part color in F5
 module section() {
     for (p = assembly_parts)
         color(p[1], p[2]) render(convexity = 10) intersection() {

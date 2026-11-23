@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// LED-Halter: hohle Säule mit rundem Stamm, wird von unten durch den Deckel gesteckt
-// Ursprung: Höhe der Deckelunterseite ohne Absenkung, der Flansch liegt bei z_stem_bottom
+// LED holder: hollow column with round trunk, inserted through the lid from below
+// Origin: height of the underside of the lid without the drop, the flange is at z_stem_bottom
 
 include <defines.scad>
 
@@ -10,33 +10,33 @@ module stem() {
 
     difference() {
         union() {
-            // Flansch als Anschlag und Klebefläche unter dem Deckel
+            // Flange as a stop and gluing surface below the lid
             translate([0, 0, z_stem_bottom]) {
                 cylinder(r1 = r_stem_flange - c_pot, r2 = r_stem_flange, h = c_pot, $fn = 96);
                 translate([0, 0, c_pot])
                     cylinder(r = r_stem_flange, h = h_stem_flange - c_pot, $fn = 96);
             }
 
-            // Passfeder über die Deckeldicke, zeigt nach -y
+            // Key across the lid thickness, points toward -y
             translate([-w_stem_key/2, -r_trunk - d_stem_key, z_lid_bottom - epsilon])
                 cube([w_stem_key, d_stem_key + 1, h_lid + epsilon]);
 
-            // Säule
+            // Column
             translate([0, 0, z_stem_bottom]) rotate(a_tree_rot)
                 cylinder(r = r_column, h = z_top - z_stem_bottom, $fn = N_corners);
-            // Runder Stamm bis zu den Kabelschlitzen
+            // Round trunk up to the cable slots
             translate([0, 0, z_stem_bottom])
                 cylinder(r = r_trunk, h = z_trunk_top - z_stem_bottom, $fn = 96);
         }
 
         rotate(a_tree_rot) {
-            // Innenraum durch Flansch und Säule
+            // Cavity through flange and column
             translate([0, 0, z_stem_bottom - epsilon])
                 cylinder(r = r_column_bore, h = z_top - z_stem_bottom + 2*epsilon, $fn = N_corners);
 
             cable_slots();
 
-            // Von oben offene Nuten im Stamm, sie zentrieren den Baum
+            // Grooves in the trunk, open at the top, which center the tree
             for (i = [0 : N_corners - 1])
                 rotate(180/N_corners + i*360/N_corners)
                     translate([x_tree_in - a_trunk_gap, -y_leg_out - a_trunk_gap, z_tree_bottom - 0.3])
@@ -47,9 +47,9 @@ module stem() {
     }
 }
 
-// Je Seitenfläche ein Schlitz unter und eine offene Kerbe über dem LED-Bereich
+// Per side face, one slot below and one open notch above the LED area
 module cable_slots() {
-    a_face = r_column * cos(180/N_corners);     // Abstand der Seitenfläche zur Mitte
+    a_face = r_column * cos(180/N_corners);     // Distance of the side face from the center
 
     for (i = [0 : N_corners - 1])
         rotate([0, 0, 180/N_corners + i*360/N_corners])
@@ -58,7 +58,7 @@ module cable_slots() {
                     cube([a_wall_thin + 1, w_cable_slot, slot[1]]);
 }
 
-// Druckposition: Flansch auf dem Bett
+// Print position: flange on the bed
 module stem_print() {
     translate([0, 0, -z_stem_bottom]) stem();
 }

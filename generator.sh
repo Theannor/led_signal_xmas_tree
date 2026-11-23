@@ -1,6 +1,6 @@
 #!/bin/bash
-# Exportiert alle Druckteile als STL
-# Aufruf: ./generator.sh [Zielverzeichnis]   (Standard: stl/ im Projekt)
+# Exports all printed parts as STL
+# Usage: ./generator.sh [target_directory]   (default: stl/ in the project)
 
 set -euo pipefail
 
@@ -11,17 +11,17 @@ cd "$(dirname "${BASH_SOURCE[0]}")"
 mkdir -p "$TARGET_DIR"
 
 for part in "${PARTS[@]}"; do
-    echo "Exportiere $part ..."
+    echo "Exporting $part ..."
     tmp="$TARGET_DIR/$part.tmp.stl"
-    # OpenSCAD meldet fehlgeschlagene asserts nicht immer über den Exit-Code
+    # OpenSCAD does not always report failed asserts through the exit code
     if ! log=$(openscad -o "$tmp" -D "build_mode=\"$part\"" build.scad 2>&1) \
         || grep -qE 'ERROR|WARNING' <<< "$log" || [ ! -s "$tmp" ]; then
         rm -f "$tmp"
-        echo "Fehler beim Export von $part:" >&2
+        echo "Error exporting $part:" >&2
         echo "$log" >&2
         exit 1
     fi
     mv "$tmp" "$TARGET_DIR/$part.stl"
 done
 
-echo "Fertig: ${#PARTS[@]} Teile in $TARGET_DIR"
+echo "Done: ${#PARTS[@]} parts in $TARGET_DIR"
