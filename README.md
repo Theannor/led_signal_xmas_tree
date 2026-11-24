@@ -54,6 +54,10 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 - **Snow cap:** Alternative to the topper. A flat, smoothly rounded snow pile that is placed on top of the tree. It covers the top plate and all upper edges, and drapes further down in the valleys between the branches than along the branches. A plug sits in the same recess as the topper.
 - **Star:** Alternative to the topper. A chubby five-pointed star standing upright on a snow cap base, its front facing the front branch. Each point is the hull of a long center capsule and a short tip capsule along y, so the star is thicker in the middle than at the tips. The base covers the top plate and the upper edges like the snow cap.
 
+| Topper | Snow cap | Star |
+|:---:|:---:|:---:|
+| ![Topper on the tree](images/tip_topper.png) | ![Snow cap on the tree](images/tip_snowcap.png) | ![Star on the tree](images/tip_star.png) |
+
 ## Exporting STL files
 
 ```bash
