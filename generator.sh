@@ -92,9 +92,10 @@ for part in "${PARTS[@]}"; do
     size=$(du -h "$TARGET_DIR/$part.stl" | cut -f1)
     read -r tris dx dy dz <<< "$(stl_info "$TARGET_DIR/$part.stl")"
     verts=$(awk '/Vertices:/ { print $2 }' <<< "$log")
-    printf "${CLEAR}  ${DIM}[%d/%d]${RESET} %s ${GREEN}✓${RESET} ${DIM}%-7s %5s${RESET}  %9s △ %8s ◦  %s × %s × %s mm  ${DIM}%s${RESET}\n" \
+    dims=$(printf "%5s × %5s × %5s mm" "$dx" "$dy" "$dz")
+    printf "${CLEAR}  ${DIM}[%d/%d]${RESET} %s ${GREEN}✓${RESET} ${DIM}%-7s %5s${RESET}  %9s △ %8s ◦  %s  ${DIM}%s${RESET}\n" \
         "$i" "$N" "$label" "$(fmt_time $((SECONDS - start)))" "$size" \
-        "$(fmt_count "$tris")" "$(fmt_count "${verts:-?}")" "$dx" "$dy" "$dz" "$part.stl"
+        "$(fmt_count "$tris")" "$(fmt_count "${verts:-?}")" "$dims" "$part.stl"
     # Not a closed solid, slicers may have trouble with it
     if grep -qE 'Simple:[[:space:]]+no' <<< "$log"; then
         echo "        ${YELLOW}⚠ not manifold (Simple: no)${RESET}"
