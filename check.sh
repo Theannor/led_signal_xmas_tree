@@ -9,13 +9,13 @@ set -uo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
-PARTS=(box lid stem tree light_channel topper)
+PARTS=(box lid stem tree light_channel topper snowcap)
 VIEWS=(all section)
 CORNERS=(3 4 5 6)
 TIERS=(3 4 5)
 # Parts whose shape depends on N_corners only, and on N_corners and N_tiers
 CORNER_PARTS=(lid stem)
-GRID_PARTS=(tree light_channel)
+GRID_PARTS=(tree light_channel snowcap)
 
 COMPARE=0
 MAX_JOBS=$(nproc)
@@ -216,7 +216,7 @@ else
     printf '\n%sAborted, OpenSCAD is required.%s\n' "$RED" "$RESET"
     exit 1
 fi
-for file in build.scad defines.scad box.scad lid.scad stem.scad tree.scad topper.scad \
+for file in build.scad defines.scad box.scad lid.scad stem.scad tree.scad topper.scad snowcap.scad \
             generator.sh fonts/Space_Mono/SpaceMono-Bold.ttf; do
     if [ -s "$file" ]; then report ok "$file" "present"; else report fail "$file" "missing"; fi
 done

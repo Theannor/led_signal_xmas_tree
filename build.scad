@@ -3,7 +3,7 @@
 // Rendering entry point, selection via build_mode
 // Kommandozeile: openscad -o out.stl -D 'build_mode="all"' build.scad
 
-build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, topper]
+build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, topper, snowcap]
 
 // include instead of use, so that command-line parameters apply in all parts
 include <defines.scad>
@@ -12,6 +12,7 @@ include <lid.scad>
 include <stem.scad>
 include <tree.scad>
 include <topper.scad>
+include <snowcap.scad>
 
 if (build_mode == "all") assembly();
 else if (build_mode == "section") section();
@@ -21,6 +22,7 @@ else if (build_mode == "stem") stem_print();
 else if (build_mode == "tree") tree_print();
 else if (build_mode == "light_channel") light_channel_print();
 else if (build_mode == "topper") topper_print();
+else if (build_mode == "snowcap") snowcap_print();
 else assert(false, str("Unknown build_mode: ", build_mode));
 
 // Parts of the assembly view: name, color, opacity, transparent parts last
@@ -30,6 +32,7 @@ assembly_parts = [
     ["stem", "#5C3317", 1],
     ["tree", "ForestGreen", 1],
     ["topper", "Gold", 1],
+    ["snowcap", "Snow", 1],
     ["light_channel", "White", 0.8]
 ];
 
@@ -40,7 +43,11 @@ module assembly_part(part) {
     translate([0, 0, h_pot - h_lid]) {
         if (part == "stem") stem();
         if (part == "tree") rotate(a_tree_rot) tree();
-        if (part == "topper") translate([0, 0, z_tree_top - h_topper_recess]) topper();
+        // Only the selected tip, topper and snow cap are alternatives
+        if (part == topper_style) translate([0, 0, z_tree_top - h_topper_recess]) {
+            if (part == "topper") topper();
+            if (part == "snowcap") snowcap();
+        }
         if (part == "light_channel")
             for (i = [0 : N_corners - 1])
                 rotate(a_tree_rot + 180/N_corners + i*360/N_corners) light_channel();

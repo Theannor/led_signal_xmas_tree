@@ -125,8 +125,8 @@ module tree_leg() {
 }
 
 // Oblique fillet cone, small at the top and large at the bottom, dr increases the radius
-module fillet_cone(dr = 0) {
-    $fn = fn_fillet;
+module fillet_cone(dr = 0, fn = fn_fillet) {
+    $fn = fn;
     hull() {
         translate([fillet_center(x_fillet_top), 0, z_tree_top + 1])
             cylinder(r = fillet_radius(x_fillet_top) + dr, h = epsilon);
@@ -163,20 +163,31 @@ module fillet_sector() {
     }
 }
 
+// Filled outer hull of the tree: branches including light channels, grown by g
+module tree_envelope_branches(g = 0) {
+    for (i = [0 : N_corners - 1])
+        rotate(fillet_alpha + i*360/N_corners) y_slab(y_leg_out + g)
+            offset(delta = g) light_channel_outer();
+}
+
+// Filled outer hull of the tree: area between the branches up to the fillets, grown by g
+module tree_envelope_valleys(g = 0, fn = fn_fillet) {
+    for (i = [0 : N_corners - 1])
+        rotate(i*360/N_corners) difference() {
+            fillet_sector();
+            fillet_cone(-g, fn);
+        }
+}
+
 // Closed floor, tongues across the full branch width engage the trunk grooves
 module tree_floor() {
     intersection() {
         translate([-d_tree, -d_tree, z_tree_bottom])
             cube([2*d_tree, 2*d_tree, z_tree_floor - z_tree_bottom]);
         union() {
-            for (i = [0 : N_corners - 1])
-                rotate(fillet_alpha + i*360/N_corners) y_slab(y_leg_out) light_channel_outer();
+            tree_envelope_branches();
             difference() {
-                for (i = [0 : N_corners - 1])
-                    rotate(i*360/N_corners) difference() {
-                        fillet_sector();
-                        fillet_cone(0);
-                    }
+                tree_envelope_valleys();
                 translate([0, 0, z_tree_bottom - 1])
                     cylinder(r = r_trunk + a_trunk_gap, h = a_wall_thick + 2, $fn = 96);
             }
