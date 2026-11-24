@@ -185,5 +185,12 @@ z_stem_bottom = -h_lid_drop - h_stem_flange;    // Underside of the flange, z = 
 r_stem_flange = r_trunk + a_stem_flange;    // Outer radius of the flange
 r_lid_hole = r_trunk + a_stem_gap;          // Radius of the center hole in the lid
 
+// Fillets in the inner corners of the column at the lower cable slots
+a_bore = a_column - a_wall_thin;            // Distance of the inner side faces from the center
+a_bore_corner = 180 - 360/N_corners;        // Interior angle of the cavity corners
+l_slot_fillet = a_bore*tan(180/N_corners) - w_cable_slot/2;     // From the corner to the slot edge
+r_slot_fillet = l_slot_fillet*tan(a_bore_corner/2);             // Radius, the fillet ends at the slot edge
+h_slot_fillet = 3*h_cable_slot;             // Full height, centered on the slot, 45° taper above and below
+
 // Logo
 y_logo_lid = (r_stem_flange + d_lid/2 - c_pot) / 2;   // Midway between flange and chamfer

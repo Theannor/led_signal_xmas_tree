@@ -3,7 +3,7 @@
 // Rendering entry point, selection via build_mode
 // Kommandozeile: openscad -o out.stl -D 'build_mode="all"' build.scad
 
-build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, topper, snowcap, star]
+build_mode = "section"; // [all, section, box, lid, stem, tree, light_channel, topper, snowcap, star]
 
 // include instead of use, so that command-line parameters apply in all parts
 include <defines.scad>
