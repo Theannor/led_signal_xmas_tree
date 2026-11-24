@@ -23,8 +23,8 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 
 - 1 × ESP32 D1 mini
 - Addressable LED strip, 10 mm wide, 16 mm LED pitch, up to 2 mm high. `N_corners × N_leds` LEDs are required.
-- Filament in brown, green, yellow (or white for the snow cap) and translucent
-- Glue for the LED strips, LED holder flange, light channels and topper or snow cap
+- Filament in brown, green, yellow (or white for the snow cap, gold for the star) and translucent
+- Glue for the LED strips, LED holder flange, light channels and topper, snow cap or star
 - Wire for connecting the strips to each other and to the ESP32
 - Solder
 
@@ -39,6 +39,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 | Light channel | `light_channel` | `N_corners` | Translucent | Upright on the closed floor, the cap at the top is printed as a bridge |
 | Topper | `topper` | 1 | Yellow | Upright, without supports |
 | Snow cap | `snowcap` | 1 | White | Alternative to the topper, print orientation still open |
+| Star | `star` | 1 | Gold | Alternative to the topper, upright like the snow cap, print orientation still open |
 
 ## Design
 
@@ -51,6 +52,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 - **Light channels:** U-profiles with a thin floor directly in front of the LED strips. They are glued between the legs of the tree and stand flush on the tree floor at the bottom.
 - **Topper:** Base, ball and slender spike. The base sits in a recess in the top plate.
 - **Snow cap:** Alternative to the topper. A flat, smoothly rounded snow pile that is placed on top of the tree. It covers the top plate and all upper edges, and drapes further down in the valleys between the branches than along the branches. A plug sits in the same recess as the topper.
+- **Star:** Alternative to the topper. A chubby five-pointed star standing upright on a snow cap base, its front facing the front branch. Each point is the hull of a long center capsule and a short tip capsule along y, so the star is thicker in the middle than at the tips. The base covers the top plate and the upper edges like the snow cap.
 
 ## Exporting STL files
 
@@ -90,9 +92,11 @@ All dimensions are in millimeters in `defines.scad`.
 | `h_trunk` | Height of the trunk below the LEDs |
 | `w_light_channel` | Inner width of the light channels |
 | `d_topper_ball` | Diameter of the ball on the topper |
-| `topper_style` | Tip shown in the `all` and `section` views: `topper` or `snowcap` |
+| `topper_style` | Tip shown in the `all` and `section` views: `topper`, `snowcap` or `star` |
 | `h_snow`, `a_snow_thick` | Height of the snow dome above the top plate, thickness of the snow layer |
 | `h_snow_ridge`, `h_snow_valley` | How far the snow reaches down along the branches and in the valleys |
+| `d_star`, `h_star_center` | Diameter of the star across the tips, height of its center above the top plate |
+| `d_star_tip`, `l_star_tip`, `d_star_core`, `l_star_core` | Diameter and cylinder length of the capsules at the tips and in the center of the star |
 | `a_glue_gap`, `a_trunk_gap`, `a_topper_gap`, `a_snow_gap` | Clearance at glue joints, trunk grooves, topper and snow cap |
 
 ## Assembly
@@ -105,7 +109,7 @@ All dimensions are in millimeters in `defines.scad`.
 6. Snap the lid into the box.
 7. Slide the light channels between the legs of the tree from the outside and glue them in place.
 8. Lower the tree over the column from above so that the branches engage the grooves in the trunk.
-9. Glue the topper into the recess in the top plate, or place the snow cap on top of the tree instead.
+9. Glue the topper into the recess in the top plate, or place the snow cap or the star on top of the tree instead.
 
 ## License
 

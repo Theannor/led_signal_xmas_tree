@@ -5,7 +5,7 @@
 set -euo pipefail
 
 TARGET_DIR="$(realpath -m "${1:-$(dirname "${BASH_SOURCE[0]}")/stl}")"
-PARTS=(box lid stem tree light_channel topper snowcap)
+PARTS=(box lid stem tree light_channel topper snowcap star)
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 mkdir -p "$TARGET_DIR"

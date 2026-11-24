@@ -115,10 +115,15 @@ module snow_cavity() {
 }
 
 // In the installed position, rotated with the tree like the topper
+// Optional children are added in the unrotated tree frame (z = z_tree_top at the top face)
+// before the cavity is cut, e.g. the star
 module snowcap() {
     translate([0, 0, -(z_tree_top - h_topper_recess)]) rotate(a_tree_rot) {
         difference() {
-            snow_body();
+            union() {
+                snow_body();
+                rotate(-a_tree_rot) children();
+            }
             // render() keeps the preview below the CSG limit for many corners
             render(convexity = 10) snow_cavity();
         }
@@ -133,7 +138,7 @@ module snowcap() {
 module snowcap_print() {
     z_low = h_snow_valley + a_snow_thick*0.75 - h_topper_recess;
     intersection() {
-        translate([0, 0, z_low]) snowcap();
-        translate([-d_tree, -d_tree, 0]) cube([2*d_tree, 2*d_tree, z_low + h_snow + 1]);
+        translate([0, 0, z_low]) snowcap() children();
+        translate([-d_tree, -d_tree, 0]) cube([2*d_tree, 2*d_tree, 2*d_tree]);
     }
 }

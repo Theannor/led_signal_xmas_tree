@@ -93,12 +93,20 @@ h_topper_recess = 1;    // Depth of the topper recess in the top plate
 a_topper_gap = 0.15;    // Clearance of the topper in the recess per side (see README.md)
 
 // Snow cap, alternative to the topper
-topper_style = "snowcap";    // Tip shown in assembly and section: topper or snowcap (see README.md)
+topper_style = "star";    // Tip shown in assembly and section: topper, snowcap or star (see README.md)
 h_snow = 8;             // Height of the dome above the top plate (see README.md)
 a_snow_thick = 2;       // Thickness of the snow layer, radius of the bead at the lower edge (see README.md)
 h_snow_ridge = 4;       // How far the snow reaches down along the branches (see README.md)
 h_snow_valley = 9;      // How far the snow reaches down in the valleys between the branches (see README.md)
 a_snow_gap = 0.15;      // Clearance between snow cap and tree per side (see README.md)
+
+// Star on a snow cap base, alternative to topper and snow cap
+d_star = 40;            // Diameter across the tips (see README.md)
+d_star_tip = 8;         // Diameter of the capsules at the tips
+l_star_tip = 10;        // Cylinder length of the tip capsules along y
+d_star_core = 14;       // Diameter of the center capsule
+l_star_core = 14;       // Cylinder length of the center capsule along y, longer than at the tips
+h_star_center = 15;     // Height of the star center above the top plate (see README.md)
 
 // Logo
 txt_logo = "{kd}";      // Logo text
@@ -114,7 +122,7 @@ $fn = 64;
 // Allowed ranges
 assert(N_corners >= 3 && N_corners <= 6, str("N_corners must be 3 to 6, is ", N_corners));
 assert(N_tiers >= 3 && N_tiers <= 5, str("N_tiers must be 3 to 5, is ", N_tiers));
-assert(topper_style == "topper" || topper_style == "snowcap", str("topper_style must be topper or snowcap, is ", topper_style));
+assert(topper_style == "topper" || topper_style == "snowcap" || topper_style == "star", str("topper_style must be topper, snowcap or star, is ", topper_style));
 
 // ============================================================================
 // Derived values, do not edit
