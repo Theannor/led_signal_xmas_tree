@@ -4,7 +4,7 @@ A parametric LED Christmas tree for 3D printing, designed in OpenSCAD. LED strip
 
 The firmware for the ESP32 is the separate project [led_signal_basis](https://github.com/Theannor/led_signal_basis).
 
-![Rendered model of the LED Christmas tree on the box](images/xmas_tree.png)
+![Rendered model of the LED Christmas tree with the star on the box](images/xmas_tree.png)
 
 > **Status:** The model has not been test-printed yet. Fits, glue gaps and the lighting effect have only been checked on the computer.
 
@@ -105,15 +105,18 @@ All dimensions are in millimeters in `defines.scad`.
 
 ## Assembly
 
-1. Glue the LED strips onto the side faces of the column, alternating the data direction from side to side: the first strip runs upward, the next one downward, and so on.
-2. Connect neighboring strips across the corner with short pieces of wire: DOUT to the next DIN, plus 5V and GND. The connections alternate between the top and bottom ends of the strips, so no wire runs the length of the column. Push the wires through the notches and slots into the stem.
-3. Route the wires of the first strip through its cable slot and down the hollow column, then solder them to the ESP32. Leave enough length to insert the LED holder through the lid in step 5.
-4. Press the ESP32 into the holder in the box, with the USB socket facing the opening.
-5. Insert the LED holder through the lid from below, guide the key into the notch and glue the flange on from below.
-6. Snap the lid into the box.
-7. Slide the light channels between the legs of the tree from the outside and glue them in place.
-8. Lower the tree over the column from above so that the branches engage the grooves in the trunk.
-9. Glue the topper into the recess in the top plate, or place the snow cap or the star on top of the tree instead.
+1. Start by gluing the lid and the LED holder together: insert the LED holder through the lid from below, guide the key into the notch and glue the flange to the lid from below.
+2. Prepare `N_corners` LED strips with `N_leds` LEDs each. Do not glue them to the holder yet.
+3. Prepare the wires. Start with the wire from the ESP32 to the start of the first LED strip. It is routed from below through the hollow column and out of the cable slot below the first side face to the strip.
+4. Solder this wire on both ends.
+5. Connect the end of the first strip to the start of the second with a short wire over the top of the LED holder, through the notches. Note that the second strip has to point downward (data direction). Solder both ends.
+6. Continue in the same way with all other strips. The data direction alternates up, down, up, down, so the connections alternate between the top (notches) and the bottom (cable slots) and no wire runs the length of the column.
+7. Glue all LED strips onto the side faces of the column.
+8. Press the ESP32 into the holder in the box, with the USB socket facing the opening.
+9. Snap the lid into the box.
+10. Slide the light channels between the legs of the tree from the outside and glue them in place.
+11. Lower the tree over the column from above so that the branches engage the grooves in the trunk.
+12. Glue the topper into the recess in the top plate, or place the snow cap or the star on top of the tree instead.
 
 ## License
 
