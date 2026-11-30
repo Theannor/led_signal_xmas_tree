@@ -60,7 +60,7 @@ report() {  # status label detail
     esac
 }
 
-# Prints "<facets> <lowest z> <area of the facets at z = 0>"
+# Prints "<facets> <lowest z> <area of the facets at z = 0> <edges not shared by exactly two facets>"
 stl_stats() {
     LC_ALL=C awk '
         $1 == "vertex" {
@@ -68,41 +68,64 @@ stl_stats() {
             if (!seen || $4 < low) { low = $4; seen = 1 }
             if (n == 3) {
                 n = 0; facets++
+                for (i = 1; i <= 3; i++) {
+                    p = x[i] " " y[i] " " z[i]; j = i % 3 + 1; q = x[j] " " y[j] " " z[j]
+                    edges[p < q ? p "|" q : q "|" p]++
+                }
                 if (z[1]^2 < 1e-6 && z[2]^2 < 1e-6 && z[3]^2 < 1e-6) {
                     a = (x[2]-x[1])*(y[3]-y[1]) - (x[3]-x[1])*(y[2]-y[1])
                     bed += (a < 0 ? -a : a) / 2
                 }
             }
         }
-        END { printf "%d %.3f %.0f\n", facets, low, bed }' "$1"
+        END { for (e in edges) if (edges[e] != 2) open++; printf "%d %.3f %.0f %d\n", facets, low, bed, open }' "$1"
 }
 
 first_problem() {
     grep -m1 -E 'ERROR|WARNING' "$1" | cut -c1-110
 }
 
-# Each job writes "status<TAB>detail" to its result file
-job_part() {  # result part defines...
-    local result="$1" part="$2"; shift 2
-    local stl="${result%.result}.stl" log="${result%.result}.log" facets low bed
-    if ! openscad -o "$stl" --export-format asciistl -D "build_mode=\"$part\"" "$@" build.scad > "$log" 2>&1; then
-        printf 'fail\tOpenSCAD failed: %s\n' "$(first_problem "$log")" > "$result"
+# Renders one part with the given backend (empty: OpenSCAD without backend selection), prints "status<TAB>detail"
+try_part() {  # backend stl log part defines...
+    local backend="$1" stl="$2" log="$3" part="$4"; shift 4
+    local facets low bed open
+    if ! openscad ${backend:+--backend="$backend"} -o "$stl" --export-format asciistl -D "build_mode=\"$part\"" "$@" build.scad > "$log" 2>&1; then
+        printf 'fail\tOpenSCAD failed: %s\n' "$(first_problem "$log")"
     elif grep -qE 'ERROR|WARNING' "$log"; then
-        printf 'fail\t%s\n' "$(first_problem "$log")" > "$result"
+        printf 'fail\t%s\n' "$(first_problem "$log")"
     elif [ ! -s "$stl" ]; then
-        printf 'fail\tempty STL\n' > "$result"
-    elif ! grep -qE 'Simple: *yes' "$log"; then
-        printf 'fail\tmesh is not a valid 2-manifold\n' > "$result"
+        printf 'fail\tempty STL\n'
     else
-        read -r facets low bed < <(stl_stats "$stl")
-        if ! LC_ALL=C awk -v z="$low" 'BEGIN { exit !(z^2 < 1e-6) }'; then
-            printf 'fail\tdoes not sit on z = 0 (lowest z = %s)\n' "$low" > "$result"
+        read -r facets low bed open < <(stl_stats "$stl")
+        # Manifold reports NoError even for solids that only touch at an edge, so the edges are checked too
+        if [ "$backend" = Manifold ] && { ! grep -qE 'Status: *NoError' "$log" || [ "$open" -ne 0 ]; } \
+            || [ "$backend" != Manifold ] && ! grep -qE 'Simple: *yes' "$log"; then
+            printf 'fail\tmesh is not a valid 2-manifold\n'
+        elif ! LC_ALL=C awk -v z="$low" 'BEGIN { exit !(z^2 < 1e-6) }'; then
+            printf 'fail\tdoes not sit on z = 0 (lowest z = %s)\n' "$low"
         elif [ "$bed" -le 0 ]; then
-            printf 'fail\tno flat underside at z = 0\n' > "$result"
+            printf 'fail\tno flat underside at z = 0\n'
         else
-            printf 'ok\t%s facets, %s mm² on the bed\n' "$facets" "$bed" > "$result"
+            printf 'ok\t%s facets, %s mm² on the bed\n' "$facets" "$bed"
         fi
     fi
+}
+
+# Each job writes "status<TAB>detail" to its result file
+# Parts that fail with Manifold are tried again with CGAL, which is slower but more robust
+job_part() {  # result part defines...
+    local result="$1" stl="${1%.result}.stl" log="${1%.result}.log" out retry; shift
+    out=$(try_part "$BACKEND" "$stl" "$log" "$@")
+    if [ "$BACKEND" = Manifold ] && [[ "$out" == fail* ]]; then
+        rm -f "$stl"
+        retry=$(try_part CGAL "$stl" "$log" "$@")
+        if [[ "$retry" == ok* ]]; then
+            out=$(printf 'info\tonly valid with --backend=CGAL, Manifold: %s' "${out#*$'\t'}")
+        else
+            out=$(printf 'fail\tManifold: %s; CGAL: %s' "${out#*$'\t'}" "${retry#*$'\t'}")
+        fi
+    fi
+    printf '%s\n' "$out" > "$result"
     rm -f "$log" "$stl"
 }
 
@@ -206,10 +229,13 @@ printf '%s🎄 LED Xmas Tree validation%s  %s(%d parallel jobs)%s\n' "$BOLD" "$R
 section "Tools and files"
 if command -v openscad > /dev/null; then
     version=$(openscad --version 2>&1)
-    if [[ "$version" == *2021.01* ]]; then
+    # Newer versions choose between the Manifold and CGAL backends
+    BACKEND=""
+    if grep -q -- '--backend' < <(openscad --help 2>&1); then BACKEND=Manifold; fi
+    if [[ "$version" == *2021.01* || -n "$BACKEND" ]]; then
         report ok "OpenSCAD" "$version"
     else
-        report info "OpenSCAD" "$version, project expects 2021.01"
+        report info "OpenSCAD" "$version, project expects 2021.01 or a version with Manifold backend"
     fi
 else
     report fail "OpenSCAD" "not found"
