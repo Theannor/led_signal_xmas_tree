@@ -46,6 +46,35 @@ stl_info() {
     ' "$1"
 }
 
+# Newer OpenSCAD versions choose between the Manifold and CGAL backends
+BACKEND=""
+if grep -q -- '--backend' < <(openscad --help 2>&1); then BACKEND=Manifold; fi
+
+# Exports one part, the messages end up in $log
+render() {  # backend part file
+    # OpenSCAD does not always report failed asserts through the exit code
+    log=$(openscad ${1:+--backend="$1"} -o "$3" --export-format asciistl -D "build_mode=\"$2\"" build.scad 2>&1) \
+        && ! grep -qE 'ERROR|WARNING' <<< "$log" && [ -s "$3" ]
+}
+
+# Manifold reports NoError even for solids that only touch at an edge,
+# so every edge has to be shared by exactly two facets
+manifold_ok() {  # file
+    grep -qE 'Status:[[:space:]]+NoError' <<< "$log" && awk '
+        $1 == "vertex" {
+            p[++n] = $2 " " $3 " " $4
+            if (n == 3) {
+                n = 0
+                for (i = 1; i <= 3; i++) {
+                    a = p[i]; b = p[i % 3 + 1]
+                    edges[a < b ? a "|" b : b "|" a]++
+                }
+            }
+        }
+        END { for (e in edges) if (edges[e] != 2) exit 1 }
+    ' "$1"
+}
+
 # Thousands separator for counts: 12345 -> 12 345
 fmt_count() {
     sed -E ':a; s/([0-9])([0-9]{3})($| )/\1 \2\3/; ta' <<< "$1"
@@ -76,9 +105,17 @@ for part in "${PARTS[@]}"; do
 
     start=$SECONDS
     tmp="$TARGET_DIR/$part.tmp.stl"
-    # OpenSCAD does not always report failed asserts through the exit code
-    if ! log=$(openscad -o "$tmp" -D "build_mode=\"$part\"" build.scad 2>&1) \
-        || grep -qE 'ERROR|WARNING' <<< "$log" || [ ! -s "$tmp" ]; then
+    # Parts that are not clean with Manifold are exported with CGAL, slower but more robust
+    used="$BACKEND"
+    ok=1
+    render "$used" "$part" "$tmp" || ok=0
+    if [ "$used" = Manifold ] && { [ "$ok" = 0 ] || ! manifold_ok "$tmp"; }; then
+        used=CGAL
+        ok=1
+        rm -f "$tmp"
+        render "$used" "$part" "$tmp" || ok=0
+    fi
+    if [ "$ok" = 0 ]; then
         rm -f "$tmp"
         printf "${CLEAR}  ${DIM}[%d/%d]${RESET} %s ${RED}✗ failed${RESET}\n\n" "$i" "$N" "$label"
         # Only the relevant messages, the full log if there are none
@@ -96,6 +133,9 @@ for part in "${PARTS[@]}"; do
     printf "${CLEAR}  ${DIM}[%d/%d]${RESET} %s ${GREEN}✓${RESET} ${DIM}%-7s %5s${RESET}  %9s △ %8s ◦  %s  ${DIM}%s${RESET}\n" \
         "$i" "$N" "$label" "$(fmt_time $((SECONDS - start)))" "$size" \
         "$(fmt_count "$tris")" "$(fmt_count "${verts:-?}")" "$dims" "$part.stl"
+    if [ "$used" = CGAL ]; then
+        echo "        ${YELLOW}● exported with CGAL, not clean with Manifold${RESET}"
+    fi
     # Not a closed solid, slicers may have trouble with it
     if grep -qE 'Simple:[[:space:]]+no' <<< "$log"; then
         echo "        ${YELLOW}⚠ not manifold (Simple: no)${RESET}"
