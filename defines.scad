@@ -10,15 +10,15 @@
 // Tree
 N_corners = 4;          // Number of tree corners, 3 to 6 (see README.md)
 N_tiers = 5;            // Number of branch tiers, 3 to 5 (see README.md)
-d_tree = 84;            // Tree diameter at the lowest tier (see README.md)
+d_tree = 94;            // Tree diameter at the lowest tier (see README.md)
 h_trunk = 15;           // Height of the trunk below the LEDs (see README.md)
 r_tree_round = 2;       // Rounding of the silhouette
 fn_fillet = 144;        // Segments per full circle of the fillets
 
 // LED strip
-N_leds = 5;             // Number of LEDs per column side (see README.md)
+N_leds = 6;             // Number of LEDs per column side (see README.md)
 w_led = 10;             // Width of the LED strip (see README.md)
-l_led = 16;             // Length of one LED in the strip (see README.md)
+l_led = 10;             // Length of one LED in the strip (see README.md)
 h_strip = 2;            // Height of the LED strip, distance of the branches from the column (see README.md)
 a_strip_gap = 0.3;      // Clearance between LED strip and tree when sliding it on
 
@@ -92,9 +92,7 @@ tip_style = "star";    // Tip shown in assembly and section: snowcap or star (se
 
 // Snow cap
 h_snow = 8;             // Height of the dome above the top plate (see README.md)
-a_snow_thick = 2;       // Thickness of the snow layer, radius of the bead at the lower edge (see README.md)
-h_snow_ridge = 4;       // How far the snow reaches down along the branches (see README.md)
-h_snow_valley = 9;      // How far the snow reaches down in the valleys between the branches (see README.md)
+h_snow_rim = 1;         // How far the flat rim reaches down below the top plate, like h_tip_recess (see README.md)
 a_snow_gap = 0.15;      // Clearance between snow cap and tree per side (see README.md)
 
 // Flat star with a pin, plugged into the hole of the snow cap
@@ -123,6 +121,7 @@ $fn = 64;
 assert(N_corners >= 3 && N_corners <= 6, str("N_corners must be 3 to 6, is ", N_corners));
 assert(N_tiers >= 3 && N_tiers <= 5, str("N_tiers must be 3 to 5, is ", N_tiers));
 assert(tip_style == "snowcap" || tip_style == "star", str("tip_style must be snowcap or star, is ", tip_style));
+assert(h_snow_rim == h_tip_recess, "h_snow_rim must equal h_tip_recess, rim and plug stand on the same plane");
 assert(d_star_notch < d_star, "d_star_notch must be smaller than d_star");
 assert(c_star <= r_star_tip, "c_star must not be larger than r_star_tip");
 assert(h_star > 2*c_star, "c_star too large for h_star");

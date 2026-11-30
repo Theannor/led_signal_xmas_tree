@@ -10,6 +10,13 @@ include <defines.scad>
 tier_overlap = 0.35;    // Fraction by which the tiers overlap
 r_tree_tip = x_tree_in + a_wall_thick + 2;  // Radius of the silhouette at the top
 
+// Tiers of the silhouette, counted from the bottom
+h_tier = (z_tree_top - z_tree_bottom - 2*a_wall_thin) / (N_tiers - (N_tiers - 1)*tier_overlap);
+// Each tier tapers upward to the top, which creates deep steps
+function r_tier(i) = r_tree_tip + (d_tree/2 - a_wall_thin - r_tree_tip)*pow((N_tiers - i)/N_tiers, 0.8);
+// The top face runs inward at no more than 45°, which also keeps the light channel ceiling printable
+function r_tier_top(i) = max(r_tree_tip, r_tier(i) - (h_tier - 2*r_tree_round));
+
 // Fillet: circle tangent to both legs, x_t = tangent point along the branch direction
 fillet_alpha = 180/N_corners;
 fillet_grow = 0.45;     // Fraction by which the fillet grows downward toward the branch tip
@@ -31,10 +38,6 @@ r_tip_plug = sqrt(pow(x_tip_face, 2) + pow(y_tip_corner, 2));   // Largest radiu
 // Silhouette in the branch plane: x = distance from the axis, y = height
 module tree_silhouette() {
     $fn = 24;
-    r_out = d_tree/2 - a_wall_thin;
-    r_tip = r_tree_tip;
-    h_total = z_tree_top - z_tree_bottom - 2*a_wall_thin;
-    h_tier = h_total / (N_tiers - (N_tiers - 1)*tier_overlap);
     z_min = z_tree_bottom + a_wall_thin;
 
     // Round the valleys
@@ -42,15 +45,13 @@ module tree_silhouette() {
     union() {
         for (i = [0 : N_tiers - 1]) {
             z_b = z_min + i*h_tier*(1 - tier_overlap);
-            // Each tier tapers upward to the top, which creates deep steps
-            r_b = r_tip + (r_out - r_tip)*pow((N_tiers - i)/N_tiers, 0.8);
+            r_b = r_tier(i);
             x_c = r_b - r_tree_round;
             z_c = z_b + r_tree_round;
             // Contact point of the 45° underside on the rounded branch tip
             x_45 = x_c + r_tree_round*cos(45);
             z_45 = z_c - r_tree_round*sin(45);
-            // The top face runs inward at no more than 45°, which also keeps the light channel ceiling printable
-            r_t = max(r_tip, r_b - (h_tier - 2*r_tree_round));
+            r_t = r_tier_top(i);
 
             // The 45° face is cut off below the bottom edge of the tree
             intersection() {

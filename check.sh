@@ -202,6 +202,8 @@ run_queue() {
             shown=$((shown + 1))
         fi
     done
+    # A job still cleans up after writing its result, the next queue must not count it as its own
+    wait
     printf '%s' "$CLEAR_LINE"
     QUEUE_LABELS=()
     QUEUE_CMDS=()
