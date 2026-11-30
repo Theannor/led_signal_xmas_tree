@@ -85,29 +85,30 @@ a_slot_cover = 4;       // Extension of the tree below the cable slots, reaches 
 a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per side (see README.md)
 d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
 
-// Topper
-h_topper_base = 6;      // Height of the base
-d_topper_ball = 11;     // Diameter of the ball (see README.md)
-d_topper_neck = 5;      // Diameter of the neck
-h_topper_spike = 22;    // Height of the spike above the ball
-h_topper_recess = 1;    // Depth of the topper recess in the top plate
-a_topper_gap = 0.15;    // Clearance of the topper in the recess per side (see README.md)
+// Tip of the tree: snow cap or star
+h_tip_recess = 1;       // Depth of the recess for the plug in the top plate
+a_tip_gap = 0.15;       // Clearance of the plug in the recess per side (see README.md)
+tip_style = "star";    // Tip shown in assembly and section: snowcap or star (see README.md)
 
-// Snow cap, alternative to the topper
-topper_style = "star";    // Tip shown in assembly and section: topper, snowcap or star (see README.md)
+// Snow cap
 h_snow = 8;             // Height of the dome above the top plate (see README.md)
 a_snow_thick = 2;       // Thickness of the snow layer, radius of the bead at the lower edge (see README.md)
 h_snow_ridge = 4;       // How far the snow reaches down along the branches (see README.md)
 h_snow_valley = 9;      // How far the snow reaches down in the valleys between the branches (see README.md)
 a_snow_gap = 0.15;      // Clearance between snow cap and tree per side (see README.md)
 
-// Star on a snow cap base, alternative to topper and snow cap
-d_star = 33;            // Diameter across the tips (see README.md)
-d_star_tip = 8;         // Diameter of the capsules at the tips
-l_star_tip = 10;        // Cylinder length of the tip capsules along y
-d_star_core = 14;       // Diameter of the center capsule
-l_star_core = 14;       // Cylinder length of the center capsule along y, longer than at the tips
-h_star_center = 15;     // Height of the star center above the top plate (see README.md)
+// Flat star, plugged onto the pin of the snow cap
+d_star = 33;            // Diameter across the tips before rounding (see README.md)
+d_star_notch = 16.5;    // Diameter across the inner corners (see README.md)
+h_star = 7;             // Thickness of the star (see README.md)
+c_star = 1.2;           // 45° chamfer of the edges
+r_star_tip = 1;         // Rounding of the tips
+d_star_pin = 4;         // Diameter of the pin (see README.md)
+a_star_pin_flat = 0.8;  // Depth of the flat on the front of the pin, prevents the star from turning
+c_star_pin = 0.5;       // Chamfer at the top of the pin
+l_star_pin = 6;         // How far the pin reaches into the star (see README.md)
+a_star_pin_gap = 0.15;  // Clearance of the pin in the star per side and at the end (see README.md)
+a_star_gap = 0.5;       // Smallest distance between star and snow (see README.md)
 
 // Logo
 txt_logo = "{kd}";      // Logo text
@@ -123,7 +124,12 @@ $fn = 64;
 // Allowed ranges
 assert(N_corners >= 3 && N_corners <= 6, str("N_corners must be 3 to 6, is ", N_corners));
 assert(N_tiers >= 3 && N_tiers <= 5, str("N_tiers must be 3 to 5, is ", N_tiers));
-assert(topper_style == "topper" || topper_style == "snowcap" || topper_style == "star", str("topper_style must be topper, snowcap or star, is ", topper_style));
+assert(tip_style == "snowcap" || tip_style == "star", str("tip_style must be snowcap or star, is ", tip_style));
+assert(d_star_notch < d_star, "d_star_notch must be smaller than d_star");
+assert(h_star > 2*c_star, "c_star too large for h_star");
+assert((h_star - d_star_pin)/2 - a_star_pin_gap >= a_wall_thin, "Star too thin for the pin, increase h_star");
+assert(a_star_pin_flat + c_star_pin < d_star_pin/2, "Flat and chamfer too large for d_star_pin");
+assert(l_star_pin + a_star_pin_gap + a_wall_thin <= d_star_notch, "Pin too long for the star, decrease l_star_pin");
 
 // ============================================================================
 // Derived values, do not edit

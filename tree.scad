@@ -20,13 +20,13 @@ function fillet_center(x_t) = x_t / cos(fillet_alpha);
 function fillet_radius(x_t) = fillet_center(x_t)*sin(fillet_alpha) - y_leg_out;
 function fillet_chord(x_t) = x_t*cos(fillet_alpha) + y_leg_out*sin(fillet_alpha);
 
-// Topper contour: top plate reduced by rim and clearance
+// Plug contour of the tip: top plate reduced by rim and clearance
 x_fillet_plate = x_fillet_top + (x_fillet_bottom - x_fillet_top)/(z_tree_top - z_tree_bottom + 2);
-a_topper_inset = a_wall_thin + a_topper_gap;
-x_topper_face = a_column + h_strip + a_wall_thick - a_topper_inset;
-y_topper_corner = fillet_center(x_fillet_plate)*sin(fillet_alpha)
-    - sqrt(pow(fillet_radius(x_fillet_plate) + a_topper_inset, 2) - pow(x_topper_face - x_fillet_plate, 2));
-r_topper = sqrt(pow(x_topper_face, 2) + pow(y_topper_corner, 2));   // Largest radius of the base
+a_tip_inset = a_wall_thin + a_tip_gap;
+x_tip_face = a_column + h_strip + a_wall_thick - a_tip_inset;
+y_tip_corner = fillet_center(x_fillet_plate)*sin(fillet_alpha)
+    - sqrt(pow(fillet_radius(x_fillet_plate) + a_tip_inset, 2) - pow(x_tip_face - x_fillet_plate, 2));
+r_tip_plug = sqrt(pow(x_tip_face, 2) + pow(y_tip_corner, 2));   // Largest radius of the base
 
 // Silhouette in the branch plane: x = distance from the axis, y = height
 module tree_silhouette() {
@@ -250,8 +250,8 @@ module tree() {
             tree_plate();
             tree_floor();
         }
-        // Recess for the topper
-        translate([0, 0, z_tree_top - h_topper_recess]) linear_extrude(height = h_topper_recess + 1)
+        // Recess for the plug of the tip
+        translate([0, 0, z_tree_top - h_tip_recess]) linear_extrude(height = h_tip_recess + 1)
             offset(delta = -a_wall_thin) tree_plate_outline();
     }
 }
