@@ -97,17 +97,15 @@ h_snow_ridge = 4;       // How far the snow reaches down along the branches (see
 h_snow_valley = 9;      // How far the snow reaches down in the valleys between the branches (see README.md)
 a_snow_gap = 0.15;      // Clearance between snow cap and tree per side (see README.md)
 
-// Flat star, plugged onto the pin of the snow cap
+// Flat star with a pin, plugged into the hole of the snow cap
 d_star = 33;            // Diameter across the tips before rounding (see README.md)
 d_star_notch = 16.5;    // Diameter across the inner corners (see README.md)
 h_star = 7;             // Thickness of the star (see README.md)
-c_star = 1.2;           // 45° chamfer of the edges
+c_star = 1;             // 45° chamfer of the edges
 r_star_tip = 1;         // Rounding of the tips
-d_star_pin = 4;         // Diameter of the pin (see README.md)
-a_star_pin_flat = 0.8;  // Depth of the flat on the front of the pin, prevents the star from turning
-c_star_pin = 0.5;       // Chamfer at the top of the pin
-l_star_pin = 6;         // How far the pin reaches into the star (see README.md)
-a_star_pin_gap = 0.15;  // Clearance of the pin in the star per side and at the end (see README.md)
+c_star_pin = 0.5;       // Chamfer at the end of the pin
+l_star_pin = 6;         // How far the pin reaches into the snow cap (see README.md)
+a_star_pin_gap = 0.15;  // Clearance of the pin in the snow cap per side and at the end (see README.md)
 a_star_gap = 0.5;       // Smallest distance between star and snow (see README.md)
 
 // Logo
@@ -126,10 +124,10 @@ assert(N_corners >= 3 && N_corners <= 6, str("N_corners must be 3 to 6, is ", N_
 assert(N_tiers >= 3 && N_tiers <= 5, str("N_tiers must be 3 to 5, is ", N_tiers));
 assert(tip_style == "snowcap" || tip_style == "star", str("tip_style must be snowcap or star, is ", tip_style));
 assert(d_star_notch < d_star, "d_star_notch must be smaller than d_star");
+assert(c_star <= r_star_tip, "c_star must not be larger than r_star_tip");
 assert(h_star > 2*c_star, "c_star too large for h_star");
-assert((h_star - d_star_pin)/2 - a_star_pin_gap >= a_wall_thin, "Star too thin for the pin, increase h_star");
-assert(a_star_pin_flat + c_star_pin < d_star_pin/2, "Flat and chamfer too large for d_star_pin");
-assert(l_star_pin + a_star_pin_gap + a_wall_thin <= d_star_notch, "Pin too long for the star, decrease l_star_pin");
+assert(2*c_star_pin < 3*c_star, "c_star_pin too large for the pin");
+assert(h_tip_recess + h_snow - l_star_pin - a_star_pin_gap >= a_wall_thick, "Hole in the snow cap too deep, decrease l_star_pin");
 
 // ============================================================================
 // Derived values, do not edit
@@ -202,6 +200,9 @@ a_bore_corner = 180 - 360/N_corners;        // Interior angle of the cavity corn
 l_slot_fillet = a_bore*tan(180/N_corners) - w_cable_slot/2;     // From the corner to the slot edge
 r_slot_fillet = l_slot_fillet*tan(a_bore_corner/2);             // Radius, the fillet ends at the slot edge
 h_slot_fillet = 3*h_cable_slot;             // Full height, centered on the slot, 45° taper above and below
+
+// Star
+w_star_pin = 3*c_star;  // Width of the pin, chamfer, flat and chamfer are equally wide, as thick as the star
 
 // Logo
 y_logo_lid = (r_stem_flange + d_lid/2 - c_pot) / 2;   // Midway between flange and chamfer

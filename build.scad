@@ -3,7 +3,7 @@
 // Rendering entry point, selection via build_mode
 // Kommandozeile: openscad -o out.stl -D 'build_mode="all"' build.scad
 
-build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, snowcap, snowcap_pin, star]
+build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, snowcap, snowcap_hole, star]
 
 // include instead of use, so that command-line parameters apply in all parts
 include <defines.scad>
@@ -22,7 +22,7 @@ else if (build_mode == "stem") stem_print();
 else if (build_mode == "tree") tree_print();
 else if (build_mode == "light_channel") light_channel_print();
 else if (build_mode == "snowcap") snowcap_print();
-else if (build_mode == "snowcap_pin") snowcap_pin_print();
+else if (build_mode == "snowcap_hole") snowcap_hole_print();
 else if (build_mode == "star") star_print();
 else assert(false, str("Unknown build_mode: ", build_mode));
 
@@ -33,7 +33,7 @@ assembly_parts = [
     ["stem", "#5C3317", 1],
     ["tree", "ForestGreen", 1],
     ["snowcap", "Snow", 1],
-    ["snowcap_pin", "Snow", 1],
+    ["snowcap_hole", "Snow", 1],
     ["star", "Gold", 1],
     ["light_channel", "White", 0.8]
 ];
@@ -45,10 +45,10 @@ module assembly_part(part) {
     translate([0, 0, h_pot - h_lid]) {
         if (part == "stem") stem();
         if (part == "tree") rotate(a_tree_rot) tree();
-        // Only the selected tip: snow cap alone, or snow cap with pin and star
+        // Only the selected tip: snow cap alone, or snow cap with hole and star
         translate([0, 0, z_tree_top - h_tip_recess]) {
             if (part == "snowcap" && tip_style == "snowcap") snowcap();
-            if (part == "snowcap_pin" && tip_style == "star") snowcap_pin();
+            if (part == "snowcap_hole" && tip_style == "star") snowcap_hole();
             if (part == "star" && tip_style == "star") star();
         }
         if (part == "light_channel")

@@ -5,7 +5,7 @@
 set -euo pipefail
 
 TARGET_DIR="$(realpath -m "${1:-$(dirname "${BASH_SOURCE[0]}")/stl}")"
-PARTS=(box lid stem tree light_channel snowcap snowcap_pin star)
+PARTS=(box lid stem tree light_channel snowcap snowcap_hole star)
 
 # Readable part names for the output
 declare -A NAMES=(
@@ -15,7 +15,7 @@ declare -A NAMES=(
     [tree]="Tree"
     [light_channel]="Light channel"
     [snowcap]="Snow cap"
-    [snowcap_pin]="Snow cap (pin)"
+    [snowcap_hole]="Snow cap hole"
     [star]="Star"
 )
 

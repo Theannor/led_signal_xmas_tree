@@ -9,13 +9,13 @@ set -uo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
-PARTS=(box lid stem tree light_channel snowcap snowcap_pin star)
+PARTS=(box lid stem tree light_channel snowcap snowcap_hole star)
 VIEWS=(all section)
 CORNERS=(3 4 5 6)
 TIERS=(3 4 5)
 # Parts whose shape depends on N_corners only, and on N_corners and N_tiers
 CORNER_PARTS=(lid stem)
-GRID_PARTS=(tree light_channel snowcap snowcap_pin)
+GRID_PARTS=(tree light_channel snowcap snowcap_hole star)
 
 COMPARE=0
 MAX_JOBS=$(nproc)

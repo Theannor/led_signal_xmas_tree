@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// Snow cap: flat, smoothly rounded snow pile, optionally with a pin for the star
+// Snow cap: flat, smoothly rounded snow pile, optionally with a hole for the star
 // Drapes over the top of the tree, further down in the valleys than along the branches
 // Origin: center of the underside of the plug, sits in the recess of the top plate
 
@@ -115,15 +115,10 @@ module snow_cavity() {
 }
 
 // In the installed position, rotated with the tree
-// Optional children are added in the unrotated tree frame (z = z_tree_top at the top face)
-// before the cavity is cut, e.g. the pin for the star
 module snowcap() {
     translate([0, 0, -(z_tree_top - h_tip_recess)]) rotate(a_tree_rot) {
         difference() {
-            union() {
-                snow_body();
-                rotate(-a_tree_rot) children();
-            }
+            snow_body();
             // render() keeps the preview below the CSG limit for many corners
             render(convexity = 10) snow_cavity();
         }
@@ -135,16 +130,16 @@ module snowcap() {
 
 // Print position for now: upright, the tongues of snow in the valleys are cut flat and stand on the bed
 // Printability is still open
-module snowcap_print() {
+module snowcap_print(hole = false) {
     z_low = h_snow_valley + a_snow_thick*0.75 - h_tip_recess;
     intersection() {
-        translate([0, 0, z_low]) snowcap() children();
+        translate([0, 0, z_low]) if (hole) snowcap_hole(); else snowcap();
         translate([-d_tree, -d_tree, 0]) cube([2*d_tree, 2*d_tree, 2*d_tree]);
     }
 }
 
 // ============================================================================
-// Pin for the star
+// Hole for the star
 // ============================================================================
 
 // Profile of the dome: distance from the axis and depth below the apex, t = angle from the apex
@@ -162,31 +157,25 @@ k_star_low = (d_star/2*cos(36) - d_star_notch/2) / x_star_low;
 l_star_pin_free = a_star_gap + max([for (t = [0 : 90]) let (x = snow_dome_x(t))
     x <= x_star_low ? k_star_low*x - snow_dome_drop(t) : 0]);
 
-// Round with a flat toward -y, shared by the pin and the hole in the star
+// Rectangle as thick as the star with the same 45° chamfers, shared by the pin of the star and the hole, g = clearance
 module star_pin_profile(g = 0) {
-    intersection() {
-        circle(d = d_star_pin + 2*g);
-        translate([-d_star_pin, -d_star_pin/2 + a_star_pin_flat - g]) square(2*d_star_pin);
-    }
+    x = w_star_pin/2;
+    y = h_star/2;
+    offset(delta = g) polygon([
+        [x - c_star, -y], [x, -y + c_star], [x, y - c_star], [x - c_star, y],
+        [-x + c_star, y], [-x, y - c_star], [-x, -y + c_star], [-x + c_star, -y]]);
 }
 
-// Pin in the tree frame, starts inside the dome
-module star_pin() {
-    z_apex = z_tree_top + h_snow;
-    z_end = z_apex + l_star_pin_free + l_star_pin;
-    hull() {
-        translate([0, 0, z_apex - a_snow_thick])
-            linear_extrude(height = a_snow_thick + l_star_pin_free + l_star_pin - c_star_pin) star_pin_profile();
-        translate([0, 0, z_end - epsilon]) linear_extrude(height = epsilon) star_pin_profile(-c_star_pin);
+// Snow cap with a centered hole for the star, in the installed position
+module snowcap_hole() {
+    difference() {
+        snowcap();
+        translate([0, 0, h_tip_recess + h_snow - l_star_pin - a_star_pin_gap])
+            linear_extrude(height = l_star_pin + a_star_pin_gap + 1) star_pin_profile(a_star_pin_gap);
     }
-}
-
-// Snow cap with pin, in the installed position
-module snowcap_pin() {
-    snowcap() star_pin();
 }
 
 // Print position like the snow cap
-module snowcap_pin_print() {
-    snowcap_print() star_pin();
+module snowcap_hole_print() {
+    snowcap_print(hole = true);
 }

@@ -38,8 +38,8 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 | Tree | `tree` | 1 | Green | Upright on the closed floor, the top plate is printed as a bridge |
 | Light channel | `light_channel` | `N_corners` | Translucent | Upright on the closed floor, the cap at the top is printed as a bridge |
 | Snow cap | `snowcap` | 1 | White | Variant without star, print orientation still open |
-| Snow cap with pin | `snowcap_pin` | 1 | White | Variant for the star, replaces the plain snow cap, print orientation still open |
-| Star | `star` | 1 | Gold | Only with the pin variant, flat on its back, the hole for the pin is closed by a short bridge |
+| Snow cap with hole | `snowcap_hole` | 1 | White | Variant for the star, replaces the plain snow cap, print orientation still open |
+| Star | `star` | 1 | Gold | Only with the hole variant, flat on its back, the pin also lies on the bed |
 
 ## Design
 
@@ -50,10 +50,10 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 - **Trunk:** The lower part of the column is round. Its grooves receive the branches and center the tree.
 - **Tree:** A single part made of corner pieces with a shared top plate, a closed floor and round fillets between the branches. Tongues on the floor engage the trunk grooves. It hangs on the column and has 3 to 5 branch tiers with at most 45° overhang.
 - **Light channels:** U-profiles with a thin floor directly in front of the LED strips. They are glued between the legs of the tree and stand flush on the tree floor at the bottom.
-- **Snow cap:** Comes in two variants, plain or with a short pin for the star. A flat, smoothly rounded snow pile that is placed on top of the tree. It covers the top plate and all upper edges, and drapes further down in the valleys between the branches than along the branches. A plug sits in a recess in the top plate.
-- **Star:** A flat five-pointed star of constant thickness with 45° chamfers on both sides, plugged onto the pin of the snow cap. It stands upright and faces the front branch. The pin is round with a flat on the front, so the star cannot turn. The visible length of the pin follows from the shape of the dome, so that the lower points of the star stay clear of the snow for every `N_corners`. The star itself is the same for all configurations.
+- **Snow cap:** Comes in two variants, plain or with a hole for the pin of the star. A flat, smoothly rounded snow pile that is placed on top of the tree. It covers the top plate and all upper edges, and drapes further down in the valleys between the branches than along the branches. A plug sits in a recess in the top plate.
+- **Star:** A flat five-pointed star of constant thickness with 45° chamfers on both sides, plugged into the snow cap with a short pin. It stands upright and faces the front branch. The rectangular pin is as thick as the star, has the same chamfers and is three chamfers wide. It lies on the print bed together with the star and keeps it from turning. The visible length of the pin follows from the shape of the dome, so that the lower points of the star stay clear of the snow for every `N_corners`. Star and snow cap therefore have to be printed with the same configuration.
 
-| Snow cap | Snow cap with pin and star |
+| Snow cap | Snow cap with star |
 |:---:|:---:|
 | ![Snow cap on the tree](images/tip_snowcap.png) | ![Star on the tree](images/tip_star.png) |
 
@@ -96,11 +96,12 @@ All dimensions are in millimeters in `defines.scad`.
 | `h_cable_slot` | Height of the cable slots and of the notches at the top of the column |
 | `a_cable_slot_gap` | Distance between the cable slots and the LEDs |
 | `w_light_channel` | Inner width of the light channels |
-| `tip_style` | Tip shown in the `all` and `section` views: `snowcap` (plain) or `star` (snow cap with pin and star) |
+| `tip_style` | Tip shown in the `all` and `section` views: `snowcap` (plain) or `star` (snow cap with hole and star) |
 | `h_snow`, `a_snow_thick` | Height of the snow dome above the top plate, thickness of the snow layer |
 | `h_snow_ridge`, `h_snow_valley` | How far the snow reaches down along the branches and in the valleys |
 | `d_star`, `d_star_notch`, `h_star` | Diameter of the star across the tips (before rounding) and across the inner corners, thickness |
-| `d_star_pin`, `l_star_pin`, `a_star_pin_gap` | Diameter of the pin, depth in the star, clearance |
+| `l_star_pin`, `a_star_pin_gap` | Depth of the pin in the snow cap, clearance |
+| `c_star` | Chamfer of the star and the pin, the pin is `3 × c_star` wide |
 | `a_star_gap` | Smallest distance between star and snow |
 | `a_glue_gap`, `a_trunk_gap`, `a_tip_gap`, `a_snow_gap` | Clearance at glue joints, trunk grooves, plug recess and snow cap |
 
@@ -117,8 +118,8 @@ All dimensions are in millimeters in `defines.scad`.
 9. Snap the lid into the box.
 10. Slide the light channels between the legs of the tree from the outside and glue them in place.
 11. Lower the tree over the column from above so that the branches engage the grooves in the trunk.
-12. Place the snow cap (plain or with pin) on top of the tree, with the plug in the recess of the top plate and the flat of the pin facing the front branch, and glue it in place.
-13. For the variant with pin: plug the star onto the pin and glue it in place.
+12. Place the snow cap (plain or with hole) on top of the tree, with the plug in the recess of the top plate and the long side of the hole pointing toward the front branch, and glue it in place.
+13. For the variant with hole: plug the pin of the star into the hole and glue it in place.
 
 ## License
 

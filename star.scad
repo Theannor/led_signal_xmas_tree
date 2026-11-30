@@ -1,6 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// Flat five-pointed star, plugged onto the pin of the snow cap
+// Flat five-pointed star with a pin, plugged into the hole of the snow cap
 // Stands upright in the x-z plane, the front faces -y like the front branch
 // Origin: center of the underside of the plug of the snow cap
 
@@ -11,43 +11,50 @@ include <snowcap.scad>
 star_edge_dx = d_star/2 - d_star_notch/2*cos(36);
 star_edge_dy = d_star_notch/2*sin(36);
 r_star_edge = d_star/2*star_edge_dy / sqrt(pow(star_edge_dx, 2) + pow(star_edge_dy, 2));
-assert(c_star < r_star_edge, "c_star too large for the star");
+assert(r_star_tip < r_star_edge, "r_star_tip too large for the star");
 
-// Outline, one point toward +y
-module star_outline() {
-    offset(r = r_star_tip) offset(delta = -r_star_tip)
-        polygon([for (i = [0 : 9]) let (r = (i % 2 == 0 ? d_star : d_star_notch)/2, a = 90 + i*36)
-            [r*cos(a), r*sin(a)]]);
+// Corners of the outline after moving all edges inward by r_star_tip, one point toward +y
+function star_corner(i) = let (a = 90 + i*36)
+    ((i + 10) % 2 == 0 ? d_star : d_star_notch)/2 * (1 - r_star_tip/r_star_edge) * [cos(a), sin(a)];
+
+// Rounds the tips and chamfers both sides at exactly 45°, also at the tips
+module star_edge_tool() {
+    cylinder(r = r_star_tip, h = h_star - 2*c_star, center = true, $fn = 32);
+    for (m = [0, 1]) mirror([0, 0, m]) translate([0, 0, h_star/2 - c_star])
+        cylinder(r1 = r_star_tip, r2 = r_star_tip - c_star, h = c_star, $fn = 32);
 }
 
-// Lying star around its center, front toward +z, chamfered on both sides
-// Scaling moves all edges inward by the same distance
+// Lying star around its center, front toward +z, one convex piece per point
 module star_plate() {
-    for (m = [0, 1]) mirror([0, 0, m]) {
-        translate([0, 0, h_star/2 - c_star])
-            linear_extrude(height = c_star, scale = 1 - c_star/r_star_edge) star_outline();
-    }
-    translate([0, 0, -h_star/2 + c_star])
-        linear_extrude(height = h_star - 2*c_star) star_outline();
+    for (i = [0 : 2 : 8]) hull()
+        for (p = [[0, 0], star_corner(i - 1), star_corner(i), star_corner(i + 1)])
+            translate(p) star_edge_tool();
 }
 
-// Lying star with the hole for the pin, opens into the lower notch
+// Pin below the notch, in the installed orientation, z = 0 is the notch
+// Reaches into the star, so that it is also connected at the chamfer of the back
+module star_pin() {
+    z_end = -l_star_pin_free - l_star_pin;
+    hull() {
+        translate([0, 0, z_end + c_star_pin])
+            linear_extrude(height = -z_end - c_star_pin + 2.5*c_star) star_pin_profile();
+        translate([0, 0, z_end]) linear_extrude(height = epsilon) star_pin_profile(-c_star_pin);
+    }
+}
+
+// Lying star with the pin
 module star_lying() {
-    difference() {
-        star_plate();
-        translate([0, -d_star, 0]) rotate([-90, 0, 0])
-            linear_extrude(height = d_star - d_star_notch/2 + l_star_pin + a_star_pin_gap)
-                star_pin_profile(a_star_pin_gap);
-    }
+    star_plate();
+    translate([0, -d_star_notch/2, 0]) rotate([-90, 0, 0]) star_pin();
 }
 
-// In the installed position, upright on the pin
+// In the installed position, upright with the pin in the snow cap
 module star() {
     translate([0, 0, h_tip_recess + h_snow + l_star_pin_free + d_star_notch/2])
         rotate([90, 0, 0]) star_lying();
 }
 
-// Print position: lying on the back, the flat of the hole is at the top and printed as a short bridge
+// Print position: lying on the back, the pin also lies on the bed
 module star_print() {
     translate([0, 0, h_star/2]) star_lying();
 }
