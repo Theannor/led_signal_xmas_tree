@@ -16,7 +16,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 | Branch tiers | 5 |
 | LEDs | 24 (6 per side) |
 | Tree width | 100 mm |
-| Total height | about 198 mm |
+| Total height | about 206 mm |
 | Flower pot | Ø 68 mm at the bottom, Ø 84 mm at the rim, 50 mm high |
 
 ## Materials
@@ -94,6 +94,8 @@ All dimensions are in millimeters in `defines.scad`.
 | `h_stem_flange`, `a_stem_flange`, `a_stem_gap` | Flange of the LED holder and clearance in the lid hole |
 | `d_tree` | Tree width at the lowest tier |
 | `h_trunk` | Height of the trunk below the LEDs |
+| `h_cable_slot` | Height of the cable slots and of the notches at the top of the column |
+| `a_cable_slot_gap` | Distance between the cable slots and the LEDs |
 | `w_light_channel` | Inner width of the light channels |
 | `d_topper_ball` | Diameter of the ball on the topper |
 | `topper_style` | Tip shown in the `all` and `section` views: `topper`, `snowcap` or `star` |

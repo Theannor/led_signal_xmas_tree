@@ -49,13 +49,13 @@ module stem() {
     }
 }
 
-// Per side face, one slot below and one open notch above the LED area
+// Per side face, one slot at a distance below and one open notch above the LED area
 module cable_slots() {
     a_face = r_column * cos(180/N_corners);     // Distance of the side face from the center
 
     for (i = [0 : N_corners - 1])
         rotate([0, 0, 180/N_corners + i*360/N_corners])
-            for (slot = [[z_led - h_cable_slot, h_cable_slot], [z_led_top, z_top - z_led_top + epsilon]])
+            for (slot = [[z_trunk_top, h_cable_slot], [z_led_top, z_top - z_led_top + epsilon]])
                 translate([a_face - a_wall_thin - epsilon, -w_cable_slot/2, slot[0]])
                     cube([a_wall_thin + 1, w_cable_slot, slot[1]]);
 }

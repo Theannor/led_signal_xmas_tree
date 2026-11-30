@@ -11,7 +11,7 @@
 N_corners = 4;          // Number of tree corners, 3 to 6 (see README.md)
 N_tiers = 5;            // Number of branch tiers, 3 to 5 (see README.md)
 d_tree = 100;           // Tree diameter at the lowest tier (see README.md)
-h_trunk = 10;           // Height of the trunk below the LEDs (see README.md)
+h_trunk = 15;           // Height of the trunk below the LEDs (see README.md)
 r_tree_round = 2;       // Rounding of the silhouette
 fn_fillet = 144;        // Segments per full circle of the fillets
 
@@ -75,7 +75,8 @@ d_stem_key = 1.2;       // Protrusion of the key beyond the trunk
 
 // Column
 w_cable_slot = 5;       // Width of the cable slots
-h_cable_slot = 2;       // Height of the cable slots
+h_cable_slot = 5;       // Height of the cable slots and of the notches at the top (see README.md)
+a_cable_slot_gap = 2;   // Distance between the cable slots and the LED area (see README.md)
 
 // Branches
 w_light_channel = 6;    // Inner width of the light channels (see README.md)
@@ -162,7 +163,7 @@ assert(z_usb_chamfer < z_pot_rim, str("45° chamfer ends at z = ", z_usb_chamfer
 s_column = w_led + 2*a_wall_thin;                   // Width of one side face
 r_column = s_column / (2*sin(180/N_corners));       // Radius across the corners
 r_column_bore = r_column - a_wall_thin/cos(180/N_corners);  // Radius of the cavity
-h_column = h_trunk + N_leds*l_led + a_wall_thick;   // Height above the lid
+h_column = h_trunk + N_leds*l_led + h_cable_slot;   // Height above the lid
 
 // Branches
 a_column = r_column * cos(180/N_corners);   // Distance of the side face from the center
@@ -171,7 +172,8 @@ z_led_top = z_led + N_leds*l_led;           // End of the LED area
 z_top = h_lid + h_column;                   // Top edge of the column
 a_tree_rot = -90 - 180/N_corners;           // Rotation of column and tree, one branch points toward -y
 z_tree_top = z_top + a_wall_thick;          // Top face of tree and light channels
-z_tree_bottom = z_led - h_cable_slot - a_slot_cover;    // Underside of the tree
+z_trunk_top = z_led - a_cable_slot_gap - h_cable_slot;  // Top edge of the round trunk, start of the cable slots
+z_tree_bottom = z_trunk_top - a_slot_cover;     // Underside of the tree
 z_tree_floor = z_tree_bottom + a_wall_thick;    // Top face of the tree floor
 z_channel_bottom = z_tree_floor + a_glue_gap;   // Underside of the light channels, which stand on the tree floor
 y_light_inner = w_light_channel/2;          // half the inner width of the light channel
@@ -179,11 +181,12 @@ y_light_outer = y_light_inner + a_wall_thin;    // half the outer width of the l
 y_leg_in = y_light_outer + a_glue_gap;      // Inner side of the leg
 y_leg_out = y_leg_in + a_wall_thick;        // Outer side of the leg, half the cap width
 x_tree_in = a_column + h_strip + a_strip_gap;             // Inner edge of the branches
-z_trunk_top = z_led - h_cable_slot;         // Top edge of the round trunk
 r_trunk = sqrt(pow(x_tree_in - a_trunk_gap + d_trunk_groove, 2) + pow(y_leg_out + a_trunk_gap, 2));  // Radius of the trunk
 z_stem_bottom = -h_lid_drop - h_stem_flange;    // Underside of the flange, z = 0 is the height without the drop
 r_stem_flange = r_trunk + a_stem_flange;    // Outer radius of the flange
 r_lid_hole = r_trunk + a_stem_gap;          // Radius of the center hole in the lid
+
+assert(z_tree_bottom > h_lid, str("Tree touches the pot rim, increase h_trunk, z_tree_bottom = ", z_tree_bottom));
 
 // Fillets in the inner corners of the column at the lower cable slots
 a_bore = a_column - a_wall_thin;            // Distance of the inner side faces from the center

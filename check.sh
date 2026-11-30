@@ -267,6 +267,7 @@ queue "N_corners=2" wrap_reject -D 'build_mode="box"' -D N_corners=2
 queue "N_corners=7" wrap_reject -D 'build_mode="box"' -D N_corners=7
 queue "N_tiers=2" wrap_reject -D 'build_mode="box"' -D N_tiers=2
 queue "N_tiers=6" wrap_reject -D 'build_mode="box"' -D N_tiers=6
+queue "h_trunk=5" wrap_reject -D 'build_mode="box"' -D h_trunk=5
 queue "unknown build_mode" wrap_reject -D 'build_mode="does_not_exist"'
 run_queue
 
