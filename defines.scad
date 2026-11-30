@@ -80,7 +80,7 @@ a_cable_slot_gap = 2;   // Distance between the cable slots and the LED area (se
 
 // Branches
 w_light_channel = 6;    // Inner width of the light channels (see README.md)
-a_glue_gap = 0.1;       // Glue gap between light channel and tree (see README.md)
+a_glue_gap = 0.25;      // Glue gap between light channel and tree (see README.md)
 a_slot_cover = 4;       // Extension of the tree below the cable slots, reaches into the trunk grooves
 a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per side (see README.md)
 d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
