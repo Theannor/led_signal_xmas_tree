@@ -3,7 +3,7 @@
 LED Christmas tree in OpenSCAD. Design, parts, printing and assembly: see [README.md](README.md).
 
 ## Stack
-- OpenSCAD 2021.01, no external libraries
+- OpenSCAD 2026.07.26 (Manifold backend, CGAL as fallback), 2021.01 also works, no external libraries
 
 ## Conventions
 - All dimensions in mm as named parameters in `defines.scad`
