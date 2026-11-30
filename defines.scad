@@ -10,13 +10,13 @@
 // Tree
 N_corners = 4;          // Number of tree corners, 3 to 6 (see README.md)
 N_tiers = 5;            // Number of branch tiers, 3 to 5 (see README.md)
-d_tree = 100;           // Tree diameter at the lowest tier (see README.md)
+d_tree = 84;            // Tree diameter at the lowest tier (see README.md)
 h_trunk = 15;           // Height of the trunk below the LEDs (see README.md)
 r_tree_round = 2;       // Rounding of the silhouette
 fn_fillet = 144;        // Segments per full circle of the fillets
 
 // LED strip
-N_leds = 6;             // Number of LEDs per column side (see README.md)
+N_leds = 5;             // Number of LEDs per column side (see README.md)
 w_led = 10;             // Width of the LED strip (see README.md)
 l_led = 16;             // Length of one LED in the strip (see README.md)
 h_strip = 2;            // Height of the LED strip, distance of the branches from the column (see README.md)
@@ -27,10 +27,10 @@ a_wall_thick = 2;       // normal walls
 a_wall_thin = 0.8;      // thin walls
 
 // Flower pot for ESP32 D1 mini
-d_pot_bottom = 68;      // Outer diameter at the bottom (see README.md)
-d_pot_top = 84;         // Largest outer diameter, at the rim (see README.md)
-h_pot = 50;             // Total height (see README.md)
-h_pot_rim = 10;         // Height of the rim including the 45° transition (see README.md)
+d_pot_bottom = 60;      // Outer diameter at the bottom (see README.md)
+d_pot_top = 70;         // Largest outer diameter, at the rim (see README.md)
+h_pot = 36;             // Total height (see README.md)
+h_pot_rim = 9;          // Height of the rim including the 45° transition (see README.md)
 a_pot_rim = 2;          // Protrusion of the rim beyond the cone (see README.md)
 c_pot = 0.6;            // Chamfer at top and bottom
 fn_pot = 96;            // Segments of pot and lid
@@ -102,7 +102,7 @@ h_snow_valley = 9;      // How far the snow reaches down in the valleys between 
 a_snow_gap = 0.15;      // Clearance between snow cap and tree per side (see README.md)
 
 // Star on a snow cap base, alternative to topper and snow cap
-d_star = 40;            // Diameter across the tips (see README.md)
+d_star = 33;            // Diameter across the tips (see README.md)
 d_star_tip = 8;         // Diameter of the capsules at the tips
 l_star_tip = 10;        // Cylinder length of the tip capsules along y
 d_star_core = 14;       // Diameter of the center capsule
@@ -152,12 +152,14 @@ y_usb_face = y_usb_inner + a_usb_wall;      // vertical back wall of the USB nic
 z_usb = a_wall_thick + h_esp_air + h_esp + h_usb/2;     // Center of the USB socket
 z_usb_niche_top = z_usb + d_usb_plug/2;     // Top edge of the niche at the back wall
 z_usb_chamfer = (r_pot_bottom - y_usb_face + z_usb_niche_top) / (1 - k_pot);    // End of the 45° chamfer
+z_usb_body_lid = z_usb_niche_top + a_wall_thick + r_pot_seat - y_usb_inner;     // Top of the material around the niche at the edge of the lid seat
 
 assert(k_pot >= 0 && k_pot < 1, str("Pot wall must be steeper than 45°, k_pot = ", k_pot));
 assert(h_pot_rim >= a_pot_rim + h_lid + h_lid_drop, "h_pot_rim too small for 45° transition and lowered lid seat");
 assert(2*y_usb_inner >= l_esp_holder, str("ESP32 holder does not fit into the pot floor, increase d_pot_bottom"));
 assert(y_usb_face < r_pot(z_usb), "USB back wall lies outside the pot wall");
 assert(z_usb_chamfer < z_pot_rim, str("45° chamfer ends at z = ", z_usb_chamfer, ", above the rim at z = ", z_pot_rim));
+assert(z_usb_body_lid <= z_lid_seat, str("USB niche reaches into the lid, increase h_pot, z_usb_body_lid = ", z_usb_body_lid, ", lid seat at z = ", z_lid_seat));
 
 // Column
 s_column = w_led + 2*a_wall_thin;                   // Width of one side face
