@@ -6,7 +6,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 
 ![Rendered model of the LED Christmas tree with the star on the box](images/xmas_tree.png)
 
-> **Status:** The model has not been test-printed yet. Fits, glue gaps and the lighting effect have only been checked on the computer.
+> **Status:** The model has been test-printed. The parts fit and the lighting effect works well.
 
 ## Default configuration
 
