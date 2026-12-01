@@ -245,7 +245,8 @@ else
     exit 1
 fi
 for file in build.scad defines.scad box.scad lid.scad stem.scad tree.scad snowcap.scad star.scad \
-            generator.sh fonts/Space_Mono/SpaceMono-Bold.ttf; do
+            generator.sh release.sh fonts/Space_Mono/SpaceMono-Bold.ttf fonts/Space_Mono/OFL.txt \
+            fonts/Dongle/Dongle-Regular.ttf fonts/Dongle/OFL.txt; do
     if [ -s "$file" ]; then report ok "$file" "present"; else report fail "$file" "missing"; fi
 done
 
@@ -258,6 +259,13 @@ same_list "build_mode branches" "$(sorted "${PARTS[@]}" "${VIEWS[@]}")" \
     "$(sorted "$(grep -oE 'build_mode == "[a-z_]+"' build.scad | cut -d'"' -f2 | tr '\n' ' ')")"
 same_list "Parts in assembly()" "$expected" \
     "$(sorted "$(sed -n '/^assembly_parts = \[/,/^\];/p' build.scad | grep -oE '\["[a-z_]+"' | cut -d'"' -f2 | tr '\n' ' ')")"
+
+version_number=$(sed -nE 's/^txt_version = "([^"]*)";.*/\1/p' defines.scad)
+if [[ "$version_number" =~ ^20[0-9]{2}\.[1-9][0-9]*$ ]]; then
+    report ok "txt_version" "$version_number"
+else
+    report fail "txt_version" "expected <year>.<number>, found [$version_number]"
+fi
 
 # ---------------------------------------------------------------------------
 section "Printed parts (default parameters)"
@@ -297,6 +305,7 @@ queue "N_tiers=2" wrap_reject -D 'build_mode="box"' -D N_tiers=2
 queue "N_tiers=6" wrap_reject -D 'build_mode="box"' -D N_tiers=6
 queue "h_pot=33" wrap_reject -D 'build_mode="box"' -D h_pot=33
 queue "h_trunk=5" wrap_reject -D 'build_mode="box"' -D h_trunk=5
+queue "txt_version too long" wrap_reject -D 'build_mode="box"' -D 'txt_version="2026.1000"'
 queue "unknown build_mode" wrap_reject -D 'build_mode="does_not_exist"'
 run_queue
 

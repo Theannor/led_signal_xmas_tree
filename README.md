@@ -43,7 +43,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 
 ## Design
 
-- **Box:** Flower pot with a rim and an internal holder for the ESP32. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board.
+- **Box:** Flower pot with a rim and an internal holder for the ESP32. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off.
 - **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder.
 - **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below. The flange serves as a stop and gluing surface, and the key sets the rotational position.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
@@ -88,6 +88,7 @@ All dimensions are in millimeters in `defines.scad`.
 | `w_led`, `l_led`, `h_strip` | Width, LED pitch and height of the strip |
 | `d_pot_bottom`, `d_pot_top`, `h_pot` | Diameter at the bottom and at the rim, height of the pot |
 | `h_pot_rim`, `a_pot_rim` | Height and protrusion of the pot rim |
+| `txt_version`, `h_version`, `a_version_height` | Version number in the pot, its font size and height |
 | `h_lid_drop` | Drop of the lid below the top edge of the pot |
 | `N_soil`, `d_soil`, `h_soil`, `seed_soil` | Number, size, height and distribution of the soil crumbs |
 | `h_stem_flange`, `a_stem_flange`, `a_stem_gap` | Flange of the LED holder and clearance in the lid hole |
@@ -121,10 +122,26 @@ All dimensions are in millimeters in `defines.scad`.
 12. Place the snow cap (plain or with hole) on top of the tree, with the plug in the recess of the top plate and the long side of the hole pointing toward the front branch, and glue it in place.
 13. For the variant with hole: plug the pin of the star into the hole and glue it in place.
 
+## Releases
+
+Versions follow the scheme `<year>.<number>`, for example `2026.1`. The number starts at 1 every year. `txt_version` in `defines.scad` is the only place where the version is set. It appears in the pot and becomes the git tag.
+
+1. Export the parts of the new version and print them:
+
+   ```bash
+   ./generator.sh stl/2026.1
+   ```
+
+2. If the test print fails, fix the model, commit and export again. The number stays the same until it is released.
+3. If it works, update the status at the top of this file, commit and run `./release.sh`. It requires a clean `main`, runs `check.sh`, makes sure that the STLs in `stl/<version>/` match the model, packs them with the sources into `stl/release/` and creates the tag locally. With `--dry-run` it creates no tag.
+4. Push the tag and create the GitHub release with the two commands printed by `release.sh`.
+5. Increase `txt_version` before changing the model again.
+
 ## License
 
 This project is licensed under the
 [CERN Open Hardware Licence Version 2 – Strongly Reciprocal](LICENSE) (CERN-OHL-S-2.0).
 
-The included *Space Mono* font is licensed under the
-[SIL Open Font License 1.1](fonts/Space_Mono/OFL.txt).
+The included fonts *Space Mono* (logo) and *Dongle* (version number) are licensed under the
+SIL Open Font License 1.1 (see [Space Mono](fonts/Space_Mono/OFL.txt) and
+[Dongle](fonts/Dongle/OFL.txt)).

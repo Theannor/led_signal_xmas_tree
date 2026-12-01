@@ -112,6 +112,12 @@ h_logo = 12;            // Font size
 a_logo_depth = 0.6;     // Engraving depth in the floor
 h_logo_lid = 8;         // Font size on the underside of the lid
 
+// Version, raised on the floor inside the pot
+txt_version = "2026.1"; // <year>.<number>, also the git tag of the release (see README.md)
+h_version = 9;          // Font size (see README.md)
+a_version_height = 0.6; // Height of the text above the floor (see README.md)
+a_version_gap = 0.8;    // Distance between text and ESP32 holder
+
 // General
 a_section = 1000;       // Edge length of the cuboid for the section view
 epsilon = 0.01;         // Overlap for clean Boolean operations
@@ -202,6 +208,14 @@ h_slot_fillet = 3*h_cable_slot;             // Full height, centered on the slot
 
 // Star
 w_star_pin = 3*c_star;  // Width of the pin, chamfer, flat and chamfer are equally wide, as thick as the star
+
+// Version, between ESP32 holder and pot wall
+// Width and height of the text are upper estimates for Dongle Regular, the dot is narrower than the digits
+x_version = w_esp_holder/2 + a_version_gap;     // Side of the text facing the holder
+w_version = h_version*(0.465*(len(txt_version) - 1) + 0.27);    // Width of the text
+d_version = 0.6*h_version;                      // Height of the characters
+assert(norm([x_version + d_version, w_version/2]) <= r_pot(a_wall_thick) - a_wall_thick,
+    "txt_version does not fit next to the ESP32 holder, shorten it or decrease h_version");
 
 // Logo
 y_logo_lid = (r_stem_flange + d_lid/2 - c_pot) / 2;   // Midway between flange and chamfer

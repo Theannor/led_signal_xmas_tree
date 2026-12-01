@@ -5,6 +5,7 @@
 
 include <defines.scad>
 use <fonts/Space_Mono/SpaceMono-Bold.ttf>
+use <fonts/Dongle/Dongle-Regular.ttf>
 
 module box() {
     y_press_hole = y_usb_inner - l_esp + d_press_hole/2;
@@ -21,6 +22,7 @@ module box() {
                 usb_shape(d_usb_plug + 2*a_wall_thick, y_usb_inner, true);
             }
             esp_holder();
+            version_text();
 
             // Snap-fit noses for the lid
             for (s = [-1, 1])
@@ -107,6 +109,13 @@ module usb_shape(d, y_back, to_floor = false) {
         usb_slice(d, y_out, 0, to_floor);
         usb_slice(d, y_out, y_out - y_back, to_floor);
     }
+}
+
+// Version number on the floor next to the board holder, readable with the board installed
+module version_text() {
+    translate([x_version + d_version/2, 0, a_wall_thick - epsilon]) rotate(90)
+        linear_extrude(height = a_version_height + epsilon)
+            text(txt_version, font = "Dongle:style=Regular", size = h_version, valign = "center", halign = "center");
 }
 
 // Holder for the board, the USB edge rests against the inner wall of the niche
