@@ -27,14 +27,14 @@ a_wall_thick = 2;       // normal walls
 a_wall_thin = 0.8;      // thin walls
 
 // Flower pot for ESP32 D1 mini
-d_pot_bottom = 60;      // Outer diameter at the bottom (see README.md)
-d_pot_top = 70;         // Largest outer diameter, at the rim (see README.md)
-h_pot = 36;             // Total height (see README.md)
+d_pot_bottom = 57;      // Outer diameter at the bottom (see README.md)
+d_pot_top = 67;         // Largest outer diameter, at the rim (see README.md)
+h_pot = 35;             // Total height (see README.md)
 h_pot_rim = 9;          // Height of the rim including the 45° transition (see README.md)
 a_pot_rim = 2;          // Protrusion of the rim beyond the cone (see README.md)
 c_pot = 0.6;            // Chamfer at top and bottom
 fn_pot = 96;            // Segments of pot and lid
-a_esp_gap = 0.5;        // Minimum clearance from the holder corners to the inner wall
+a_esp_gap = 0.5;        // Minimum clearance to the inner wall, for the front holder corners and the board, the rear holder corners may reach into the wall
 
 // ESP32 D1 mini
 w_esp = 31.7;           // Width of the board
@@ -114,9 +114,9 @@ h_logo_lid = 8;         // Font size on the underside of the lid
 
 // Version, raised on the floor inside the pot
 txt_version = "2026.1"; // <year>.<number>, also the git tag of the release (see README.md)
-h_version = 9;          // Font size (see README.md)
+h_version = 5.5;         // Font size (see README.md)
 a_version_height = 0.6; // Height of the text above the floor (see README.md)
-a_version_gap = 0.8;    // Distance between text and ESP32 holder
+a_version_gap = 0.75;   // Distance between text and ESP32 holder
 
 // General
 a_section = 1000;       // Edge length of the cuboid for the section view
@@ -165,7 +165,11 @@ z_usb_body_lid = z_usb_niche_top + a_wall_thick + r_pot_seat - y_usb_inner;     
 
 assert(k_pot >= 0 && k_pot < 1, str("Pot wall must be steeper than 45°, k_pot = ", k_pot));
 assert(h_pot_rim >= a_pot_rim + h_lid + h_lid_drop, "h_pot_rim too small for 45° transition and lowered lid seat");
-assert(2*y_usb_inner >= l_esp_holder, str("ESP32 holder does not fit into the pot floor, increase d_pot_bottom"));
+// The rear corners of the holder may reach into the pot wall, but not through it, and the board itself must stay clear of the wall
+assert(norm([w_esp_holder/2, l_esp_holder - y_usb_inner]) <= r_pot(a_wall_thick)*cos(180/fn_pot),
+    "ESP32 holder reaches through the pot wall, increase d_pot_bottom");
+assert(norm([w_esp/2, l_esp - y_usb_inner]) + a_esp_gap <= (r_pot(a_wall_thick) - a_wall_thick)*cos(180/fn_pot),
+    "ESP32 board does not fit into the pot, increase d_pot_bottom");
 assert(y_usb_face < r_pot(z_usb), "USB back wall lies outside the pot wall");
 assert(z_usb_chamfer < z_pot_rim, str("45° chamfer ends at z = ", z_usb_chamfer, ", above the rim at z = ", z_pot_rim));
 assert(z_usb_body_lid <= z_lid_seat, str("USB niche reaches into the lid, increase h_pot, z_usb_body_lid = ", z_usb_body_lid, ", lid seat at z = ", z_lid_seat));
@@ -210,10 +214,10 @@ h_slot_fillet = 3*h_cable_slot;             // Full height, centered on the slot
 w_star_pin = 3*c_star;  // Width of the pin, chamfer, flat and chamfer are equally wide, as thick as the star
 
 // Version, between ESP32 holder and pot wall
-// Width and height of the text are upper estimates for Dongle Regular, the dot is narrower than the digits
+// Width and height of the text are upper estimates for Pathway Gothic One Regular, the dot is narrower than the digits
 x_version = w_esp_holder/2 + a_version_gap;     // Side of the text facing the holder
-w_version = h_version*(0.465*(len(txt_version) - 1) + 0.27);    // Width of the text
-d_version = 0.6*h_version;                      // Height of the characters
+w_version = h_version*(0.58*(len(txt_version) - 1) + 0.23);     // Width of the text
+d_version = 1.02*h_version;                     // Height of the characters
 assert(norm([x_version + d_version, w_version/2]) <= r_pot(a_wall_thick) - a_wall_thick,
     "txt_version does not fit next to the ESP32 holder, shorten it or decrease h_version");
 

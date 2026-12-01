@@ -10,7 +10,7 @@ LED Christmas tree in OpenSCAD. Design, parts, printing and assembly: see [READM
 - Include files with `include`, not `use`, otherwise `-D` parameters have no effect in the parts
 - Each component is its own module
 - Each new part gets its own `build_mode` (print position) in `build.scad`, an entry in `generator.sh`, and is added to `assembly()`
-- Logo `{kd}` in Space Mono Bold, version number in Dongle Regular, the fonts are in `fonts/`
+- Logo `{kd}` in Space Mono Bold, version number in Pathway Gothic One Regular, the fonts are in `fonts/`
 
 ## Constraints
 - `N_corners` 3–6 and `N_tiers` 3–5 must always work

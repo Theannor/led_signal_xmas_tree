@@ -5,7 +5,7 @@
 
 include <defines.scad>
 use <fonts/Space_Mono/SpaceMono-Bold.ttf>
-use <fonts/Dongle/Dongle-Regular.ttf>
+use <fonts/Pathway_Gothic_One/PathwayGothicOne-Regular.ttf>
 
 module box() {
     y_press_hole = y_usb_inner - l_esp + d_press_hole/2;
@@ -115,7 +115,7 @@ module usb_shape(d, y_back, to_floor = false) {
 module version_text() {
     translate([x_version + d_version/2, 0, a_wall_thick - epsilon]) rotate(90)
         linear_extrude(height = a_version_height + epsilon)
-            text(txt_version, font = "Dongle:style=Regular", size = h_version, valign = "center", halign = "center");
+            text(txt_version, font = "Pathway Gothic One:style=Regular", size = h_version, valign = "center", halign = "center");
 }
 
 // Holder for the board, the USB edge rests against the inner wall of the niche

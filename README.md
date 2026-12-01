@@ -17,7 +17,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 | LEDs | 24 (6 per side) |
 | Tree width | 94 mm |
 | Total height | about 152 mm with the star |
-| Flower pot | Ø 60 mm at the bottom, Ø 70 mm at the rim, 36 mm high |
+| Flower pot | Ø 57 mm at the bottom, Ø 67 mm at the rim, 35 mm high |
 
 ## Materials
 
@@ -43,7 +43,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 
 ## Design
 
-- **Box:** Flower pot with a rim and an internal holder for the ESP32. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off.
+- **Box:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off.
 - **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder.
 - **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below. The flange serves as a stop and gluing surface, and the key sets the rotational position.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
@@ -142,6 +142,6 @@ Versions follow the scheme `<year>.<number>`, for example `2026.1`. The number s
 This project is licensed under the
 [CERN Open Hardware Licence Version 2 – Strongly Reciprocal](LICENSE) (CERN-OHL-S-2.0).
 
-The included fonts *Space Mono* (logo) and *Dongle* (version number) are licensed under the
+The included fonts *Space Mono* (logo) and *Pathway Gothic One* (version number) are licensed under the
 SIL Open Font License 1.1 (see [Space Mono](fonts/Space_Mono/OFL.txt) and
-[Dongle](fonts/Dongle/OFL.txt)).
+[Pathway Gothic One](fonts/Pathway_Gothic_One/OFL.txt)).

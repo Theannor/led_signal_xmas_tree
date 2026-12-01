@@ -246,7 +246,7 @@ else
 fi
 for file in build.scad defines.scad box.scad lid.scad stem.scad tree.scad snowcap.scad star.scad \
             generator.sh release.sh fonts/Space_Mono/SpaceMono-Bold.ttf fonts/Space_Mono/OFL.txt \
-            fonts/Dongle/Dongle-Regular.ttf fonts/Dongle/OFL.txt; do
+            fonts/Pathway_Gothic_One/PathwayGothicOne-Regular.ttf fonts/Pathway_Gothic_One/OFL.txt; do
     if [ -s "$file" ]; then report ok "$file" "present"; else report fail "$file" "missing"; fi
 done
 
@@ -304,6 +304,7 @@ queue "N_corners=7" wrap_reject -D 'build_mode="box"' -D N_corners=7
 queue "N_tiers=2" wrap_reject -D 'build_mode="box"' -D N_tiers=2
 queue "N_tiers=6" wrap_reject -D 'build_mode="box"' -D N_tiers=6
 queue "h_pot=33" wrap_reject -D 'build_mode="box"' -D h_pot=33
+queue "d_pot_bottom=56" wrap_reject -D 'build_mode="box"' -D d_pot_bottom=56
 queue "h_trunk=5" wrap_reject -D 'build_mode="box"' -D h_trunk=5
 queue "txt_version too long" wrap_reject -D 'build_mode="box"' -D 'txt_version="2026.1000"'
 queue "unknown build_mode" wrap_reject -D 'build_mode="does_not_exist"'
