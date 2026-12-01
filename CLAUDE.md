@@ -6,6 +6,7 @@ LED Christmas tree in OpenSCAD. Design, parts, printing and assembly: see [READM
 - OpenSCAD 2026.07.26 (Manifold backend, CGAL as fallback), 2021.01 also works, no external libraries
 
 ## Conventions
+- Everything in the repository is in English: README.md, CLAUDE.md, code comments, parameter names, assert and script messages, and commit messages, regardless of the language of the conversation
 - All dimensions in mm as named parameters in `defines.scad`
 - Include files with `include`, not `use`, otherwise `-D` parameters have no effect in the parts
 - Each component is its own module

@@ -11,7 +11,7 @@
 N_corners = 4;          // Number of tree corners, 3 to 6 (see README.md)
 N_tiers = 5;            // Number of branch tiers, 3 to 5 (see README.md)
 d_tree = 94;            // Tree diameter at the lowest tier (see README.md)
-h_trunk = 15;           // Height of the trunk below the LEDs (see README.md)
+h_trunk = 20;           // Height of the trunk below the LEDs (see README.md)
 r_tree_round = 2;       // Rounding of the silhouette
 fn_fillet = 144;        // Segments per full circle of the fillets
 

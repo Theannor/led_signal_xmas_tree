@@ -16,7 +16,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 | Branch tiers | 5 |
 | LEDs | 24 (6 per side) |
 | Tree width | 94 mm |
-| Total height | about 152 mm with the star |
+| Total height | about 156 mm with the star |
 | Flower pot | Ø 57 mm at the bottom, Ø 67 mm at the rim, 35 mm high |
 
 ## Materials

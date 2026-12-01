@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 // Rendering entry point, selection via build_mode
-// Kommandozeile: openscad -o out.stl -D 'build_mode="all"' build.scad
+// Command line: openscad -o out.stl -D 'build_mode="all"' build.scad
 
 build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, snowcap, snowcap_hole, star]
 
