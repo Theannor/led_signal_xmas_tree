@@ -121,7 +121,7 @@ a_logo_depth = 0.6;     // Engraving depth in the floor
 h_logo_lid = 8;         // Font size on the underside of the lid
 
 // Version, raised on the floor inside the pot
-txt_version = "2026.1"; // <year>.<number>, also the git tag of the release (see README.md)
+txt_version = "2026.2"; // <year>.<number>, also the git tag of the release (see README.md)
 h_version = 5.5;         // Font size (see README.md)
 a_version_height = 0.6; // Height of the text above the floor (see README.md)
 a_version_gap = 0.75;   // Distance between text and ESP32 holder
