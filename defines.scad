@@ -92,7 +92,7 @@ a_tip_gap = 0.15;       // Clearance of the plug in the opening per side (see RE
 tip_style = "star";    // Tip shown in assembly and section: snowcap or star (see README.md)
 
 // Snow cap
-h_snow = 8;             // Height of the dome above the top plate (see README.md)
+h_snow = 11;            // Height of the dome above the top plate (see README.md)
 h_snow_rim = 2;         // How far the flat rim reaches down below the top plate, like h_tip_recess (see README.md)
 a_snow_gap = 0.15;      // Clearance between snow cap and tree per side (see README.md)
 
