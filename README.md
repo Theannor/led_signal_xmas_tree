@@ -110,19 +110,72 @@ All dimensions are in millimeters in `defines.scad`.
 
 ## Assembly
 
-1. Start by gluing the lid and the LED holder together: insert the LED holder through the lid from below, guide the key into the notch and glue the flange to the lid from below.
-2. Prepare `N_corners` LED strips with `N_leds` LEDs each. Do not glue them to the holder yet.
-3. Prepare the wires. Start with the wire from the ESP32 to the start of the first LED strip. It is routed from below through the hollow column and out of the cable slot below the first side face to the strip.
-4. Solder this wire on both ends.
-5. Connect the end of the first strip to the start of the second with a short wire over the top of the LED holder, through the notches. Note that the second strip has to point downward (data direction). Solder both ends.
-6. Continue in the same way with all other strips. The data direction alternates up, down, up, down, so the connections alternate between the top (notches) and the bottom (cable slots) and no wire runs the length of the column.
-7. Glue all LED strips onto the side faces of the column.
-8. Press the ESP32 into the holder in the box, with the USB socket facing the opening.
-9. Snap the lid into the box.
-10. Slide the light channels between the legs of the tree from the outside and glue them in place.
-11. Lower the tree over the column from above so that the branches engage the grooves in the trunk.
-12. Place the snow cap (plain or with hole) on top of the tree, with the plug in the opening of the top plate and the long side of the hole pointing toward the front branch, and glue it in place.
-13. For the variant with hole: plug the pin of the star into the hole and glue it in place.
+The photos show the test print. Click a photo to enlarge it.
+
+1. Prepare all printed parts, some wire, the ESP32 and the soldering tools.
+
+   <a href="images/build01.jpg"><img src="images/build01.jpg" width="260" alt="Printed parts, ESP32, wire and tools on the work mat"></a>
+
+2. Start with the lid and the LED holder.
+
+   <a href="images/build02.jpg"><img src="images/build02.jpg" width="260" alt="LED holder and lid"></a>
+
+3. Insert the LED holder through the lid from below, guide the key into the notch and glue the flange to the underside of the lid. Clamp both until the glue is dry.
+
+   <a href="images/build03.jpg"><img src="images/build03.jpg" width="195" alt="LED holder inserted into the lid"></a>
+   <a href="images/build04.jpg"><img src="images/build04.jpg" width="260" alt="Flange clamped to the lid"></a>
+
+4. Prepare the tree and the `N_corners` light channels. Slide each light channel between the legs of the tree from the outside. A little glue on the bottom of the light channel, where it stands on the tree floor, is enough. Hold the light channels with rubber bands until the glue is dry.
+
+   <a href="images/build05.jpg"><img src="images/build05.jpg" width="260" alt="Tree and light channels"></a>
+   <a href="images/build06.jpg"><img src="images/build06.jpg" width="260" alt="Bottom of a light channel"></a>
+   <a href="images/build07.jpg"><img src="images/build07.jpg" width="195" alt="Light channels held with rubber bands"></a>
+
+5. Prepare `N_corners` LED strips with `N_leds` LEDs each and some wire. Do not glue the strips to the column yet.
+
+   <a href="images/build08.jpg"><img src="images/build08.jpg" width="195" alt="LED strips and wires"></a>
+
+6. Mind the data direction, shown by the arrows on the strips: the signal runs from the ESP32 to strip 1, then to strip 2 and so on. On the column, strip 1 points upward, strip 2 downward, strip 3 upward again. Connect the end of strip 1 to the start of strip 2 with short wires, which later run over the top of the column through the notches. Solder longer wires to the start of strip 1 (to the ESP32) and to the end of strip 2 (to strip 3).
+
+   <a href="images/build09.jpg"><img src="images/build09.jpg" width="195" alt="Strip 1 and strip 2 connected with short wires"></a>
+   <a href="images/build10.jpg"><img src="images/build10.jpg" width="400" alt="Strips 1 and 2 with long wires at both ends"></a>
+
+7. Feed the wires at the start of strip 1 into the cable slot below its side face and pull them down through the hollow column until they come out under the lid.
+
+   <a href="images/build11.jpg"><img src="images/build11.jpg" width="195" alt="Wires of strip 1 coming out under the lid"></a>
+
+8. Feed the wires at the end of strip 2 into the cable slot below its side face and out of the cable slot of the next side face.
+
+   <a href="images/build12.jpg"><img src="images/build12.jpg" width="195" alt="Wires of strip 2 coming out of the next cable slot"></a>
+
+9. Solder strip 3 to these wires and continue in the same way with the remaining strips. The connections alternate between the notches at the top and the cable slots at the bottom, so no wire runs the length of the column. Tape the wires coming out under the lid to its underside.
+
+   <a href="images/build13.jpg"><img src="images/build13.jpg" width="195" alt="Wires under the lid"></a>
+
+10. Glue the strips onto the side faces of the column and hold them with short rubber bands until the glue is dry.
+
+    <a href="images/build14.jpg"><img src="images/build14.jpg" width="260" alt="Strips glued to the column and held with rubber bands"></a>
+
+11. Solder the wires coming out under the lid to the ESP32 and press it into the holder in the box, with the USB socket facing the opening.
+
+    <a href="images/build15.jpg"><img src="images/build15.jpg" width="195" alt="Wires soldered to the ESP32"></a>
+    <a href="images/build16.jpg"><img src="images/build16.jpg" width="195" alt="ESP32 in the holder of the box"></a>
+
+12. Tuck the wires into the box and snap the lid in. Be gentle so the solder joints do not break.
+
+    <a href="images/build17.jpg"><img src="images/build17.jpg" width="195" alt="Lid snapped into the box"></a>
+
+13. Lower the tree over the column from above until the branches engage the grooves in the trunk. It needs no force. If it jams, check the wires and the strips.
+
+    <a href="images/build18.jpg"><img src="images/build18.jpg" width="195" alt="Tree lowered over the column"></a>
+
+14. For the variant with the star: plug the pin of the star into the snow cap with hole and glue it in place. Place the snow cap on top of the tree, with the plug in the opening of the top plate and the long side of the hole pointing toward the front branch, and glue it in place.
+
+    <a href="images/build19.jpg"><img src="images/build19.jpg" width="260" alt="Snow cap with hole and star"></a>
+    <a href="images/build20.jpg"><img src="images/build20.jpg" width="260" alt="Star plugged into the snow cap"></a>
+    <a href="images/build21.jpg"><img src="images/build21.jpg" width="195" alt="Snow cap placed on the tree"></a>
+
+15. Without the star, use the plain snow cap in the same way.
 
 ## Releases
 
