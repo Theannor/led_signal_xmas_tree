@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
+// Source location: https://github.com/Theannor/led_signal_xmas_tree
 // Lid shaped as potting soil with a center hole for the LED holder
 // Origin: center of the underside of the lid
 

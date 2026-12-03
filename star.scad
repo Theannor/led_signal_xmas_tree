@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
+// Source location: https://github.com/Theannor/led_signal_xmas_tree
 // Flat five-pointed star with a pin, plugged into the hole of the snow cap
 // Stands upright in the x-z plane, the front faces -y like the front branch
 // Origin: center of the underside of the plug of the snow cap

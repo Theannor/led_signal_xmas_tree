@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
+// Source location: https://github.com/Theannor/led_signal_xmas_tree
 // LED holder: hollow column with round trunk, inserted through the lid from below,
 // the visible part of the trunk carries a bark texture
 // Origin: height of the underside of the lid without the drop, the flange is at z_stem_bottom

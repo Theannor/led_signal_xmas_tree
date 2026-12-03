@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Karl Schulze
+# SPDX-License-Identifier: CERN-OHL-S-2.0
 # Packs the test-printed STLs as a release and creates the git tag, pushes nothing
 # Usage: ./release.sh [--dry-run]
 #   --dry-run   run all checks and build the package, but create no tag
@@ -16,7 +18,7 @@ DRY_RUN=0
 case "${1:-}" in
     "") ;;
     --dry-run) DRY_RUN=1 ;;
-    -h|--help) sed -n '2,5p' "${BASH_SOURCE[0]}" | cut -c3-; exit 0 ;;
+    -h|--help) sed -n '4,7p' "${BASH_SOURCE[0]}" | cut -c3-; exit 0 ;;
     *) echo "Unknown argument: $1" >&2; exit 2 ;;
 esac
 

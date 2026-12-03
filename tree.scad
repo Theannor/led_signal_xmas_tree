@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
+// Source location: https://github.com/Theannor/led_signal_xmas_tree
 // Green tree as a single printed part and translucent light channels
 // Coordinates: origin at the center of the underside of the lid, before rotating by a_tree_rot
 // light_channel(): branch points toward +x

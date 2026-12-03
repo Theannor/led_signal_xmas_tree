@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
+// Source location: https://github.com/Theannor/led_signal_xmas_tree
 // Snow cap: flat rim around the top of the tree, smoothly rounded dome above, optionally with a hole for the star
 // Outer surface: one polyhedron of rings with the same number of points, star-shaped around the axis
 // Origin: center of the underside of plug and rim, the plug sits in the opening of the top plate

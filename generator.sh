@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Karl Schulze
+# SPDX-License-Identifier: CERN-OHL-S-2.0
 # Exports all printed parts as STL
 # Usage: ./generator.sh [target_directory]   (default: stl/ in the project)
 

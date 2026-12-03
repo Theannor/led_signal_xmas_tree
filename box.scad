@@ -1,5 +1,6 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
+// Source location: https://github.com/Theannor/led_signal_xmas_tree
 // Flower pot for the ESP32 D1 mini with seat and snap-fit noses for the lid
 // Origin: center of the underside, USB side points toward +y
 

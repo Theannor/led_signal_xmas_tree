@@ -197,6 +197,8 @@ Versions follow the scheme `<year>.<number>`, for example `2026.1`. The number s
 This project is licensed under the
 [CERN Open Hardware Licence Version 2 – Strongly Reciprocal](LICENSE) (CERN-OHL-S-2.0).
 
+Source location: <https://github.com/Theannor/led_signal_xmas_tree>
+
 The included fonts *Space Mono* (logo) and *Pathway Gothic One* (version number) are licensed under the
 SIL Open Font License 1.1 (see [Space Mono](fonts/Space_Mono/OFL.txt) and
 [Pathway Gothic One](fonts/Pathway_Gothic_One/OFL.txt)).

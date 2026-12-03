@@ -1,4 +1,6 @@
 #!/bin/bash
+# SPDX-FileCopyrightText: 2026 Karl Schulze
+# SPDX-License-Identifier: CERN-OHL-S-2.0
 # Validates the model: project consistency, all parts, parameter range, asserts
 # Usage: ./check.sh [--compare] [-j jobs]
 #   --compare   also report which parts differ geometrically from git HEAD
@@ -23,7 +25,7 @@ while [ $# -gt 0 ]; do
     case "$1" in
         --compare) COMPARE=1 ;;
         -j) shift; MAX_JOBS="${1:-}" ;;
-        -h|--help) sed -n '2,5p' "${BASH_SOURCE[0]}" | cut -c3-; exit 0 ;;
+        -h|--help) sed -n '4,7p' "${BASH_SOURCE[0]}" | cut -c3-; exit 0 ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;
     esac
     shift
