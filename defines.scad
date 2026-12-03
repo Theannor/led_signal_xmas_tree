@@ -87,13 +87,13 @@ a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per si
 d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
 
 // Tip of the tree: snow cap or star
-h_tip_recess = 1;       // How far the plug of the tip reaches into the opening of the top plate
+h_tip_recess = 2;       // How far the plug of the tip reaches into the opening of the top plate
 a_tip_gap = 0.15;       // Clearance of the plug in the opening per side (see README.md)
 tip_style = "star";    // Tip shown in assembly and section: snowcap or star (see README.md)
 
 // Snow cap
 h_snow = 8;             // Height of the dome above the top plate (see README.md)
-h_snow_rim = 1;         // How far the flat rim reaches down below the top plate, like h_tip_recess (see README.md)
+h_snow_rim = 2;         // How far the flat rim reaches down below the top plate, like h_tip_recess (see README.md)
 a_snow_gap = 0.15;      // Clearance between snow cap and tree per side (see README.md)
 
 // Flat star with a pin, plugged into the hole of the snow cap
