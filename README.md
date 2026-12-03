@@ -47,7 +47,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 - **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder.
 - **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below. The flange serves as a stop and gluing surface, and the key sets the rotational position.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
-- **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it.
+- **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it. Between the lid and the tree it carries a bark texture of irregular vertical furrows, which is only cut inward, so the outer radius stays the same.
 - **Tree:** A single part made of corner pieces with a shared top plate, a closed floor and round fillets between the branches. Tongues on the floor engage the trunk grooves and stand on their bottom, a gap of `a_column_gap` remains between the top plate and the column. It has 3 to 5 branch tiers with at most 45° overhang.
 - **Light channels:** U-profiles with a thin floor directly in front of the LED strips. They are glued between the legs of the tree and stand flush on the tree floor at the bottom.
 - **Snow cap:** Comes in two variants, plain or with a hole for the pin of the star. Its flat rim follows the outline of the tree and the light channels with a thin wall and reaches 2 mm down below the top plate. Above it, the outline runs smoothly into a round dome. A plug sits in an opening of the top plate, which follows the outline of the plate with a normal wall.
@@ -92,6 +92,7 @@ All dimensions are in millimeters in `defines.scad`.
 | `h_lid_drop` | Drop of the lid below the top edge of the pot |
 | `N_soil`, `d_soil`, `h_soil`, `seed_soil` | Number, size, height and distribution of the soil crumbs |
 | `h_stem_flange`, `a_stem_flange`, `a_stem_gap` | Flange of the LED holder and clearance in the lid hole |
+| `d_bark`, `w_bark`, `l_bark`, `a_bark`, `seed_bark` | Depth, width, length, spacing and distribution of the bark furrows on the trunk |
 | `d_tree` | Tree width at the lowest tier |
 | `h_trunk` | Height of the trunk below the LEDs |
 | `h_cable_slot` | Height of the cable slots and of the notches at the top of the column |

@@ -1,6 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
-// LED holder: hollow column with round trunk, inserted through the lid from below
+// LED holder: hollow column with round trunk, inserted through the lid from below,
+// the visible part of the trunk carries a bark texture
 // Origin: height of the underside of the lid without the drop, the flange is at z_stem_bottom
 
 include <defines.scad>
@@ -30,6 +31,8 @@ module stem() {
             translate([0, 0, z_stem_bottom])
                 cylinder(r = r_trunk, h = z_trunk_top - z_stem_bottom, $fn = 96);
         }
+
+        bark();
 
         rotate(a_tree_rot) {
             // Cavity through flange and column
@@ -91,6 +94,58 @@ module slot_fillets() {
                 }
             }
 }
+
+// Bark: irregular vertical furrows between the top of the lid and the tree, only cut inward.
+// Each column around the trunk holds a random chain of lens-shaped furrows, the columns are
+// offset against each other, so the furrows form a network with plates in between.
+// Flat end at the lid top, 45° run-out below the tree, the groove bottoms stay intact.
+module bark() {
+    n_max = ceil((z_tree_bottom - z_lid_top) / (0.5*l_bark)) + 2;  // Upper bound of furrows per column
+
+    intersection() {
+        for (j = [0 : N_bark_columns - 1]) {
+            v = rands(0, 1, 6*n_max + 1, seed_bark + j);
+            l = [for (k = [0 : n_max - 1]) l_bark*(0.5 + 0.5*v[6*k])];
+            gap = [for (k = [0 : n_max - 1]) -1.5 + 1.5*v[6*k + 1]];
+            z0 = z_lid_top - l_bark*v[6*n_max];     // Random start below the lid top
+            for (k = [0 : n_max - 1]) {
+                z_start = z0 + sum_to(l, k) + sum_to(gap, k);
+                if (z_start < z_tree_bottom)
+                    rotate(360*(j + 0.8*(v[6*k + 2] - 0.5)) / N_bark_columns)
+                        translate([0, 0, z_start + l[k]/2])
+                            rotate([24*(v[6*k + 3] - 0.5), 0, 0])
+                                bark_furrow(l[k], w_bark*(0.6 + 0.4*v[6*k + 4]), d_bark*(0.6 + 0.4*v[6*k + 5]));
+            }
+        }
+
+        // Visible area, 45° run-out below the tree
+        difference() {
+            translate([0, 0, z_lid_top])
+                cylinder(r = r_trunk + 2, h = z_tree_bottom - z_lid_top);
+            translate([0, 0, z_tree_bottom - d_bark])
+                cylinder(r1 = r_trunk - d_bark, r2 = r_trunk + epsilon, h = d_bark + epsilon, $fn = 96);
+        }
+    }
+}
+
+// One furrow along +x at z = 0: diamond-shaped opening of length l and width w on the surface,
+// V-shaped cross-section with a ridge at depth d, the ends taper over 2 d (overhang well below 45°)
+module bark_furrow(l, w, d) {
+    e = 0.5;                                    // Extension beyond the surface for a clean cut
+    lr = max(0, l - 4*d);                       // Length of the ridge
+    x_out = r_trunk + e;
+    z_tip = l/2 + (l - lr)/2 * e/d;             // Tips on the extension of the end tapers
+    y_side = w/2 * (1 + e/d);                   // Sides on the extension of the V flanks
+    hull()
+        polyhedron(points = [
+            [r_trunk - d, 0, -lr/2], [r_trunk - d, 0, lr/2],
+            [x_out, 0, -z_tip], [x_out, 0, z_tip],
+            [x_out, -y_side, 0], [x_out, y_side, 0]
+        ], faces = [[0, 1, 2, 3, 4, 5]]);
+}
+
+// Sum of the first k elements of v
+function sum_to(v, k) = k <= 0 ? 0 : v[k - 1] + sum_to(v, k - 1);
 
 // Print position: flange on the bed
 module stem_print() {

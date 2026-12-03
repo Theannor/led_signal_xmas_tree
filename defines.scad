@@ -73,6 +73,13 @@ a_stem_gap = 0.15;      // Clearance of trunk and key in the lid hole per side (
 w_stem_key = 3;         // Width of the key
 d_stem_key = 1.2;       // Protrusion of the key beyond the trunk
 
+// Bark texture on the visible trunk, only cut inward, r_trunk stays the outer radius
+d_bark = 0.8;           // Largest depth of a furrow (see README.md)
+w_bark = 2.4;            // Largest width of a furrow at the surface
+l_bark = 8;             // Largest length of a furrow
+a_bark = 2.5;            // Spacing of the furrow columns around the circumference
+seed_bark = 7;          // Seed of the random distribution, keeps the shape reproducible (see README.md)
+
 // Column
 w_cable_slot = 5;       // Width of the cable slots
 h_cable_slot = 5;       // Height of the cable slots and of the notches at the top (see README.md)
@@ -202,8 +209,11 @@ r_trunk = sqrt(pow(x_tree_in - a_trunk_gap + d_trunk_groove, 2) + pow(y_leg_out 
 z_stem_bottom = -h_lid_drop - h_stem_flange;    // Underside of the flange, z = 0 is the height without the drop
 r_stem_flange = r_trunk + a_stem_flange;    // Outer radius of the flange
 r_lid_hole = r_trunk + a_stem_gap;          // Radius of the center hole in the lid
+z_lid_top = h_lid - h_lid_drop;             // Top face of the lid, start of the visible trunk
+N_bark_columns = round(2*PI*r_trunk / a_bark);  // Number of furrow columns around the trunk
 
 assert(z_tree_bottom > h_lid, str("Tree touches the pot rim, increase h_trunk, z_tree_bottom = ", z_tree_bottom));
+assert(r_trunk - d_bark - r_column_bore >= a_wall_thick, str("Bark too deep for the trunk wall, decrease d_bark, remaining wall = ", r_trunk - d_bark - r_column_bore));
 
 // Fillets in the inner corners of the column at the lower cable slots
 a_bore = a_column - a_wall_thin;            // Distance of the inner side faces from the center
