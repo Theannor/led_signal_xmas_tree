@@ -2,7 +2,7 @@
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 // Snow cap: flat rim around the top of the tree, smoothly rounded dome above, optionally with a hole for the star
 // Outer surface: one polyhedron of rings with the same number of points, star-shaped around the axis
-// Origin: center of the underside of plug and rim, the plug sits in the recess of the top plate
+// Origin: center of the underside of plug and rim, the plug sits in the opening of the top plate
 
 include <defines.scad>
 include <tree.scad>
@@ -105,7 +105,7 @@ module snowcap() {
             // render() keeps the preview below the CSG limit for many corners
             render(convexity = 10) snow_cavity();
         }
-        // Plug in the recess of the top plate
+        // Plug in the opening of the top plate
         translate([0, 0, z_tree_top - h_tip_recess]) linear_extrude(height = h_tip_recess + epsilon)
             offset(delta = -a_tip_inset) tree_plate_outline();
     }

@@ -77,6 +77,7 @@ d_stem_key = 1.2;       // Protrusion of the key beyond the trunk
 w_cable_slot = 5;       // Width of the cable slots
 h_cable_slot = 5;       // Height of the cable slots and of the notches at the top (see README.md)
 a_cable_slot_gap = 2;   // Distance between the cable slots and the LED area (see README.md)
+a_column_gap = 0.3;     // Gap between the top of the column and the top plate of the tree, the tree stands on the trunk grooves (see README.md)
 
 // Branches
 w_light_channel = 6;    // Inner width of the light channels (see README.md)
@@ -86,8 +87,8 @@ a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per si
 d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
 
 // Tip of the tree: snow cap or star
-h_tip_recess = 1;       // Depth of the recess for the plug in the top plate
-a_tip_gap = 0.15;       // Clearance of the plug in the recess per side (see README.md)
+h_tip_recess = 1;       // How far the plug of the tip reaches into the opening of the top plate
+a_tip_gap = 0.15;       // Clearance of the plug in the opening per side (see README.md)
 tip_style = "star";    // Tip shown in assembly and section: snowcap or star (see README.md)
 
 // Snow cap
@@ -184,7 +185,8 @@ h_column = h_trunk + N_leds*l_led + h_cable_slot;   // Height above the lid
 a_column = r_column * cos(180/N_corners);   // Distance of the side face from the center
 z_led = h_lid + h_trunk;                    // Start of the LED area above the underside of the lid
 z_led_top = z_led + N_leds*l_led;           // End of the LED area
-z_top = h_lid + h_column;                   // Top edge of the column
+z_top = h_lid + h_column;                   // Underside of the top plate of the tree
+z_column_top = z_top - a_column_gap;        // Top edge of the column
 a_tree_rot = -90 - 180/N_corners;           // Rotation of column and tree, one branch points toward -y
 z_tree_top = z_top + a_wall_thick;          // Top face of tree and light channels
 z_trunk_top = z_led - a_cable_slot_gap - h_cable_slot;  // Top edge of the round trunk, start of the cable slots
