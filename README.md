@@ -6,7 +6,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 
 ![Rendered model of the LED Christmas tree with the star on the box](images/xmas_tree.png)
 
-> **Status:** The model has been test-printed. The parts fit and the lighting effect works well. The test print used larger dimensions (pot Ø 84 mm, tree 100 mm wide, 6 LEDs per side), the current default has not been printed yet.
+> **Status:** Release 2026.1 has been test-printed and assembled in the default configuration. The parts fit and the lighting effect works well.
 
 ## Default configuration
 
