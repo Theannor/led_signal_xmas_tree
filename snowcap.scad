@@ -109,7 +109,26 @@ module snowcap() {
         // Plug in the opening of the top plate
         translate([0, 0, z_tree_top - h_tip_recess]) linear_extrude(height = h_tip_recess + epsilon)
             offset(delta = -a_tip_inset) tree_plate_outline();
+        tip_ribs();
     }
+}
+
+// Crush ribs in the middle of each straight side of the plug, they are squeezed when the snow cap is pressed in.
+// Triangular cross-section, the lead-in at the lower end rises at no more than 45°.
+module tip_ribs() {
+    x_face = a_column + h_strip - a_tip_gap;    // Side of the plug, distance from the axis
+    d = a_tip_gap + d_tip_rib;                  // Protrusion beyond the side of the plug
+    z0 = z_tree_top - h_tip_recess;
+
+    module rib_profile(p) {
+        polygon([[x_face - w_tip_rib/2, -w_tip_rib/2], [x_face + p, 0], [x_face - w_tip_rib/2, w_tip_rib/2]]);
+    }
+
+    for (i = [0 : N_corners - 1])
+        rotate(fillet_alpha + i*360/N_corners) hull() {
+            translate([0, 0, z0]) linear_extrude(height = epsilon) rib_profile(epsilon);
+            translate([0, 0, z0 + c_tip_rib]) linear_extrude(height = h_tip_recess - c_tip_rib + epsilon) rib_profile(d);
+        }
 }
 
 // Print position: upright, the flat rim and the plug stand on the bed
