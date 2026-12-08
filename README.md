@@ -24,7 +24,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 - 1 × ESP32 D1 mini
 - Addressable LED strip, 10 mm wide, 10 mm LED pitch, up to 2 mm high. `N_corners × N_leds` LEDs are required.
 - Filament in brown, green, white for the snow cap, gold for the star and translucent
-- Glue for the LED strips, LED holder flange, light channels, snow cap and star
+- Glue for the LED strips, light channels, snow cap and star
 - Wire for connecting the strips to each other and to the ESP32
 - Solder
 
@@ -44,8 +44,8 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 ## Design
 
 - **Box:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off.
-- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder.
-- **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below. The flange serves as a stop and gluing surface, and the key sets the rotational position.
+- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a groove with 45° faces inside the hole holds its snap-fit noses.
+- **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below and snaps in without glue. The flange serves as a stop, and the key sets the rotational position. `N_stem_snap` spring tongues are slit into the trunk wall inside the lid, each attached to the flange at the bottom and free at the top. Their noses snap into the groove of the lid hole. The lower faces of the noses are 45°, so the holder can be pulled out again with force. The whole snap fit is hidden in the lid.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
 - **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it. Between the lid and the tree it carries a bark texture of irregular vertical furrows, which is only cut inward, so the outer radius stays the same.
 - **Tree:** A single part made of corner pieces with a shared top plate, a closed floor and round fillets between the branches. Tongues on the floor engage the trunk grooves and stand on their bottom, a gap of `a_column_gap` remains between the top plate and the column. It has 3 to 5 branch tiers with at most 45° overhang.
@@ -92,6 +92,8 @@ All dimensions are in millimeters in `defines.scad`.
 | `h_lid_drop` | Drop of the lid below the top edge of the pot |
 | `N_soil`, `d_soil`, `h_soil`, `seed_soil` | Number, size, height and distribution of the soil crumbs |
 | `h_stem_flange`, `a_stem_flange`, `a_stem_gap` | Flange of the LED holder and clearance in the lid hole |
+| `N_stem_snap`, `w_stem_snap`, `t_stem_snap` | Number, width and thickness of the spring tongues of the LED holder |
+| `d_stem_snap` | Protrusion of the snap-fit noses beyond the trunk, the overlap with the lid hole is `d_stem_snap - a_stem_gap` |
 | `d_bark`, `w_bark`, `l_bark`, `a_bark`, `seed_bark` | Depth, width, length, spacing and distribution of the bark furrows on the trunk |
 | `d_tree` | Tree width at the lowest tier |
 | `h_trunk` | Height of the trunk below the LEDs |
@@ -120,10 +122,9 @@ The photos show the test print. Click a photo to enlarge it.
 
    <a href="images/build02.jpg"><img src="images/build02.jpg" width="260" alt="LED holder and lid"></a>
 
-3. Insert the LED holder through the lid from below, guide the key into the notch and glue the flange to the underside of the lid. Clamp both until the glue is dry.
+3. Insert the LED holder through the lid from below, guide the key into the notch and press until the noses snap into the groove and the flange rests against the underside of the lid. No glue is needed.
 
    <a href="images/build03.jpg"><img src="images/build03.jpg" width="195" alt="LED holder inserted into the lid"></a>
-   <a href="images/build04.jpg"><img src="images/build04.jpg" width="260" alt="Flange clamped to the lid"></a>
 
 4. Prepare the tree and the `N_corners` light channels. Slide each light channel between the legs of the tree from the outside. A little glue on the bottom of the light channel, where it stands on the tree floor, is enough. Hold the light channels with rubber bands until the glue is dry.
 

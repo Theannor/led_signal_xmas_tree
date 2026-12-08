@@ -74,6 +74,15 @@ a_stem_gap = 0.15;      // Clearance of trunk and key in the lid hole per side (
 w_stem_key = 3;         // Width of the key
 d_stem_key = 1.2;       // Protrusion of the key beyond the trunk
 
+// Snap fit of the LED holder in the lid: spring tongues in the trunk wall, their noses engage a groove in the lid hole
+N_stem_snap = 3;        // Number of spring tongues (see README.md)
+w_stem_snap = 5;        // Width of a tongue (see README.md)
+t_stem_snap = 0.8;      // Thickness of a tongue (see README.md)
+d_stem_snap = 0.35;     // Protrusion of the nose beyond the trunk, overlap with the lid hole is d_stem_snap - a_stem_gap (see README.md)
+h_stem_snap_flat = 0.4; // Height of the vertical flat between the two 45° faces of the nose
+a_stem_snap_slit = 0.5; // Width of the slits beside and behind the tongue, room for bending inward
+a_stem_snap_top = 1;    // Distance of the upper end of the tongue below the top face of the lid
+
 // Bark texture on the visible trunk, only cut inward, r_trunk stays the outer radius
 d_bark = 0.8;           // Largest depth of a furrow (see README.md)
 w_bark = 2.4;            // Largest width of a furrow at the surface
@@ -212,6 +221,22 @@ r_stem_flange = r_trunk + a_stem_flange;    // Outer radius of the flange
 r_lid_hole = r_trunk + a_stem_gap;          // Radius of the center hole in the lid
 z_lid_top = h_lid - h_lid_drop;             // Top face of the lid, start of the visible trunk
 N_bark_columns = round(2*PI*r_trunk / a_bark);  // Number of furrow columns around the trunk
+
+// Snap fit of the LED holder, heights in the coordinates of the holder
+z_stem_flange_top = z_stem_bottom + h_stem_flange;  // Top of the flange, underside of the lid
+z_stem_snap_root = z_stem_bottom + a_wall_thin;     // Lower end of the tongues, below it the flange holds them
+z_stem_snap_top = z_lid_top - a_stem_snap_top;      // Upper, free end of the tongues and of the noses
+z_stem_snap_nose = z_stem_snap_top - 2*d_stem_snap - h_stem_snap_flat;  // Lower end of the noses
+l_stem_snap = (z_stem_snap_nose + z_stem_snap_top)/2 - z_stem_snap_root;  // Lever from the root to the middle of the nose
+e_stem_snap = 1.5*t_stem_snap*(d_stem_snap - a_stem_gap)/pow(l_stem_snap, 2);  // Bending strain of the tongue while snapping in
+
+assert(d_stem_snap > a_stem_gap, "d_stem_snap must be larger than a_stem_gap, otherwise the noses do not snap in");
+assert(a_stem_snap_slit > d_stem_snap - a_stem_gap, "a_stem_snap_slit too small, the tongues cannot bend far enough");
+assert(z_stem_snap_nose - a_stem_gap > z_stem_flange_top + a_wall_thin, "Noses too low in the lid, increase h_lid or decrease a_stem_snap_top");
+assert(a_stem_snap_top > a_stem_gap + a_stem_snap_slit, "a_stem_snap_top too small, the groove or the slit above the tongues reaches the top face of the lid");
+assert(e_stem_snap <= 0.025, str("Tongues bend too much while snapping in, strain = ", e_stem_snap, ", decrease t_stem_snap or d_stem_snap"));
+assert(N_stem_snap*(w_stem_snap + 2*a_stem_snap_slit) + w_stem_key + 2*a_stem_snap_slit < 2*PI*(r_trunk - t_stem_snap - a_stem_snap_slit),
+    "Too many or too wide tongues for the trunk");
 
 assert(z_tree_bottom > h_lid, str("Tree touches the pot rim, increase h_trunk, z_tree_bottom = ", z_tree_bottom));
 assert(r_trunk - d_bark - r_column_bore >= a_wall_thick, str("Bark too deep for the trunk wall, decrease d_bark, remaining wall = ", r_trunk - d_bark - r_column_bore));

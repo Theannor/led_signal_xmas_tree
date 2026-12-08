@@ -8,13 +8,12 @@
 include <defines.scad>
 
 module stem() {
-    z_lid_bottom = z_stem_bottom + h_stem_flange;
-
     rotate(a_tree_rot) slot_fillets();
+    stem_snap_noses();
 
     difference() {
         union() {
-            // Flange as a stop and gluing surface below the lid
+            // Flange as a stop below the lid
             translate([0, 0, z_stem_bottom]) {
                 cylinder(r1 = r_stem_flange - c_pot, r2 = r_stem_flange, h = c_pot, $fn = 96);
                 translate([0, 0, c_pot])
@@ -22,7 +21,7 @@ module stem() {
             }
 
             // Key across the lid thickness, points toward -y
-            translate([-w_stem_key/2, -r_trunk - d_stem_key, z_lid_bottom - epsilon])
+            translate([-w_stem_key/2, -r_trunk - d_stem_key, z_stem_flange_top - epsilon])
                 cube([w_stem_key, d_stem_key + 1, h_lid + epsilon]);
 
             // Column
@@ -34,6 +33,7 @@ module stem() {
         }
 
         bark();
+        stem_snap_slits();
 
         rotate(a_tree_rot) {
             // Cavity through flange and column
@@ -51,6 +51,64 @@ module stem() {
                               z_trunk_top - z_tree_bottom + 1]);
         }
     }
+}
+
+// Angles of the spring tongues, offset from the key at -y
+function stem_snap_angle(i) = -90 + 180/N_stem_snap + i*360/N_stem_snap;
+
+// Cross-section of one nose in the r-z plane, enlarged by gap it is the groove in the lid hole.
+// 45° faces above and below, the lower one holds the holder and lets it go with force.
+module stem_snap_profile(gap = 0) {
+    offset(delta = gap) polygon([
+        [r_trunk - t_stem_snap/2, z_stem_snap_nose],
+        [r_trunk, z_stem_snap_nose],
+        [r_trunk + d_stem_snap, z_stem_snap_nose + d_stem_snap],
+        [r_trunk + d_stem_snap, z_stem_snap_top - d_stem_snap],
+        [r_trunk, z_stem_snap_top],
+        [r_trunk - t_stem_snap/2, z_stem_snap_top]
+    ]);
+}
+
+// Slab of width w along +x, from z0 to z1
+module stem_snap_slab(w, z0, z1) {
+    translate([0, -w/2, z0]) cube([r_stem_flange + 1, w, z1 - z0]);
+}
+
+// Ring between the radii r0 and r1, from z0 to z1
+module stem_snap_ring(r0, r1, z0, z1) {
+    translate([0, 0, z0]) difference() {
+        cylinder(r = r1, h = z1 - z0, $fn = 96);
+        translate([0, 0, -1]) cylinder(r = r0, h = z1 - z0 + 2, $fn = 96);
+    }
+}
+
+// U-shaped slits beside and above each tongue and a gap behind it, the tongue stays attached to the flange at the bottom.
+// The gap also separates the tongue from the flange. The ceiling above the tongue is a short bridge.
+module stem_snap_slits() {
+    s = a_stem_snap_slit;
+    for (i = [0 : N_stem_snap - 1])
+        rotate(stem_snap_angle(i))
+            difference() {
+                intersection() {
+                    stem_snap_ring(r_trunk - t_stem_snap - s, r_trunk + s, z_stem_snap_root, z_stem_snap_top + s);
+                    stem_snap_slab(w_stem_snap + 2*s, z_stem_snap_root - 1, z_stem_snap_top + s + 1);
+                }
+                // The tongue itself, its outer face slightly inside the trunk avoids coincident faces
+                intersection() {
+                    stem_snap_ring(r_trunk - t_stem_snap, r_trunk - epsilon, z_stem_snap_root - 1, z_stem_snap_top);
+                    stem_snap_slab(w_stem_snap, z_stem_snap_root - 2, z_stem_snap_top + 1);
+                }
+            }
+}
+
+// Noses on the outside of the tongues
+module stem_snap_noses() {
+    for (i = [0 : N_stem_snap - 1])
+        rotate(stem_snap_angle(i))
+            intersection() {
+                rotate_extrude($fn = 96) stem_snap_profile();
+                stem_snap_slab(w_stem_snap, z_stem_snap_nose - 1, z_stem_snap_top + 1);
+            }
 }
 
 // Per side face, one slot at a distance below and one open notch above the LED area

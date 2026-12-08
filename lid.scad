@@ -6,6 +6,7 @@
 
 include <defines.scad>
 include <box.scad>
+include <stem.scad>
 
 module lid() {
     difference() {
@@ -22,6 +23,9 @@ module lid() {
         // Notch for the key, sets the rotational position of the holder
         translate([-w_stem_key/2 - a_stem_gap, -r_trunk - d_stem_key - a_stem_gap, -epsilon])
             cube([w_stem_key + 2*a_stem_gap, d_stem_key + a_stem_gap + 1, h_lid + 2*epsilon]);
+
+        // Groove for the snap-fit noses of the LED holder, the underside of the lid is at z_stem_flange_top
+        translate([0, 0, -z_stem_flange_top]) rotate_extrude($fn = 96) stem_snap_profile(a_stem_gap);
 
         // Logo on the underside, next to the flange
         rotate([0, 0, 180]) mirror([1, 0, 0]) translate([0, -y_logo_lid, -epsilon])
