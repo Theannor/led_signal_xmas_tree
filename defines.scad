@@ -98,7 +98,13 @@ a_column_gap = 0.3;     // Gap between the top of the column and the top plate o
 
 // Branches
 w_light_channel = 6;    // Inner width of the light channels (see README.md)
-a_glue_gap = 0.15;      // Glue gap between light channel and tree (see README.md)
+a_channel_gap = 0.15;   // Clearance between light channel and tree per side (see README.md)
+
+// Snap fit of the light channels: a vertical ridge on each side wall engages a groove in the leg of the tree
+d_light_snap = 0.45;    // Protrusion of the ridges beyond the side walls, overlap with the legs is d_light_snap - a_channel_gap (see README.md)
+w_light_snap_flat = 0.4;    // Width of the flat between the two 45° faces of a ridge
+a_light_snap_edge = 1;  // Distance of the ridge center from the free inner edge of the side wall (see README.md)
+a_light_snap_bottom = 10;   // Ridge-free height above the bottom of the light channel, where the floor stiffens the side walls (see README.md)
 a_slot_cover = 4;       // Extension of the tree below the cable slots, reaches into the trunk grooves
 a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per side (see README.md)
 d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
@@ -209,10 +215,10 @@ z_tree_top = z_top + a_wall_thick;          // Top face of tree and light channe
 z_trunk_top = z_led - a_cable_slot_gap - h_cable_slot;  // Top edge of the round trunk, start of the cable slots
 z_tree_bottom = z_trunk_top - a_slot_cover;     // Underside of the tree
 z_tree_floor = z_tree_bottom + a_wall_thick;    // Top face of the tree floor
-z_channel_bottom = z_tree_floor + a_glue_gap;   // Underside of the light channels, which stand on the tree floor
+z_channel_bottom = z_tree_floor + a_channel_gap;   // Underside of the light channels, which stand on the tree floor
 y_light_inner = w_light_channel/2;          // half the inner width of the light channel
 y_light_outer = y_light_inner + a_wall_thin;    // half the outer width of the light channel
-y_leg_in = y_light_outer + a_glue_gap;      // Inner side of the leg
+y_leg_in = y_light_outer + a_channel_gap;      // Inner side of the leg
 y_leg_out = y_leg_in + a_wall_thick;        // Outer side of the leg, half the cap width
 x_tree_in = a_column + h_strip + a_strip_gap;             // Inner edge of the branches
 r_trunk = sqrt(pow(x_tree_in - a_trunk_gap + d_trunk_groove, 2) + pow(y_leg_out + a_trunk_gap, 2));  // Radius of the trunk
@@ -240,6 +246,16 @@ assert(N_stem_snap*(w_stem_snap + 2*a_stem_snap_slit) + w_stem_key + 2*a_stem_sn
 
 assert(z_tree_bottom > h_lid, str("Tree touches the pot rim, increase h_trunk, z_tree_bottom = ", z_tree_bottom));
 assert(r_trunk - d_bark - r_column_bore >= a_wall_thick, str("Bark too deep for the trunk wall, decrease d_bark, remaining wall = ", r_trunk - d_bark - r_column_bore));
+
+// Snap fit of the light channels
+x_light_snap = x_tree_in + a_light_snap_edge;   // Center of the ridges along the branch
+z_light_snap_bottom = z_channel_bottom + a_light_snap_bottom;  // Lower end of the ridges, they taper off at 45° below
+z_light_snap_top = z_top - 2*a_wall_thick;      // Upper end of the ridges, below the cutout for the top plate
+
+assert(d_light_snap > a_channel_gap, "d_light_snap must be larger than a_channel_gap, otherwise the light channels do not snap in");
+assert(a_light_snap_edge >= d_light_snap + w_light_snap_flat/2, "a_light_snap_edge too small, the ridge reaches beyond the inner edge of the side wall");
+assert(a_light_snap_edge + d_light_snap + w_light_snap_flat/2 + a_channel_gap < a_wall_thick + a_channel_gap, "a_light_snap_edge too large, the ridge reaches the cutout for the top plate");
+assert(z_light_snap_bottom + d_light_snap < z_light_snap_top, "a_light_snap_bottom too large for the height of the tree");
 
 // Fillets in the inner corners of the column at the lower cable slots
 a_bore = a_column - a_wall_thin;            // Distance of the inner side faces from the center

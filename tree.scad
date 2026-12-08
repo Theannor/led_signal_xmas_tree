@@ -80,13 +80,14 @@ module y_slab(y_half) {
 
 // U-profile, open toward the column, with a flush cap
 module light_channel() {
-    x_cap = x_tree_in + a_wall_thick + a_glue_gap;  // Cap starts behind the webs
-    z_cut = z_top - a_glue_gap;                     // Bottom edge of the cutout for the top plate
+    x_cap = x_tree_in + a_wall_thick + a_channel_gap;  // Cap starts behind the webs
+    z_cut = z_top - a_channel_gap;                     // Bottom edge of the cutout for the top plate
     dx = x_cap - x_tree_in + 1;
 
     difference() {
         union() {
             y_slab(y_light_outer) light_channel_outer();
+            light_snap_ridges();
             // Cap around the silhouette
             y_slab(y_leg_out) difference() {
                 light_channel_outer();
@@ -111,13 +112,44 @@ module light_channel() {
     }
 }
 
+// Cross-section of the snap ridge on the -y side wall of a light channel in the x-y plane, with 45° faces.
+// p is the protrusion beyond the side wall, enlarged by gap it is the groove in the leg.
+module light_snap_profile(p, gap = 0) {
+    x0 = x_light_snap - w_light_snap_flat/2;
+    x1 = x_light_snap + w_light_snap_flat/2;
+    offset(delta = gap) polygon([
+        [x0 - p, -y_light_outer + a_wall_thin/2], [x0 - p, -y_light_outer], [x0, -y_light_outer - p],
+        [x1, -y_light_outer - p], [x1 + p, -y_light_outer], [x1 + p, -y_light_outer + a_wall_thin/2]
+    ]);
+}
+
+// Ridges on both side walls of a light channel, 45° taper at the lower end
+module light_snap_ridges() {
+    for (m = [0, 1]) mirror([0, m, 0]) hull() {
+        translate([0, 0, z_light_snap_bottom]) linear_extrude(height = epsilon) light_snap_profile(epsilon);
+        translate([0, 0, z_light_snap_bottom + d_light_snap])
+            linear_extrude(height = z_light_snap_top - z_light_snap_bottom - d_light_snap) light_snap_profile(d_light_snap);
+    }
+}
+
+// Grooves in both legs of a branch, open toward the tree floor, 45° taper at the upper end
+module light_snap_grooves() {
+    d = d_light_snap + a_channel_gap;
+    z1 = z_light_snap_top + a_channel_gap;
+    for (m = [0, 1]) mirror([0, m, 0]) hull() {
+        translate([0, 0, z_tree_floor - epsilon]) linear_extrude(height = z1 - z_tree_floor + epsilon)
+            light_snap_profile(d_light_snap, a_channel_gap);
+        translate([0, 0, z1 + d]) linear_extrude(height = epsilon) light_snap_profile(epsilon, a_channel_gap);
+    }
+}
+
 // One leg in the branch plane, on the -y side of the branch
 module tree_leg() {
     y_mid = (y_leg_in + y_leg_out)/2;
 
     translate([0, -y_mid, 0]) y_slab((y_leg_out - y_leg_in)/2)
         intersection() {
-            offset(delta = -a_glue_gap) tree_silhouette();
+            offset(delta = -a_channel_gap) tree_silhouette();
             translate([x_tree_in, 0]) square([d_tree, 2*z_tree_top]);
         }
 }
@@ -203,8 +235,8 @@ module tree_fillet() {
             }
             fillet_sector();
             // Trim at the silhouette of both branches
-            rotate(fillet_alpha) y_slab(d_tree) offset(delta = -a_glue_gap) tree_silhouette();
-            rotate(-fillet_alpha) y_slab(d_tree) offset(delta = -a_glue_gap) tree_silhouette();
+            rotate(fillet_alpha) y_slab(d_tree) offset(delta = -a_channel_gap) tree_silhouette();
+            rotate(-fillet_alpha) y_slab(d_tree) offset(delta = -a_channel_gap) tree_silhouette();
         }
         tree_clearance();
     }
@@ -248,6 +280,10 @@ module tree() {
             tree_plate();
             tree_floor();
         }
+        // Grooves for the snap ridges of the light channels
+        for (i = [0 : N_corners - 1])
+            rotate(fillet_alpha + i*360/N_corners) light_snap_grooves();
+
         // Opening for the plug of the tip through the top plate
         translate([0, 0, z_top - 1]) linear_extrude(height = a_wall_thick + 2)
             offset(delta = -a_wall_thick) tree_plate_outline();
