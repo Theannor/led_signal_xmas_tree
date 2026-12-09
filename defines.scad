@@ -90,15 +90,15 @@ seed_soil = 42;         // Seed of the random distribution, keeps the shape repr
 // Connection between LED holder and lid
 h_stem_flange = 2;      // Thickness of the flange below the lid (see README.md)
 a_stem_flange = 3;      // Protrusion of the flange beyond the trunk (see README.md)
-a_stem_gap = 0.15;      // Clearance of trunk and key in the lid hole per side (see README.md)
+a_stem_gap = 0.1;       // Clearance of trunk and key in the lid hole per side (see README.md)
 w_stem_key = 3;         // Width of the key
 d_stem_key = 1.2;       // Protrusion of the key beyond the trunk
 
 // Snap fit of the LED holder in the lid: spring tongues in the trunk wall, their noses engage a groove in the lid hole
 N_stem_snap = 3;        // Number of spring tongues (see README.md)
-w_stem_snap = 5;        // Width of a tongue (see README.md)
-t_stem_snap = 0.8;      // Thickness of a tongue (see README.md)
-d_stem_snap = 0.35;     // Protrusion of the nose beyond the trunk, overlap with the lid hole is d_stem_snap - a_stem_gap (see README.md)
+w_stem_snap = 7;        // Width of a tongue (see README.md)
+t_stem_snap = 1;        // Thickness of a tongue (see README.md)
+d_stem_snap = 0.3;      // Protrusion of the nose beyond the trunk, overlap with the lid hole is d_stem_snap - a_stem_gap (see README.md)
 h_stem_snap_flat = 0.4; // Height of the vertical flat between the two 45° faces of the nose
 a_stem_snap_slit = 0.5; // Width of the slits beside and behind the tongue, room for bending inward
 a_stem_snap_top = 1;    // Distance of the upper end of the tongue below the top face of the lid
