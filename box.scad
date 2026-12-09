@@ -24,12 +24,18 @@ module box() {
             }
             esp_holder();
             version_text();
+            button_frame();
+            lid_key();
 
             // Snap-fit noses for the lid
             for (s = [-1, 1])
                 translate([0, s*r_pot_seat, z_lid_seat + h_lid/2])
                     rotate([0, 90, 0]) cylinder(d = d_lid_nose, h = l_lid_nose, center = true);
         }
+
+        // Room for the body of the button, also cut into the pot wall and the lid seat
+        button_place() translate([-x_button_pocket, -y_button_pocket, z_button_base])
+            cube([2*x_button_pocket, 2*y_button_pocket, z_lid_seat - z_button_base + epsilon]);
 
         // Niche for the USB plug from the outside
         usb_shape(d_usb_plug, y_usb_face);
@@ -144,4 +150,47 @@ module esp_holder() {
         // Remove the center section, only the corner pieces remain
         cube([w_esp - 2*l_esp_clamp, l + epsilon, h + epsilon], center = true);
     }
+}
+
+// Moves the children from the button center to its place in the pot, x points outward along the radius
+module button_place() {
+    rotate(a_button) translate([r_button, 0, 0]) children();
+}
+
+// Holder of the push button below the lid, open at both sides, so the button can be put on with the wires soldered on
+// A rib between the pin rows carries the body, its underside falls at 45° toward the pot wall
+// A stop at its inner end and the pot wall hold the button along the radius, the recess in the lid holds it across
+module button_frame() {
+    x_out = r_pot_rim - r_button;
+    z_in = z_button_base - a_wall_thick;    // Underside at the inner end
+    z_out = z_in - (x_out + x_button_frame);
+
+    intersection() {
+        pot_outer();
+        button_place() rotate([90, 0, 0]) linear_extrude(height = w_button_web, center = true)
+            polygon([
+                [-x_button_frame, z_in],
+                [-x_button_frame, z_lid_seat],
+                [-x_button_pocket, z_lid_seat],
+                [-x_button_pocket, z_button_base],
+                [x_out, z_button_base],
+                [x_out, z_out]
+            ]);
+    }
+}
+
+// Vertical rib on the pot wall above the lid seat, opposite the button, engages the notch of the lid
+module lid_key() {
+    rotate(a_lid_key) translate([r_pot_seat - d_lid_key, -w_lid_key/2, z_lid_seat - epsilon])
+        cube([d_lid_key + a_wall_thin, w_lid_key, h_lid + epsilon]);
+}
+
+// Placeholder of the push button for the assembly view, not printed
+// Origin: center of the underside of the body, the pin rows lie across, along y
+module button_model() {
+    translate([-s_button/2, -s_button/2, 0]) cube([s_button, s_button, h_button_body]);
+    cylinder(d = d_button_stem, h = h_button);
+    for (x = [-1, 1], y = [-1, 1])
+        translate([x*l_button_pins/2 - t_button_pin/2, y*w_button_pins/2 - 0.15, -l_button_pin])
+            cube([t_button_pin, 0.3, l_button_pin + epsilon]);
 }

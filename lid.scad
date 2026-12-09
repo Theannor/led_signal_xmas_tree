@@ -27,10 +27,26 @@ module lid() {
         // Groove for the snap-fit noses of the LED holder, the underside of the lid is at z_stem_flange_top
         translate([0, 0, -z_stem_flange_top]) rotate_extrude($fn = 96) stem_snap_profile(a_stem_gap);
 
-        // Logo on the underside, next to the flange
-        rotate([0, 0, 180]) mirror([1, 0, 0]) translate([0, -y_logo_lid, -epsilon])
+        // Logo on the underside, next to the flange, at the front, away from the push button at the back
+        mirror([1, 0, 0]) translate([0, -y_logo_lid, -epsilon])
             linear_extrude(height = a_logo_depth + epsilon)
                 text(txt_logo, font = "Space Mono:style=Bold", size = h_logo_lid, valign = "center", halign = "center");
+
+        // Hole for the stem of the push button and recess for its body from below, a short bridge
+        // The 45° lead-in centers the button, which is only held by the lid across the rib
+        button_place() {
+            translate([0, 0, -epsilon]) cylinder(r = r_button_hole, h = h_lid + h_soil + 2*epsilon);
+            hull() {
+                translate([-x_button_recess, -x_button_recess, -epsilon])
+                    cube([2*x_button_recess, 2*x_button_recess, epsilon]);
+                translate([-x_button_pocket, -x_button_pocket, -epsilon])
+                    cube([2*x_button_pocket, 2*x_button_pocket, h_button_recess + epsilon]);
+            }
+        }
+
+        // Notch for the key rib of the pot, the lid fits in one position only
+        rotate(a_lid_key) translate([r_pot_seat - d_lid_key - a_lid_key_gap, -w_lid_key/2 - a_lid_key_gap, -epsilon])
+            cube([d_lid_key + a_lid_key_gap + 1, w_lid_key + 2*a_lid_key_gap, h_lid + h_soil + 2*epsilon]);
 
         // Grooves for the snap-fit noses
         for (s = [-1, 1])
@@ -43,14 +59,17 @@ module lid() {
 module soil() {
     r_in = r_trunk + d_stem_key + a_stem_gap + a_soil_margin + d_soil/2;
     r_out = d_lid/2 - a_soil_margin - d_soil/2;
+    r_free = r_button_hole + a_soil_margin + d_soil/2;    // No crumbs around the stem of the push button
     v = rands(0, 1, 4*N_soil, seed_soil);
 
     for (i = [0 : N_soil - 1]) {
         // The square root of the random number spreads the crumbs evenly over the ring area
         r = sqrt(pow(r_in, 2) + v[4*i]*(pow(r_out, 2) - pow(r_in, 2)));
+        a = 360*v[4*i + 1];
         h = h_soil*(0.5 + 0.5*v[4*i + 2]);
         d = d_soil*(0.7 + 0.3*v[4*i + 3]);
-        rotate(360*v[4*i + 1]) translate([r, 0, h_lid - epsilon]) rotate(60*v[4*i + 2])
-            cylinder(d1 = d, d2 = d - 2*h, h = h + epsilon, $fn = 6);
+        if (norm(button_local(r*[cos(a), sin(a)])) > r_free)
+            rotate(a) translate([r, 0, h_lid - epsilon]) rotate(60*v[4*i + 2])
+                cylinder(d1 = d, d2 = d - 2*h, h = h + epsilon, $fn = 6);
     }
 }

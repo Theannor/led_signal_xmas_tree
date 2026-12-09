@@ -12,11 +12,13 @@ set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
 PARTS=(box lid stem tree light_channel snowcap snowcap_hole star)
+# Parts only shown in the assembly views, not printed
+NON_PRINTED=(button)
 VIEWS=(all section)
 CORNERS=(3 4 5 6)
 TIERS=(3 4 5)
 # Parts whose shape depends on N_corners only, and on N_corners and N_tiers
-CORNER_PARTS=(lid stem)
+CORNER_PARTS=(box lid stem)
 GRID_PARTS=(tree light_channel snowcap snowcap_hole star)
 
 COMPARE=0
@@ -259,7 +261,7 @@ same_list "Parts in generator.sh" "$expected" \
     "$(sorted "$(sed -nE 's/^PARTS=\((.*)\)/\1/p' generator.sh)")"
 same_list "build_mode branches" "$(sorted "${PARTS[@]}" "${VIEWS[@]}")" \
     "$(sorted "$(grep -oE 'build_mode == "[a-z_]+"' build.scad | cut -d'"' -f2 | tr '\n' ' ')")"
-same_list "Parts in assembly()" "$expected" \
+same_list "Parts in assembly()" "$(sorted "${PARTS[@]}" "${NON_PRINTED[@]}")" \
     "$(sorted "$(sed -n '/^assembly_parts = \[/,/^\];/p' build.scad | grep -oE '\["[a-z_]+"' | cut -d'"' -f2 | tr '\n' ' ')")"
 
 version_number=$(sed -nE 's/^txt_version = "([^"]*)";.*/\1/p' defines.scad)
@@ -308,6 +310,7 @@ queue "N_tiers=6" wrap_reject -D 'build_mode="box"' -D N_tiers=6
 queue "h_pot=33" wrap_reject -D 'build_mode="box"' -D h_pot=33
 queue "d_pot_bottom=56" wrap_reject -D 'build_mode="box"' -D d_pot_bottom=56
 queue "h_trunk=5" wrap_reject -D 'build_mode="box"' -D h_trunk=5
+queue "a_button_usb=10" wrap_reject -D 'build_mode="box"' -D N_corners=3 -D a_button_usb=10
 queue "txt_version too long" wrap_reject -D 'build_mode="box"' -D 'txt_version="2026.1000"'
 queue "unknown build_mode" wrap_reject -D 'build_mode="does_not_exist"'
 run_queue

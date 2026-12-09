@@ -22,6 +22,7 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 ## Materials
 
 - 1 × ESP32 D1 mini
+- 1 × tactile push button 6 × 6 mm, 8 mm high without the pins, THT with 4 pins
 - Addressable LED strip, 10 mm wide, 10 mm LED pitch, up to 2 mm high. `N_corners × N_leds` LEDs are required.
 - Filament in brown, green, white for the snow cap, gold for the star and translucent
 - Glue for the LED strips
@@ -43,8 +44,8 @@ The firmware for the ESP32 is the separate project [led_signal_basis](https://gi
 
 ## Design
 
-- **Box:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off.
-- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a groove with 45° faces inside the hole holds its snap-fit noses.
+- **Box:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off. A holder at the top of the wall carries the push button directly below the lid, at the back in the gap between two branches nearest to the USB side (+y). If that gap lies closer than `a_button_usb` to +y, as with an odd `N_corners`, the button moves to `a_button_usb` beside +y, so that its pins stay clear of the material around the USB niche. The holder lies about 14 mm above a corner of the board, insert the board before the button. It is a rib between the two pin rows, whose underside falls at 45° toward the pot wall, with a stop at its inner end. The holder is open at both sides, so the button can be put on with the wires already soldered to its pins. The stop and the pot wall hold it along the radius, the recess in the lid holds it across. A key rib on the wall above the lid seat, opposite the button, makes the position of the lid unique.
+- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a groove with 45° faces inside the hole holds its snap-fit noses. The stem of the push button pokes through a hole near the edge, `h_button_proud` above the top face, and the area around it is free of crumbs. The top of the button body sits in a shallow recess in the underside, printed as a short bridge, so the lid holds the button on its holder. A 45° lead-in at the recess centers the button when the lid is put on. A notch in the edge receives the key rib of the pot.
 - **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below and snaps in without glue. The flange serves as a stop, and the key sets the rotational position. `N_stem_snap` spring tongues are slit into the trunk wall inside the lid, each attached to the flange at the bottom and free at the top. Their noses snap into the groove of the lid hole. The lower faces of the noses are 45°, so the holder can be pulled out again with force. The whole snap fit is hidden in the lid.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
 - **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it. Between the lid and the tree it carries a bark texture of irregular vertical furrows, which is only cut inward, so the outer radius stays the same.
@@ -90,6 +91,10 @@ All dimensions are in millimeters in `defines.scad`.
 | `h_pot_rim`, `a_pot_rim` | Height and protrusion of the pot rim |
 | `txt_version`, `h_version`, `a_version_height` | Version number in the pot, its font size and height |
 | `h_lid_drop` | Drop of the lid below the top edge of the pot |
+| `s_button`, `h_button_body`, `h_button`, `d_button_stem` | Body size, body height, height to the top of the stem and stem diameter of the push button |
+| `h_button_proud` | Height of the button stem above the top face of the lid |
+| `a_button_usb` | Smallest angle between the push button and the USB side (+y), keeps its pins clear of the material around the USB niche |
+| `w_button_web` | Width of the rib that carries the push button, between its pin rows |
 | `N_soil`, `d_soil`, `h_soil`, `seed_soil` | Number, size, height and distribution of the soil crumbs |
 | `h_stem_flange`, `a_stem_flange`, `a_stem_gap` | Flange of the LED holder and clearance in the lid hole |
 | `N_stem_snap`, `w_stem_snap`, `t_stem_snap` | Number, width and thickness of the spring tongues of the LED holder |
@@ -164,21 +169,23 @@ The photos show the test print. Click a photo to enlarge it.
     <a href="images/build15.jpg"><img src="images/build15.jpg" width="195" alt="Wires soldered to the ESP32"></a>
     <a href="images/build16.jpg"><img src="images/build16.jpg" width="195" alt="ESP32 in the holder of the box"></a>
 
-12. Tuck the wires into the box and snap the lid in. Be gentle so the solder joints do not break.
+12. Solder two wires to diagonally opposite pins of the push button, the pins of one row are connected inside. Put the button onto the holder at the top of the box, pins down, with the rib between the two pin rows and the body against the stop. Lead the wires down beside the rib and solder them to the ESP32, to a GPIO and to GND.
+
+13. Tuck the wires into the box and snap the lid in, with its notch on the key rib of the pot, so that the stem of the button pokes through the hole. Be gentle so the solder joints do not break.
 
     <a href="images/build17.jpg"><img src="images/build17.jpg" width="195" alt="Lid snapped into the box"></a>
 
-13. Lower the tree over the column from above until the branches engage the grooves in the trunk. It needs no force. If it jams, check the wires and the strips.
+14. Lower the tree over the column from above until the branches engage the grooves in the trunk. It needs no force. If it jams, check the wires and the strips.
 
     <a href="images/build18.jpg"><img src="images/build18.jpg" width="195" alt="Tree lowered over the column"></a>
 
-14. For the variant with the star: plug the pin of the star into the snow cap with hole, it holds without glue. Place the snow cap on top of the tree, with the plug in the opening of the top plate and the long side of the hole pointing toward the front branch, and press it down until it rests on the tree. No glue is needed.
+15. For the variant with the star: plug the pin of the star into the snow cap with hole, it holds without glue. Place the snow cap on top of the tree, with the plug in the opening of the top plate and the long side of the hole pointing toward the front branch, and press it down until it rests on the tree. No glue is needed.
 
     <a href="images/build19.jpg"><img src="images/build19.jpg" width="260" alt="Snow cap with hole and star"></a>
     <a href="images/build20.jpg"><img src="images/build20.jpg" width="260" alt="Star plugged into the snow cap"></a>
     <a href="images/build21.jpg"><img src="images/build21.jpg" width="195" alt="Snow cap placed on the tree"></a>
 
-15. Without the star, use the plain snow cap in the same way.
+16. Without the star, use the plain snow cap in the same way.
 
 ## Releases
 
