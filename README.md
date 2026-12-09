@@ -2,7 +2,12 @@
 
 A parametric LED Christmas tree for 3D printing, designed in OpenSCAD. LED strips on a hollow column shine through translucent light channels in the branches. The electronics sit in the flower pot at the base.
 
-The firmware for the ESP32 is the separate project [led_signal_basis](https://github.com/Theannor/led_signal_basis).
+It is part of the LED signal project:
+
+- [led_signal_basis](https://github.com/Theannor/led_signal_basis) – the ESP32 firmware (Wi-Fi, web site, REST API, Bluetooth LE, ESP-NOW)
+- [led_signal_crystals](https://codeberg.org/Theannor/led_signal_crystals) – 3D-printed crystal case for a 4 × 4 LED matrix
+- **led_signal_xmas_tree** (this repository) – the 3D-printed Christmas tree
+- [led_signal_desktop_ble_controller](https://codeberg.org/Theannor/led_signal_desktop_ble_controller) – desktop app that shows your PC's status on the lamp
 
 ![Rendered model of the LED Christmas tree with the star on the box](images/xmas_tree.png)
 
