@@ -53,7 +53,7 @@ It is part of the LED signal project:
 - **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a groove with 45° faces inside the hole holds its snap-fit noses. The stem of the push button pokes through a hole near the edge, `h_button_proud` above the top face, and the area around it is free of crumbs. The top of the button body sits in a shallow recess in the underside, printed as a short bridge, so the lid holds the button on its holder. A 45° lead-in at the recess centers the button when the lid is put on. A notch in the edge receives the key rib of the pot.
 - **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below and snaps in without glue. The flange serves as a stop, and the key sets the rotational position. `N_stem_snap` spring tongues are slit into the trunk wall inside the lid, each attached to the flange at the bottom and free at the top. Their noses snap into the groove of the lid hole. The lower faces of the noses are 45°, so the holder can be pulled out again with force. The whole snap fit is hidden in the lid.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
-- **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it. Between the lid and the tree it carries a bark texture of irregular vertical furrows, which is only cut inward, so the outer radius stays the same.
+- **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it. A crush rib in the middle of each groove bottom is squeezed by the inner edge of the branch when the tree is pushed on and holds it without glue. Between the lid and the tree it carries a bark texture of irregular vertical furrows, which is only cut inward, so the outer radius stays the same.
 - **Tree:** A single part made of corner pieces with a shared top plate, a closed floor and round fillets between the branches. Tongues on the floor engage the trunk grooves and stand on their bottom, a gap of `a_column_gap` remains between the top plate and the column. It has 3 to 5 branch tiers with at most 45° overhang.
 - **Light channels:** U-profiles with a thin floor directly in front of the LED strips. They are slid between the legs of the tree from the outside and stand flush on the tree floor at the bottom. A vertical ridge with 45° faces on each side wall snaps into a groove on the inside of the leg. The ridges sit close to the free edge of the side walls, which spring inward, and start `a_light_snap_bottom` above the floor, where the floor would stiffen the walls.
 - **Snow cap:** Comes in two variants, plain or with a hole for the pin of the star. Its flat rim follows the outline of the tree and the light channels with a thin wall and reaches 2 mm down below the top plate. Above it, the outline runs smoothly into a round dome. A plug sits in an opening of the top plate, which follows the outline of the plate with a normal wall. A crush rib in the middle of each side of the plug is squeezed when the snow cap is pressed in and holds it without glue.
@@ -107,6 +107,7 @@ All dimensions are in millimeters in `defines.scad`.
 | `d_bark`, `w_bark`, `l_bark`, `a_bark`, `seed_bark` | Depth, width, length, spacing and distribution of the bark furrows on the trunk |
 | `d_tree` | Tree width at the lowest tier |
 | `h_trunk` | Height of the trunk below the LEDs |
+| `d_trunk_rib`, `w_trunk_rib` | Overlap and base width of the crush ribs in the trunk grooves |
 | `h_cable_slot` | Height of the cable slots and of the notches at the top of the column |
 | `a_cable_slot_gap` | Distance between the cable slots and the LEDs |
 | `a_column_gap` | Gap between the top of the column and the top plate of the tree, the tree stands on the trunk grooves |
@@ -180,7 +181,7 @@ The photos show the test print. Click a photo to enlarge it.
 
     <a href="images/build17.jpg"><img src="images/build17.jpg" width="195" alt="Lid snapped into the box"></a>
 
-14. Lower the tree over the column from above until the branches engage the grooves in the trunk. It needs no force. If it jams, check the wires and the strips.
+14. Lower the tree over the column from above until the branches engage the grooves in the trunk. Press it down the last few millimeters until it stands on the bottom of the grooves, the crush ribs hold it. If it jams, check the wires and the strips.
 
     <a href="images/build18.jpg"><img src="images/build18.jpg" width="195" alt="Tree lowered over the column"></a>
 

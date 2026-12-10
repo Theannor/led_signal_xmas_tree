@@ -8,7 +8,10 @@
 include <defines.scad>
 
 module stem() {
-    rotate(a_tree_rot) slot_fillets();
+    rotate(a_tree_rot) {
+        slot_fillets();
+        trunk_ribs();
+    }
     stem_snap_noses();
 
     difference() {
@@ -51,6 +54,24 @@ module stem() {
                               z_trunk_top - z_tree_bottom + 1]);
         }
     }
+}
+
+// Crush ribs in the middle of each trunk groove bottom, they press radially against the inner edge of the branch
+// and are squeezed when the tree is pushed on. Triangular cross-section, 45° lead-in at the upper end.
+module trunk_ribs() {
+    x_face = x_tree_in - a_trunk_gap;           // Groove bottom, distance from the axis
+    d = a_trunk_gap + d_trunk_rib;              // Protrusion beyond the groove bottom
+    h = z_trunk_top - z_tree_bottom;            // Height of the groove
+
+    module rib_profile(p) {
+        polygon([[x_face - w_trunk_rib/2, -w_trunk_rib/2], [x_face + p, 0], [x_face - w_trunk_rib/2, w_trunk_rib/2]]);
+    }
+
+    for (i = [0 : N_corners - 1])
+        rotate(180/N_corners + i*360/N_corners) hull() {
+            translate([0, 0, z_tree_bottom - epsilon]) linear_extrude(height = h - c_trunk_rib + epsilon) rib_profile(d);
+            translate([0, 0, z_trunk_top - epsilon]) linear_extrude(height = epsilon) rib_profile(epsilon);
+        }
 }
 
 // Angles of the spring tongues, offset from the key at -y

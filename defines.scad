@@ -128,6 +128,9 @@ a_light_snap_bottom = 10;   // Ridge-free height above the bottom of the light c
 a_slot_cover = 4;       // Extension of the tree below the cable slots, reaches into the trunk grooves
 a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per side (see README.md)
 d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
+d_trunk_rib = 0.1;      // Overlap of the crush ribs on the groove bottoms with the branches, one rib in the middle of each groove (see README.md)
+w_trunk_rib = 1.2;      // Base width of the crush ribs in the trunk grooves (see README.md)
+c_trunk_rib = 0.5;      // Height of the lead-in at the upper end of the crush ribs in the trunk grooves
 
 // Tip of the tree: snow cap or star
 h_tip_recess = 2;       // How far the plug of the tip reaches into the opening of the top plate
@@ -174,6 +177,7 @@ $fn = 64;
 assert(N_corners >= 3 && N_corners <= 6, str("N_corners must be 3 to 6, is ", N_corners));
 assert(N_tiers >= 3 && N_tiers <= 5, str("N_tiers must be 3 to 5, is ", N_tiers));
 assert(tip_style == "snowcap" || tip_style == "star", str("tip_style must be snowcap or star, is ", tip_style));
+assert(c_trunk_rib >= a_trunk_gap + d_trunk_rib && c_trunk_rib < a_slot_cover, "c_trunk_rib must be at least a_trunk_gap + d_trunk_rib (45° lead-in) and smaller than a_slot_cover");
 assert(c_tip_rib >= a_tip_gap + d_tip_rib && c_tip_rib < h_tip_recess, "c_tip_rib must be at least a_tip_gap + d_tip_rib (45° lead-in) and smaller than h_tip_recess");
 assert(h_snow_rim == h_tip_recess, "h_snow_rim must equal h_tip_recess, rim and plug stand on the same plane");
 assert(d_star_notch < d_star, "d_star_notch must be smaller than d_star");
