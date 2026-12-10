@@ -4,11 +4,11 @@
 // Rendering entry point, selection via build_mode
 // Command line: openscad -o out.stl -D 'build_mode="all"' build.scad
 
-build_mode = "all"; // [all, section, box, lid, stem, tree, light_channel, snowcap, snowcap_hole, star]
+build_mode = "all"; // [all, section, pot, lid, stem, tree, light_channel, snowcap, snowcap_hole, star]
 
 // include instead of use, so that command-line parameters apply in all parts
 include <defines.scad>
-include <box.scad>
+include <pot.scad>
 include <lid.scad>
 include <stem.scad>
 include <tree.scad>
@@ -17,7 +17,7 @@ include <star.scad>
 
 if (build_mode == "all") assembly();
 else if (build_mode == "section") section();
-else if (build_mode == "box") box();
+else if (build_mode == "pot") pot();
 else if (build_mode == "lid") lid();
 else if (build_mode == "stem") stem_print();
 else if (build_mode == "tree") tree_print();
@@ -30,7 +30,7 @@ else assert(false, str("Unknown build_mode: ", build_mode));
 // Parts of the assembly view: name, color, opacity, transparent parts last
 // button is not printed, it only shows the push button in its pocket
 assembly_parts = [
-    ["box", "BurlyWood", 1],
+    ["pot", "BurlyWood", 1],
     ["button", "#333333", 1],
     ["lid", "#3B2412", 1],
     ["stem", "#5C3317", 1],
@@ -43,7 +43,7 @@ assembly_parts = [
 
 // One part in its installed position
 module assembly_part(part) {
-    if (part == "box") box();
+    if (part == "pot") pot();
     if (part == "button") button_place() translate([0, 0, z_button_base]) button_model();
     if (part == "lid") translate([0, 0, z_lid_seat]) lid();
     translate([0, 0, h_pot - h_lid]) {

@@ -8,7 +8,7 @@ include <defines.scad>
 use <fonts/Space_Mono/SpaceMono-Bold.ttf>
 use <fonts/Pathway_Gothic_One/PathwayGothicOne-Regular.ttf>
 
-module box() {
+module pot() {
     y_press_hole = y_usb_inner - l_esp + d_press_hole/2;
 
     difference() {

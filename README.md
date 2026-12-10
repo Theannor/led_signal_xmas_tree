@@ -9,7 +9,7 @@ It is part of the LED signal project:
 - **led_signal_xmas_tree** (this repository) – the 3D-printed Christmas tree
 - [led_signal_desktop_ble_controller](https://codeberg.org/Theannor/led_signal_desktop_ble_controller) – desktop app that shows your PC's status on the lamp
 
-![Rendered model of the LED Christmas tree with the star on the box](images/xmas_tree.png)
+![Rendered model of the LED Christmas tree with the star on the pot](images/xmas_tree.png)
 
 > **Status:** Release 2026.1 has been test-printed and assembled in the default configuration. The parts fit and the lighting effect works well.
 
@@ -38,7 +38,7 @@ It is part of the LED signal project:
 
 | Part | `build_mode` | Quantity | Filament | Print notes |
 |---|---|---:|---|---|
-| Box | `box` | 1 | Light brown | Floor on the bed |
+| Pot | `pot` | 1 | Light brown | Floor on the bed |
 | Lid (soil) | `lid` | 1 | Dark brown | Smooth underside on the bed, crumbs on top |
 | LED holder | `stem` | 1 | Brown | Flange on the bed, thin 0.8 mm column |
 | Tree | `tree` | 1 | Green | Upright on the closed floor, the top plate is printed as a bridge |
@@ -49,7 +49,7 @@ It is part of the LED signal project:
 
 ## Design
 
-- **Box:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off. A holder at the top of the wall carries the push button directly below the lid, at the back in the gap between two branches nearest to the USB side (+y). If that gap lies closer than `a_button_usb` to +y, as with an odd `N_corners`, the button moves to `a_button_usb` beside +y, so that its pins stay clear of the material around the USB niche. The holder lies about 14 mm above a corner of the board, insert the board before the button. It is a rib between the two pin rows, whose underside falls at 45° toward the pot wall, with a stop at its inner end. The holder is open at both sides, so the button can be put on with the wires already soldered to its pins. The stop and the pot wall hold it along the radius, the recess in the lid holds it across. A key rib on the wall above the lid seat, opposite the button, makes the position of the lid unique.
+- **Pot:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off. A holder at the top of the wall carries the push button directly below the lid, at the back in the gap between two branches nearest to the USB side (+y). If that gap lies closer than `a_button_usb` to +y, as with an odd `N_corners`, the button moves to `a_button_usb` beside +y, so that its pins stay clear of the material around the USB niche. The holder lies about 14 mm above a corner of the board, insert the board before the button. It is a rib between the two pin rows, whose underside falls at 45° toward the pot wall, with a stop at its inner end. The holder is open at both sides, so the button can be put on with the wires already soldered to its pins. The stop and the pot wall hold it along the radius, the recess in the lid holds it across. A key rib on the wall above the lid seat, opposite the button, makes the position of the lid unique.
 - **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a groove with 45° faces inside the hole holds its snap-fit noses. The stem of the push button pokes through a hole near the edge, `h_button_proud` above the top face, and the area around it is free of crumbs. The top of the button body sits in a shallow recess in the underside, printed as a short bridge, so the lid holds the button on its holder. A 45° lead-in at the recess centers the button when the lid is put on. A notch in the edge receives the key rib of the pot.
 - **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below and snaps in without glue. The flange serves as a stop, and the key sets the rotational position. `N_stem_snap` spring tongues are slit into the trunk wall inside the lid, each attached to the flange at the bottom and free at the top. Their noses snap into the groove of the lid hole. The lower faces of the noses are 45°, so the holder can be pulled out again with force. The whole snap fit is hidden in the lid.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
@@ -170,16 +170,16 @@ The photos show the test print. Click a photo to enlarge it.
 
     <a href="images/build14.jpg"><img src="images/build14.jpg" width="260" alt="Strips glued to the column and held with rubber bands"></a>
 
-11. Solder the wires coming out under the lid to the ESP32 and press it into the holder in the box, with the USB socket facing the opening.
+11. Solder the wires coming out under the lid to the ESP32 and press it into the holder in the pot, with the USB socket facing the opening.
 
     <a href="images/build15.jpg"><img src="images/build15.jpg" width="195" alt="Wires soldered to the ESP32"></a>
-    <a href="images/build16.jpg"><img src="images/build16.jpg" width="195" alt="ESP32 in the holder of the box"></a>
+    <a href="images/build16.jpg"><img src="images/build16.jpg" width="195" alt="ESP32 in the holder of the pot"></a>
 
-12. Solder two wires to diagonally opposite pins of the push button, the pins of one row are connected inside. Put the button onto the holder at the top of the box, pins down, with the rib between the two pin rows and the body against the stop. Lead the wires down beside the rib and solder them to the ESP32, to a GPIO and to GND.
+12. Solder two wires to diagonally opposite pins of the push button, the pins of one row are connected inside. Put the button onto the holder at the top of the pot, pins down, with the rib between the two pin rows and the body against the stop. Lead the wires down beside the rib and solder them to the ESP32, to a GPIO and to GND.
 
-13. Tuck the wires into the box and snap the lid in, with its notch on the key rib of the pot, so that the stem of the button pokes through the hole. Be gentle so the solder joints do not break.
+13. Tuck the wires into the pot and snap the lid in, with its notch on the key rib of the pot, so that the stem of the button pokes through the hole. Be gentle so the solder joints do not break.
 
-    <a href="images/build17.jpg"><img src="images/build17.jpg" width="195" alt="Lid snapped into the box"></a>
+    <a href="images/build17.jpg"><img src="images/build17.jpg" width="195" alt="Lid snapped into the pot"></a>
 
 14. Lower the tree over the column from above until the branches engage the grooves in the trunk. Press it down the last few millimeters until it stands on the bottom of the grooves, the crush ribs hold it. If it jams, check the wires and the strips.
 

@@ -54,8 +54,8 @@ d_usb_plug = 10;        // Height of the recess for the plug
 d_press_hole = 4;       // Hole in the floor for pushing out the board
 
 // Lid
-h_lid = 4;              // Thickness of the lid, sits flush in the box
-a_lid_gap = 0.3;        // Clearance between lid and box per side
+h_lid = 4;              // Thickness of the lid, sits flush in the pot
+a_lid_gap = 0.3;        // Clearance between lid and pot per side
 l_lid_nose = 7;         // Length of the snap-fit nose
 a_lid_nose_gap = 0.2;   // Clearance of the snap-fit nose in its groove per side, prevents rotation
 h_lid_drop = 3;         // Drop of the lid's top face below the top edge of the pot (see README.md)

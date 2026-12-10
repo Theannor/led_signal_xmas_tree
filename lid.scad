@@ -5,7 +5,7 @@
 // Origin: center of the underside of the lid
 
 include <defines.scad>
-include <box.scad>
+include <pot.scad>
 include <stem.scad>
 
 module lid() {

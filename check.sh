@@ -11,14 +11,14 @@ set -uo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
-PARTS=(box lid stem tree light_channel snowcap snowcap_hole star)
+PARTS=(pot lid stem tree light_channel snowcap snowcap_hole star)
 # Parts only shown in the assembly views, not printed
 NON_PRINTED=(button)
 VIEWS=(all section)
 CORNERS=(3 4 5 6)
 TIERS=(3 4 5)
 # Parts whose shape depends on N_corners only, and on N_corners and N_tiers
-CORNER_PARTS=(box lid stem)
+CORNER_PARTS=(pot lid stem)
 GRID_PARTS=(tree light_channel snowcap snowcap_hole star)
 
 COMPARE=0
@@ -248,7 +248,7 @@ else
     printf '\n%sAborted, OpenSCAD is required.%s\n' "$RED" "$RESET"
     exit 1
 fi
-for file in build.scad defines.scad box.scad lid.scad stem.scad tree.scad snowcap.scad star.scad \
+for file in build.scad defines.scad pot.scad lid.scad stem.scad tree.scad snowcap.scad star.scad \
             generator.sh release.sh fonts/Space_Mono/SpaceMono-Bold.ttf fonts/Space_Mono/OFL.txt \
             fonts/Pathway_Gothic_One/PathwayGothicOne-Regular.ttf fonts/Pathway_Gothic_One/OFL.txt; do
     if [ -s "$file" ]; then report ok "$file" "present"; else report fail "$file" "missing"; fi
@@ -303,15 +303,15 @@ run_queue
 
 # ---------------------------------------------------------------------------
 section "Invalid values are rejected"
-queue "N_corners=2" wrap_reject -D 'build_mode="box"' -D N_corners=2
-queue "N_corners=7" wrap_reject -D 'build_mode="box"' -D N_corners=7
-queue "N_tiers=2" wrap_reject -D 'build_mode="box"' -D N_tiers=2
-queue "N_tiers=6" wrap_reject -D 'build_mode="box"' -D N_tiers=6
-queue "h_pot=33" wrap_reject -D 'build_mode="box"' -D h_pot=33
-queue "d_pot_bottom=56" wrap_reject -D 'build_mode="box"' -D d_pot_bottom=56
-queue "h_trunk=5" wrap_reject -D 'build_mode="box"' -D h_trunk=5
-queue "a_button_usb=10" wrap_reject -D 'build_mode="box"' -D N_corners=3 -D a_button_usb=10
-queue "txt_version too long" wrap_reject -D 'build_mode="box"' -D 'txt_version="2026.1000"'
+queue "N_corners=2" wrap_reject -D 'build_mode="pot"' -D N_corners=2
+queue "N_corners=7" wrap_reject -D 'build_mode="pot"' -D N_corners=7
+queue "N_tiers=2" wrap_reject -D 'build_mode="pot"' -D N_tiers=2
+queue "N_tiers=6" wrap_reject -D 'build_mode="pot"' -D N_tiers=6
+queue "h_pot=33" wrap_reject -D 'build_mode="pot"' -D h_pot=33
+queue "d_pot_bottom=56" wrap_reject -D 'build_mode="pot"' -D d_pot_bottom=56
+queue "h_trunk=5" wrap_reject -D 'build_mode="pot"' -D h_trunk=5
+queue "a_button_usb=10" wrap_reject -D 'build_mode="pot"' -D N_corners=3 -D a_button_usb=10
+queue "txt_version too long" wrap_reject -D 'build_mode="pot"' -D 'txt_version="2026.1000"'
 queue "unknown build_mode" wrap_reject -D 'build_mode="does_not_exist"'
 run_queue
 
