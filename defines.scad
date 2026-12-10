@@ -73,8 +73,8 @@ l_button_pins = 4.5;    // Distance of the two pins in a row
 t_button_pin = 0.7;     // Width of a pin
 l_button_pin = 3.5;     // Length of the pins below the body
 a_button_gap = 0.2;     // Clearance of the body in the pocket and in the recess of the lid per side
-w_button_web = 3;       // Width of the rib below the body that carries the button, between the pin rows (see README.md)
-a_button_solder = 1;    // Room for solder joint and wire beside each pin, toward the rib
+w_button_web = 6;       // Width of the rib below the body that carries the button, between the pin rows, the pins may be bent slightly outward (see README.md)
+a_button_solder = 1;    // Room for solder joint and wire around each pin, soldered on the outside of the pin rows
 c_button_recess = 0.5;  // 45° lead-in at the recess in the lid, centers the button when the lid is put on
 a_button_hole_gap = 0.3;    // Clearance of the stem in the hole of the lid per side
 h_button_proud = 1.5;   // Height of the stem above the top face of the lid (see README.md)
@@ -343,7 +343,7 @@ assert(h_button_recess <= h_lid - a_wall_thick, "h_button_proud too large, the r
 assert(z_button_top <= h_pot, "h_button_proud too large, the stem reaches above the pot");
 assert(norm([r_button + x_button_pocket, y_button_pocket]) + a_wall_thin <= r_pot(min(z_button_base, z_pot_rim)),
     "Button pocket cuts through the pot wall, increase h_button_proud");
-assert(w_button_web/2 + a_button_solder <= w_button_pins/2 - t_button_pin/2, "w_button_web too wide, no room for the solder joints at the pins");
+assert(w_button_web > 0 && w_button_web <= s_button, "w_button_web must be greater than 0 and at most s_button, the rib must not stick out beside the body");
 assert(c_button_recess < h_button_recess, "c_button_recess must be smaller than the depth of the recess in the lid");
 assert(d_lid_key > a_lid_gap + a_lid_key_gap, "d_lid_key too small, the key rib does not reach the lid");
 
