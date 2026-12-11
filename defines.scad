@@ -297,9 +297,11 @@ h_slot_fillet = 3*h_cable_slot;             // Full height, centered on the slot
 w_star_pin = 3*c_star;  // Width of the pin, chamfer, flat and chamfer are equally wide, as thick as the star
 
 // Version, between ESP32 holder and pot wall
-// Width and height of the text are upper estimates for Pathway Gothic One Regular, the dot is narrower than the digits
+// The printed text has a hyphen instead of the dot, a dot that small does not print
+txt_version_print = chr([for (c = txt_version) ord(c == "." ? "-" : c)]);
+// Width and height of the text are upper estimates for Pathway Gothic One Regular, the hyphen is narrower than the digits
 x_version = w_esp_holder/2 + a_version_gap;     // Side of the text facing the holder
-w_version = h_version*(0.58*(len(txt_version) - 1) + 0.23);     // Width of the text
+w_version = h_version*(0.58*(len(txt_version_print) - 1) + 0.36);   // Width of the text
 d_version = 1.02*h_version;                     // Height of the characters
 assert(norm([x_version + d_version, w_version/2]) <= r_pot(a_wall_thick) - a_wall_thick,
     "txt_version does not fit next to the ESP32 holder, shorten it or decrease h_version");

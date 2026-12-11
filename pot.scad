@@ -122,7 +122,7 @@ module usb_shape(d, y_back, to_floor = false) {
 module version_text() {
     translate([x_version + d_version/2, 0, a_wall_thick - epsilon]) rotate(90)
         linear_extrude(height = a_version_height + epsilon)
-            text(txt_version, font = "Pathway Gothic One:style=Regular", size = h_version, valign = "center", halign = "center");
+            text(txt_version_print, font = "Pathway Gothic One:style=Regular", size = h_version, valign = "center", halign = "center");
 }
 
 // Holder for the board, the USB edge rests against the inner wall of the niche

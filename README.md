@@ -196,7 +196,7 @@ The photos show the test print. Click a photo to enlarge it.
 
 ## Releases
 
-Versions follow the scheme `<year>.<number>`, for example `2026.1`. The number starts at 1 every year. `txt_version` in `defines.scad` is the only place where the version is set. It appears in the pot and becomes the git tag.
+Versions follow the scheme `<year>.<number>`, for example `2026.1`. The number starts at 1 every year. `txt_version` in `defines.scad` is the only place where the version is set. It appears in the pot, with a hyphen instead of the dot, because a dot that small does not print, and becomes the git tag.
 
 1. Export the parts of the new version and print them:
 
