@@ -128,7 +128,7 @@ a_light_snap_bottom = 10;   // Ridge-free height above the bottom of the light c
 a_slot_cover = 4;       // Extension of the tree below the cable slots, reaches into the trunk grooves
 a_trunk_gap = 0.15;     // Clearance of the branches in the trunk grooves per side (see README.md)
 d_trunk_groove = 1;     // Depth of the trunk grooves at their edges
-d_trunk_rib = 0.1;      // Overlap of the crush ribs on the groove bottoms with the branches, one rib in the middle of each groove (see README.md)
+d_trunk_rib = 0.2;      // Overlap of the crush ribs on the groove bottoms with the branches, one rib in the middle of each groove (see README.md)
 w_trunk_rib = 1.2;      // Base width of the crush ribs in the trunk grooves (see README.md)
 c_trunk_rib = 0.5;      // Height of the lead-in at the upper end of the crush ribs in the trunk grooves
 
