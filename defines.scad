@@ -78,6 +78,7 @@ a_button_solder = 1;    // Room for solder joint and wire around each pin, solde
 c_button_recess = 0.5;  // 45° lead-in at the recess in the lid, centers the button when the lid is put on
 a_button_hole_gap = 0.3;    // Clearance of the stem in the hole of the lid per side
 h_button_proud = 1.5;   // Height of the stem above the top face of the lid (see README.md)
+a_button_play = 0.3;    // Vertical play of the button between its holder and the recess in the lid, the lid must not press on it (see README.md)
 a_button_usb = 30;      // Smallest angle between the button and +y, keeps the pins clear of the material around the USB niche (see README.md)
 
 // Soil texture on the lid
@@ -320,7 +321,7 @@ r_button = sqrt(pow(d_lid/2 - c_pot - a_wall_thin, 2) - pow(x_button_recess, 2))
 r_button_hole = d_button_stem/2 + a_button_hole_gap;   // Radius of the hole in the lid
 z_button_top = z_lid_seat + h_lid + h_button_proud;    // Top of the stem
 z_button_body_top = z_button_top - (h_button - h_button_body);  // Top of the body
-z_button_base = z_button_body_top - h_button_body;     // Underside of the body, rests on the ledges of the pocket
+z_button_base = z_button_body_top - h_button_body - a_button_play;    // Top of the holder, underside of the body when it rests on it
 h_button_recess = z_button_body_top - z_lid_seat + a_button_gap;    // Depth of the recess in the underside of the lid
 a_lid_key = a_button + 180;                     // Key rib opposite the button
 
