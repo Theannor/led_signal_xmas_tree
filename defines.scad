@@ -88,20 +88,19 @@ a_soil_margin = 1;      // Distance of the crumbs from the center hole and outer
 seed_soil = 42;         // Seed of the random distribution, keeps the shape reproducible (see README.md)
 
 // Connection between LED holder and lid
-h_stem_flange = 2;      // Thickness of the flange below the lid (see README.md)
-a_stem_flange = 3;      // Protrusion of the flange beyond the trunk (see README.md)
+a_stem_cone = 2;        // Protrusion of the 45° cone at the trunk foot beyond the trunk, also its depth in the countersink of the lid (see README.md)
+h_stem_below = 6;       // Length of the trunk below the underside of the lid, carries the spring tongues (see README.md)
 a_stem_gap = 0.1;       // Clearance of trunk and key in the lid hole per side (see README.md)
 w_stem_key = 3;         // Width of the key
 d_stem_key = 1.2;       // Protrusion of the key beyond the trunk
 
-// Snap fit of the LED holder in the lid: spring tongues in the trunk wall, their noses engage a groove in the lid hole
+// Snap fit of the LED holder in the lid: spring tongues in the trunk wall below the lid, their noses catch the underside of the lid
 N_stem_snap = 3;        // Number of spring tongues (see README.md)
 w_stem_snap = 7;        // Width of a tongue (see README.md)
 t_stem_snap = 1;        // Thickness of a tongue (see README.md)
-d_stem_snap = 0.3;      // Protrusion of the nose beyond the trunk, overlap with the lid hole is d_stem_snap - a_stem_gap (see README.md)
-h_stem_snap_flat = 0.4; // Height of the vertical flat between the two 45° faces of the nose
+d_stem_snap = 0.4;      // Protrusion of the nose beyond the trunk, overlap with the lid hole is d_stem_snap - a_stem_gap (see README.md)
+h_stem_snap_flat = 0.4; // Height of the vertical flat between the 45° lead-in and the flat top face of the nose
 a_stem_snap_slit = 0.5; // Width of the slits beside and behind the tongue, room for bending inward
-a_stem_snap_top = 1;    // Distance of the upper end of the tongue below the top face of the lid
 
 // Bark texture on the visible trunk, only cut inward, r_trunk stays the outer radius
 d_bark = 0.8;           // Largest depth of a furrow (see README.md)
@@ -250,24 +249,26 @@ y_leg_in = y_light_outer + a_channel_gap;      // Inner side of the leg
 y_leg_out = y_leg_in + a_wall_thick;        // Outer side of the leg, half the cap width
 x_tree_in = a_column + h_strip + a_strip_gap;             // Inner edge of the branches
 r_trunk = sqrt(pow(x_tree_in - a_trunk_gap + d_trunk_groove, 2) + pow(y_leg_out + a_trunk_gap, 2));  // Radius of the trunk
-z_stem_bottom = -h_lid_drop - h_stem_flange;    // Underside of the flange, z = 0 is the height without the drop
-r_stem_flange = r_trunk + a_stem_flange;    // Outer radius of the flange
+z_lid_bottom = -h_lid_drop;                 // Underside of the lid, z = 0 is the height without the drop
+z_stem_bottom = z_lid_bottom - h_stem_below;    // Lower end of the LED holder
 r_lid_hole = r_trunk + a_stem_gap;          // Radius of the center hole in the lid
 z_lid_top = h_lid - h_lid_drop;             // Top face of the lid, start of the visible trunk
+z_stem_cone = z_lid_top - a_stem_cone;      // Lower end of the cone at the trunk foot and of the countersink
+r_stem_cone = r_trunk + a_stem_cone;        // Radius of the cone at the top face of the lid
 N_bark_columns = round(2*PI*r_trunk / a_bark);  // Number of furrow columns around the trunk
 
 // Snap fit of the LED holder, heights in the coordinates of the holder
-z_stem_flange_top = z_stem_bottom + h_stem_flange;  // Top of the flange, underside of the lid
-z_stem_snap_root = z_stem_bottom + a_wall_thin;     // Lower end of the tongues, below it the flange holds them
-z_stem_snap_top = z_lid_top - a_stem_snap_top;      // Upper, free end of the tongues and of the noses
-z_stem_snap_nose = z_stem_snap_top - 2*d_stem_snap - h_stem_snap_flat;  // Lower end of the noses
+z_stem_snap_root = z_stem_bottom + a_wall_thin;     // Lower end of the tongues, below it a closed ring holds them
+z_stem_snap_top = z_lid_bottom - a_stem_gap;        // Upper, free end of the tongues, flat top face of the noses below the lid
+z_stem_snap_nose = z_stem_snap_top - d_stem_snap - h_stem_snap_flat;  // Lower end of the noses
 l_stem_snap = (z_stem_snap_nose + z_stem_snap_top)/2 - z_stem_snap_root;  // Lever from the root to the middle of the nose
 e_stem_snap = 1.5*t_stem_snap*(d_stem_snap - a_stem_gap)/pow(l_stem_snap, 2);  // Bending strain of the tongue while snapping in
 
 assert(d_stem_snap > a_stem_gap, "d_stem_snap must be larger than a_stem_gap, otherwise the noses do not snap in");
 assert(a_stem_snap_slit > d_stem_snap - a_stem_gap, "a_stem_snap_slit too small, the tongues cannot bend far enough");
-assert(z_stem_snap_nose - a_stem_gap > z_stem_flange_top + a_wall_thin, "Noses too low in the lid, increase h_lid or decrease a_stem_snap_top");
-assert(a_stem_snap_top > a_stem_gap + a_stem_snap_slit, "a_stem_snap_top too small, the groove or the slit above the tongues reaches the top face of the lid");
+assert(a_stem_cone > 0 && a_stem_cone <= h_lid - a_wall_thick, "a_stem_cone must be greater than 0 and leave at least a_wall_thick of the lid below the countersink");
+assert(a_stem_cone > d_stem_key, "a_stem_cone must be larger than d_stem_key, the key must end inside the cone");
+assert(z_stem_snap_nose - z_stem_snap_root >= 1, "h_stem_below too small for the spring tongues");
 assert(e_stem_snap <= 0.025, str("Tongues bend too much while snapping in, strain = ", e_stem_snap, ", decrease t_stem_snap or d_stem_snap"));
 assert(N_stem_snap*(w_stem_snap + 2*a_stem_snap_slit) + w_stem_key + 2*a_stem_snap_slit < 2*PI*(r_trunk - t_stem_snap - a_stem_snap_slit),
     "Too many or too wide tongues for the trunk");
@@ -348,4 +349,4 @@ assert(c_button_recess < h_button_recess, "c_button_recess must be smaller than 
 assert(d_lid_key > a_lid_gap + a_lid_key_gap, "d_lid_key too small, the key rib does not reach the lid");
 
 // Logo
-y_logo_lid = (r_stem_flange + d_lid/2 - c_pot) / 2;   // Midway between flange and chamfer
+y_logo_lid = (r_lid_hole + d_lid/2 - c_pot) / 2;   // Midway between center hole and chamfer

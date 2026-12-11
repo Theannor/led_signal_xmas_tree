@@ -40,7 +40,7 @@ It is part of the LED signal project:
 |---|---|---:|---|---|
 | Pot | `pot` | 1 | Light brown | Floor on the bed |
 | Lid (soil) | `lid` | 1 | Dark brown | Smooth underside on the bed, crumbs on top |
-| LED holder | `stem` | 1 | Brown | Flange on the bed, thin 0.8 mm column |
+| LED holder | `stem` | 1 | Brown | Lower end of the trunk on the bed, a brim is recommended, thin 0.8 mm column |
 | Tree | `tree` | 1 | Green | Upright on the closed floor, the top plate is printed as a bridge |
 | Light channel | `light_channel` | `N_corners` | Translucent | Upright on the closed floor, the cap at the top is printed as a bridge |
 | Snow cap | `snowcap` | 1 | White | Variant without star, upright on the flat rim and plug, the ceiling above the tree is a short bridge |
@@ -50,8 +50,8 @@ It is part of the LED signal project:
 ## Design
 
 - **Pot:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off. A holder at the top of the wall carries the push button directly below the lid, at the back in the gap between two branches nearest to the USB side (+y). If that gap lies closer than `a_button_usb` to +y, as with an odd `N_corners`, the button moves to `a_button_usb` beside +y, so that its pins stay clear of the material around the USB niche. The holder lies about 14 mm above a corner of the board, insert the board before the button. It is a rib between the two pin rows, as wide as the body, whose underside falls at 45° toward the pot wall, with a stop at its inner end. The holder is open at both sides, so the button can be put on with the wires already soldered to its pins. The stop and the pot wall hold it along the radius, the recess in the lid holds it across. A key rib on the wall above the lid seat, opposite the button, makes the position of the lid unique.
-- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a groove with 45° faces inside the hole holds its snap-fit noses. The stem of the push button pokes through a hole near the edge, `h_button_proud` above the top face, and the area around it is free of crumbs. The top of the button body sits in a shallow recess in the underside, printed as a short bridge, so the lid holds the button on its holder. A 45° lead-in at the recess centers the button when the lid is put on. A notch in the edge receives the key rib of the pot.
-- **LED holder:** Separate printed part consisting of flange, key, trunk and column. It is inserted through the lid from below and snaps in without glue. The flange serves as a stop, and the key sets the rotational position. `N_stem_snap` spring tongues are slit into the trunk wall inside the lid, each attached to the flange at the bottom and free at the top. Their noses snap into the groove of the lid hole. The lower faces of the noses are 45°, so the holder can be pulled out again with force. The whole snap fit is hidden in the lid.
+- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a 45° countersink at its top carries the cone of the holder. The stem of the push button pokes through a hole near the edge, `h_button_proud` above the top face, and the area around it is free of crumbs. The top of the button body sits in a shallow recess in the underside, printed as a short bridge, so the lid holds the button on its holder. A 45° lead-in at the recess centers the button when the lid is put on. A notch in the edge receives the key rib of the pot.
+- **LED holder:** Separate printed part consisting of trunk, cone, key and column. It is inserted through the lid from above and snaps in without glue. A 45° cone at the trunk foot sits flush in the countersink of the lid hole, it carries all forces from above, such as pushing on the tree or changing the tip, and centers the holder. The key sets the rotational position. The trunk reaches `h_stem_below` below the lid, where `N_stem_snap` spring tongues are slit into its wall, each attached to a closed ring at the lower end and free at the top. Their noses have a 45° lead-in below and a flat top face that catches the underside of the lid, so the holder cannot be pulled out. To remove it, press the tongues inward from below.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
 - **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it. A crush rib in the middle of each groove bottom is squeezed by the inner edge of the branch when the tree is pushed on and holds it without glue. Between the lid and the tree it carries a bark texture of irregular vertical furrows, which is only cut inward, so the outer radius stays the same.
 - **Tree:** A single part made of corner pieces with a shared top plate, a closed floor and round fillets between the branches. Tongues on the floor engage the trunk grooves and stand on their bottom, a gap of `a_column_gap` remains between the top plate and the column. It has 3 to 5 branch tiers with at most 45° overhang.
@@ -101,9 +101,10 @@ All dimensions are in millimeters in `defines.scad`.
 | `a_button_usb` | Smallest angle between the push button and the USB side (+y), keeps its pins clear of the material around the USB niche |
 | `w_button_web` | Width of the rib that carries the push button, between its pin rows |
 | `N_soil`, `d_soil`, `h_soil`, `seed_soil` | Number, size, height and distribution of the soil crumbs |
-| `h_stem_flange`, `a_stem_flange`, `a_stem_gap` | Flange of the LED holder and clearance in the lid hole |
+| `a_stem_cone`, `a_stem_gap` | Protrusion and depth of the 45° cone of the LED holder in the countersink of the lid, and clearance in the lid hole |
+| `h_stem_below` | Length of the trunk below the lid, carries the spring tongues |
 | `N_stem_snap`, `w_stem_snap`, `t_stem_snap` | Number, width and thickness of the spring tongues of the LED holder |
-| `d_stem_snap` | Protrusion of the snap-fit noses beyond the trunk, the overlap with the lid hole is `d_stem_snap - a_stem_gap` |
+| `d_stem_snap` | Protrusion of the snap-fit noses beyond the trunk, the overlap with the underside of the lid is `d_stem_snap - a_stem_gap` |
 | `d_bark`, `w_bark`, `l_bark`, `a_bark`, `seed_bark` | Depth, width, length, spacing and distribution of the bark furrows on the trunk |
 | `d_tree` | Tree width at the lowest tier |
 | `h_trunk` | Height of the trunk below the LEDs |
@@ -136,7 +137,7 @@ The photos show the test print. Click a photo to enlarge it.
 
    <a href="images/build02.jpg"><img src="images/build02.jpg" width="260" alt="LED holder and lid"></a>
 
-3. Insert the LED holder through the lid from below, guide the key into the notch and press until the noses snap into the groove and the flange rests against the underside of the lid. No glue is needed.
+3. Insert the LED holder through the lid from above, guide the key into the notch and press until the cone rests in the countersink and the noses snap in under the lid. No glue is needed.
 
    <a href="images/build03.jpg"><img src="images/build03.jpg" width="195" alt="LED holder inserted into the lid"></a>
 

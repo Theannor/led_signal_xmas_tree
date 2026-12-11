@@ -1,9 +1,10 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 // Source location: https://github.com/Theannor/led_signal_xmas_tree
-// LED holder: hollow column with round trunk, inserted through the lid from below,
-// the visible part of the trunk carries a bark texture
-// Origin: height of the underside of the lid without the drop, the flange is at z_stem_bottom
+// LED holder: hollow column with round trunk, inserted through the lid from above,
+// a 45° cone at the trunk foot sits flush in the countersink of the lid and carries all downward forces,
+// spring tongues below the lid hold it against pulling out, the visible part of the trunk carries a bark texture
+// Origin: height of the underside of the lid without the drop, the lower end is at z_stem_bottom
 
 include <defines.scad>
 
@@ -16,16 +17,13 @@ module stem() {
 
     difference() {
         union() {
-            // Flange as a stop below the lid
-            translate([0, 0, z_stem_bottom]) {
-                cylinder(r1 = r_stem_flange - c_pot, r2 = r_stem_flange, h = c_pot, $fn = 96);
-                translate([0, 0, c_pot])
-                    cylinder(r = r_stem_flange, h = h_stem_flange - c_pot, $fn = 96);
-            }
+            // 45° cone at the trunk foot, sits flush in the countersink of the lid, 45° overhang when printed
+            translate([0, 0, z_stem_cone])
+                cylinder(r1 = r_trunk, r2 = r_stem_cone, h = a_stem_cone, $fn = 96);
 
-            // Key across the lid thickness, points toward -y
-            translate([-w_stem_key/2, -r_trunk - d_stem_key, z_stem_flange_top - epsilon])
-                cube([w_stem_key, d_stem_key + 1, h_lid + epsilon]);
+            // Key across the lid thickness up into the cone, points toward -y
+            translate([-w_stem_key/2, -r_trunk - d_stem_key, z_lid_bottom])
+                cube([w_stem_key, d_stem_key + 1, z_lid_top - z_lid_bottom]);
 
             // Column
             translate([0, 0, z_stem_bottom]) rotate(a_tree_rot)
@@ -39,7 +37,7 @@ module stem() {
         stem_snap_slits();
 
         rotate(a_tree_rot) {
-            // Cavity through flange and column
+            // Cavity through trunk and column
             translate([0, 0, z_stem_bottom - epsilon])
                 cylinder(r = r_column_bore, h = z_column_top - z_stem_bottom + 2*epsilon, $fn = N_corners);
 
@@ -77,22 +75,21 @@ module trunk_ribs() {
 // Angles of the spring tongues, offset from the key at -y
 function stem_snap_angle(i) = -90 + 180/N_stem_snap + i*360/N_stem_snap;
 
-// Cross-section of one nose in the r-z plane, enlarged by gap it is the groove in the lid hole.
-// 45° faces above and below, the lower one holds the holder and lets it go with force.
-module stem_snap_profile(gap = 0) {
-    offset(delta = gap) polygon([
+// Cross-section of one nose in the r-z plane: 45° lead-in below, flat top face that catches the underside of the lid.
+// The holder only comes out again when the tongues are pressed inward from below.
+module stem_snap_profile() {
+    polygon([
         [r_trunk - t_stem_snap/2, z_stem_snap_nose],
         [r_trunk, z_stem_snap_nose],
         [r_trunk + d_stem_snap, z_stem_snap_nose + d_stem_snap],
-        [r_trunk + d_stem_snap, z_stem_snap_top - d_stem_snap],
-        [r_trunk, z_stem_snap_top],
+        [r_trunk + d_stem_snap, z_stem_snap_top],
         [r_trunk - t_stem_snap/2, z_stem_snap_top]
     ]);
 }
 
 // Slab of width w along +x, from z0 to z1
 module stem_snap_slab(w, z0, z1) {
-    translate([0, -w/2, z0]) cube([r_stem_flange + 1, w, z1 - z0]);
+    translate([0, -w/2, z0]) cube([r_trunk + 1, w, z1 - z0]);
 }
 
 // Ring between the radii r0 and r1, from z0 to z1
@@ -103,8 +100,8 @@ module stem_snap_ring(r0, r1, z0, z1) {
     }
 }
 
-// U-shaped slits beside and above each tongue and a gap behind it, the tongue stays attached to the flange at the bottom.
-// The gap also separates the tongue from the flange. The ceiling above the tongue is a short bridge.
+// U-shaped slits beside and above each tongue and a gap behind it, the tongue stays attached to the closed ring
+// at the lower end of the trunk. The ceiling above the tongue is a short bridge inside the lid hole.
 module stem_snap_slits() {
     s = a_stem_snap_slit;
     for (i = [0 : N_stem_snap - 1])
@@ -227,7 +224,7 @@ module bark_furrow(l, w, d) {
 // Sum of the first k elements of v
 function sum_to(v, k) = k <= 0 ? 0 : v[k - 1] + sum_to(v, k - 1);
 
-// Print position: flange on the bed
+// Print position: lower end of the trunk on the bed
 module stem_print() {
     translate([0, 0, -z_stem_bottom]) stem();
 }

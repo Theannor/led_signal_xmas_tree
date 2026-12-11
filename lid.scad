@@ -1,7 +1,7 @@
 // SPDX-FileCopyrightText: 2026 Karl Schulze
 // SPDX-License-Identifier: CERN-OHL-S-2.0
 // Source location: https://github.com/Theannor/led_signal_xmas_tree
-// Lid shaped as potting soil with a center hole for the LED holder
+// Lid shaped as potting soil with a center hole and countersink for the LED holder
 // Origin: center of the underside of the lid
 
 include <defines.scad>
@@ -24,10 +24,11 @@ module lid() {
         translate([-w_stem_key/2 - a_stem_gap, -r_trunk - d_stem_key - a_stem_gap, -epsilon])
             cube([w_stem_key + 2*a_stem_gap, d_stem_key + a_stem_gap + 1, h_lid + 2*epsilon]);
 
-        // Groove for the snap-fit noses of the LED holder, the underside of the lid is at z_stem_flange_top
-        translate([0, 0, -z_stem_flange_top]) rotate_extrude($fn = 96) stem_snap_profile(a_stem_gap);
+        // 45° countersink for the cone of the LED holder, carries it against forces from above
+        translate([0, 0, h_lid - a_stem_cone])
+            cylinder(r1 = r_lid_hole, r2 = r_stem_cone + a_stem_gap + epsilon, h = a_stem_cone + epsilon, $fn = 96);
 
-        // Logo on the underside, next to the flange, at the front, away from the push button at the back
+        // Logo on the underside, next to the center hole, at the front, away from the push button at the back
         mirror([1, 0, 0]) translate([0, -y_logo_lid, -epsilon])
             linear_extrude(height = a_logo_depth + epsilon)
                 text(txt_logo, font = "Space Mono:style=Bold", size = h_logo_lid, valign = "center", halign = "center");
@@ -57,7 +58,7 @@ module lid() {
 
 // Crumbs as truncated cones with 45° flanks, print without overhang
 module soil() {
-    r_in = r_trunk + d_stem_key + a_stem_gap + a_soil_margin + d_soil/2;
+    r_in = r_stem_cone + a_stem_gap + a_soil_margin + d_soil/2;
     r_out = d_lid/2 - a_soil_margin - d_soil/2;
     r_free = r_button_hole + a_soil_margin + d_soil/2;    // No crumbs around the stem of the push button
     v = rands(0, 1, 4*N_soil, seed_soil);
