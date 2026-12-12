@@ -161,6 +161,12 @@ txt_logo = "{kd}";      // Logo text
 h_logo = 12;            // Font size
 a_logo_depth = 0.6;     // Engraving depth in the floor
 h_logo_lid = 8;         // Font size on the underside of the lid
+h_logo_tree = 6;        // Font size on the underside of the tree floor, below the front branch (see README.md)
+h_logo_stem = 3;        // Font size on the trunk below the lid, between two spring tongues (see README.md)
+a_logo_depth_stem = 0.4;    // Engraving depth in the trunk wall (see README.md)
+// Extent of "{kd}" in Space Mono Bold per unit of font size, measured with textmetrics()
+k_logo_length = 2.94;
+k_logo_height = 1.41;
 
 // Version, raised on the floor inside the pot
 txt_version = "2026.2"; // <year>.<number>, also the git tag of the release (see README.md)
@@ -273,6 +279,17 @@ assert(z_stem_snap_nose - z_stem_snap_root >= 1, "h_stem_below too small for the
 assert(e_stem_snap <= 0.025, str("Tongues bend too much while snapping in, strain = ", e_stem_snap, ", decrease t_stem_snap or d_stem_snap"));
 assert(N_stem_snap*(w_stem_snap + 2*a_stem_snap_slit) + w_stem_key + 2*a_stem_snap_slit < 2*PI*(r_trunk - t_stem_snap - a_stem_snap_slit),
     "Too many or too wide tongues for the trunk");
+
+// Logos on the tree floor and on the trunk below the lid
+x_logo_tree = r_trunk + a_trunk_gap + 1 + k_logo_length*h_logo_tree/2;  // Center along the branch, 1 mm outside the trunk opening
+z_logo_stem = (z_stem_snap_root + z_stem_snap_top)/2;   // Middle of the tongue height
+// Free arc on the trunk between two neighboring tongue slits
+l_logo_stem_gap = 2*PI*r_trunk/N_stem_snap - (w_stem_snap + 2*a_stem_snap_slit);
+assert(k_logo_height*h_logo_tree <= 2*y_leg_out - 2, "h_logo_tree too large for the width of the branch");
+assert(x_logo_tree + k_logo_length*h_logo_tree/2 <= d_tree/2 - 2, "h_logo_tree too large for the length of the branch");
+assert(k_logo_length*h_logo_stem <= l_logo_stem_gap - 1, str("h_logo_stem too large for the gap between the tongues, free arc = ", l_logo_stem_gap));
+assert(k_logo_height*h_logo_stem <= z_stem_snap_top - z_stem_snap_root, "h_logo_stem too large for the height of the tongues");
+assert(a_logo_depth_stem < r_trunk - r_column_bore - a_wall_thin, "a_logo_depth_stem too deep for the trunk wall");
 
 assert(z_tree_bottom > h_lid, str("Tree touches the pot rim, increase h_trunk, z_tree_bottom = ", z_tree_bottom));
 assert(r_trunk - d_bark - r_column_bore >= a_wall_thick, str("Bark too deep for the trunk wall, decrease d_bark, remaining wall = ", r_trunk - d_bark - r_column_bore));

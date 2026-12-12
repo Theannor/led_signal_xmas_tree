@@ -7,6 +7,7 @@
 // Origin: height of the underside of the lid without the drop, the lower end is at z_stem_bottom
 
 include <defines.scad>
+use <fonts/Space_Mono/SpaceMono-Bold.ttf>
 
 module stem() {
     rotate(a_tree_rot) {
@@ -35,6 +36,7 @@ module stem() {
 
         bark();
         stem_snap_slits();
+        stem_logo();
 
         rotate(a_tree_rot) {
             // Cavity through trunk and column
@@ -117,6 +119,17 @@ module stem_snap_slits() {
                     stem_snap_slab(w_stem_snap, z_stem_snap_root - 2, z_stem_snap_top + 1);
                 }
             }
+}
+
+// Logo on the trunk below the lid, in the gap between the first two tongues at the back (+y side), upright.
+// The text is extruded radially and cut to a shell, so the engraving has the same depth across the curved trunk.
+module stem_logo() {
+    intersection() {
+        rotate(stem_snap_angle(0) + 180/N_stem_snap) translate([0, 0, z_logo_stem])
+            rotate([90, 0, 90]) linear_extrude(height = r_trunk + 1)
+                text(txt_logo, font = "Space Mono:style=Bold", size = h_logo_stem, valign = "center", halign = "center");
+        stem_snap_ring(r_trunk - a_logo_depth_stem, r_trunk + 1, z_stem_bottom, z_lid_bottom);
+    }
 }
 
 // Noses on the outside of the tongues

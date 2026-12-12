@@ -7,6 +7,7 @@
 // tree(): one column corner points toward +x, the branches are at 180/N_corners + i*360/N_corners
 
 include <defines.scad>
+use <fonts/Space_Mono/SpaceMono-Bold.ttf>
 
 tier_overlap = 0.35;    // Fraction by which the tiers overlap
 r_tree_tip = x_tree_in + a_wall_thick + 2;  // Radius of the silhouette at the top
@@ -287,7 +288,17 @@ module tree() {
         // Opening for the plug of the tip through the top plate
         translate([0, 0, z_top - 1]) linear_extrude(height = a_wall_thick + 2)
             offset(delta = -a_wall_thick) tree_plate_outline();
+
+        tree_logo();
     }
+}
+
+// Logo on the underside of the floor below the front branch (toward -y after a_tree_rot), close to the trunk.
+// Runs along the branch and is mirrored, so it reads from the trunk outward when seen from below.
+module tree_logo() {
+    rotate(180/N_corners) translate([x_logo_tree, 0, z_tree_bottom - epsilon])
+        mirror([0, 1, 0]) linear_extrude(height = a_logo_depth + epsilon)
+            text(txt_logo, font = "Space Mono:style=Bold", size = h_logo_tree, valign = "center", halign = "center");
 }
 
 // Print position: upright, the flat underside stands on the print bed
