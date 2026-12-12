@@ -33,16 +33,11 @@ module lid() {
             linear_extrude(height = a_logo_depth + epsilon)
                 text(txt_logo, font = "Space Mono:style=Bold", size = h_logo_lid, valign = "center", halign = "center");
 
-        // Hole for the stem of the push button and recess for its body from below, a short bridge
-        // The 45° lead-in centers the button, which is only held by the lid across the rib
+        // Hole for the stem of the push button, the body stays below the lid
+        // The stem in the hole holds the button across the rib, the 45° lead-in guides it when the lid is put on
         button_place() {
             translate([0, 0, -epsilon]) cylinder(r = r_button_hole, h = h_lid + h_soil + 2*epsilon);
-            hull() {
-                translate([-x_button_recess, -x_button_recess, -epsilon])
-                    cube([2*x_button_recess, 2*x_button_recess, epsilon]);
-                translate([-x_button_pocket, -x_button_pocket, -epsilon])
-                    cube([2*x_button_pocket, 2*x_button_pocket, h_button_recess + epsilon]);
-            }
+            translate([0, 0, -epsilon]) cylinder(r1 = r_button_hole + c_button_hole + epsilon, r2 = r_button_hole, h = c_button_hole + epsilon);
         }
 
         // Notch for the key rib of the pot, the lid fits in one position only

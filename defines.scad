@@ -72,13 +72,13 @@ w_button_pins = 6.5;    // Distance of the two pin rows, across the pocket
 l_button_pins = 4.5;    // Distance of the two pins in a row
 t_button_pin = 0.7;     // Width of a pin
 l_button_pin = 3.5;     // Length of the pins below the body
-a_button_gap = 0.2;     // Clearance of the body in the pocket and in the recess of the lid per side
+a_button_gap = 0.2;     // Clearance of the body in the pocket per side
 w_button_web = 6;       // Width of the rib below the body that carries the button, between the pin rows, the pins may be bent slightly outward (see README.md)
 a_button_solder = 1;    // Room for solder joint and wire around each pin, soldered on the outside of the pin rows
-c_button_recess = 0.5;  // 45° lead-in at the recess in the lid, centers the button when the lid is put on
+c_button_hole = 0.5;    // 45° lead-in at the underside of the hole in the lid, guides the stem when the lid is put on
+a_button_edge = 0.5;    // Distance of the button pocket from the lid edge, in addition to a_wall_thin, moves the button inward
 a_button_hole_gap = 0.3;    // Clearance of the stem in the hole of the lid per side
-h_button_proud = 1.5;   // Height of the stem above the top face of the lid (see README.md)
-a_button_play = 0.3;    // Vertical play of the button between its holder and the recess in the lid, the lid must not press on it (see README.md)
+a_button_play = 0.3;    // Vertical play of the button between its holder and the underside of the lid, the lid must not press on it (see README.md)
 a_button_usb = 30;      // Smallest angle between the button and +y, keeps the pins clear of the material around the USB niche (see README.md)
 
 // Soil texture on the lid
@@ -330,16 +330,16 @@ button_gaps = [for (i = [0 : N_corners - 1]) wrap180(a_tree_rot + i*360/N_corner
 button_keys = [for (d = button_gaps) abs(d) - (d > 0 ? 1e-6 : 0)];  // On a tie the gap toward -x wins
 d_button = [for (i = [0 : N_corners - 1]) if (button_keys[i] == min(button_keys)) button_gaps[i]][0];
 a_button = 90 + (abs(d_button) >= a_button_usb ? d_button : d_button < 0 ? -a_button_usb : a_button_usb);  // Direction of the button
-x_button_pocket = s_button/2 + a_button_gap;    // Half size of the pocket along the radius, and of the recess in the lid
+x_button_pocket = s_button/2 + a_button_gap;    // Half size of the pocket along the radius
 y_button_pocket = (w_button_pins + t_button_pin)/2 + a_button_gap;  // Half width of the button with its pins, plus clearance
 x_button_frame = x_button_pocket + a_wall_thin; // Inner edge of the stop, from the center of the button
-x_button_recess = x_button_pocket + c_button_recess;   // Half size of the recess at the underside of the lid
-r_button = sqrt(pow(d_lid/2 - c_pot - a_wall_thin, 2) - pow(x_button_recess, 2)) - x_button_recess;  // Center of the button, as far out as the lid allows
+x_button_edge = x_button_pocket + a_button_edge;   // Half size of the pocket plus its distance from the lid edge
+r_button = sqrt(pow(d_lid/2 - c_pot - a_wall_thin, 2) - pow(x_button_edge, 2)) - x_button_edge;  // Center of the button, the pocket stays inside the flat underside of the lid
 r_button_hole = d_button_stem/2 + a_button_hole_gap;   // Radius of the hole in the lid
-z_button_top = z_lid_seat + h_lid + h_button_proud;    // Top of the stem
-z_button_body_top = z_button_top - (h_button - h_button_body);  // Top of the body
-z_button_base = z_button_body_top - h_button_body - a_button_play;    // Top of the holder, underside of the body when it rests on it
-h_button_recess = z_button_body_top - z_lid_seat + a_button_gap;    // Depth of the recess in the underside of the lid
+z_button_body_top = z_lid_seat - a_button_play;    // Top of the body when it rests on the holder, below the lid, so the lid needs no recess
+z_button_base = z_button_body_top - h_button_body; // Top of the holder
+z_button_top = z_button_body_top + h_button - h_button_body;   // Top of the stem
+h_button_proud = z_button_top - z_lid_seat - h_lid;    // Height of the stem above the top face of the lid
 a_lid_key = a_button + 180;                     // Key rib opposite the button
 
 // Position of a point relative to the button: [along the radius from the button center, across]
@@ -359,13 +359,12 @@ assert(a_button_usb >= 0 && a_button_usb <= 45, "a_button_usb must be 0 to 45, t
 assert(len([for (l = button_pin_room) if (usb_body_top(button_global(l)) >= z_button_pin_end) l]) == 0,
     str("Pins of the push button run into the material around the USB niche, increase a_button_usb, a_button = ", a_button));
 assert(z_button_pin_end > a_wall_thick + h_esp_air + h_esp + h_usb, "Pins of the push button reach down to the ESP32");
-assert(z_button_body_top >= z_lid_seat, "h_button_proud too small, the body of the button would sit below the lid");
-assert(h_button_recess <= h_lid - a_wall_thick, "h_button_proud too large, the recess leaves too little of the lid");
-assert(z_button_top <= h_pot, "h_button_proud too large, the stem reaches above the pot");
+assert(h_button_proud > 0, str("Stem of the push button does not reach above the lid, h_button_proud = ", h_button_proud));
+assert(z_button_top <= h_pot, "Stem of the push button reaches above the pot");
 assert(norm([r_button + x_button_pocket, y_button_pocket]) + a_wall_thin <= r_pot(min(z_button_base, z_pot_rim)),
-    "Button pocket cuts through the pot wall, increase h_button_proud");
+    "Button pocket cuts through the pot wall, increase a_button_edge");
 assert(w_button_web > 0 && w_button_web <= s_button, "w_button_web must be greater than 0 and at most s_button, the rib must not stick out beside the body");
-assert(c_button_recess < h_button_recess, "c_button_recess must be smaller than the depth of the recess in the lid");
+assert(c_button_hole < h_lid/2, "c_button_hole must be smaller than half the lid thickness");
 assert(d_lid_key > a_lid_gap + a_lid_key_gap, "d_lid_key too small, the key rib does not reach the lid");
 
 // Logo

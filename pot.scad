@@ -33,7 +33,7 @@ module pot() {
                     rotate([0, 90, 0]) cylinder(d = d_lid_nose, h = l_lid_nose, center = true);
         }
 
-        // Room for the body of the button, also cut into the pot wall and the lid seat
+        // Room for the body of the button up to the lid seat, also cut into the pot wall
         button_place() translate([-x_button_pocket, -y_button_pocket, z_button_base])
             cube([2*x_button_pocket, 2*y_button_pocket, z_lid_seat - z_button_base + epsilon]);
 
@@ -159,7 +159,7 @@ module button_place() {
 
 // Holder of the push button below the lid, open at both sides, so the button can be put on with the wires soldered on
 // A rib between the pin rows carries the body, its underside falls at 45° toward the pot wall
-// A stop at its inner end and the pot wall hold the button along the radius, the recess in the lid holds it across
+// A stop at its inner end and the pot wall hold the button along the radius, the hole in the lid holds its stem across
 module button_frame() {
     x_out = r_pot_rim - r_button;
     z_in = z_button_base - a_wall_thick;    // Underside at the inner end
