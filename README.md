@@ -11,7 +11,7 @@ It is part of the LED signal project:
 
 ![Rendered model of the LED Christmas tree with the star on the pot](images/xmas_tree.png)
 
-> **Status:** Release 2026.1 has been test-printed and assembled in the default configuration. The parts fit and the lighting effect works well.
+> **Status:** Release 2026.2 has been test-printed and assembled in the default configuration. The glued joints between printed parts have been replaced by fits. The parts fit and the lighting effect works well.
 
 ## Default configuration
 
