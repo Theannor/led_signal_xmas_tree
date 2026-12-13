@@ -23,6 +23,8 @@ LED Christmas tree in OpenSCAD. Design, parts, printing and assembly: see [READM
 - All STLs: `./generator.sh`
 - Single part: `openscad -o out.stl -D 'build_mode="<part>"' build.scad`
 - Preview: `openscad -o preview.png --imgsize=1024,1024 -D 'build_mode="<part>"' build.scad`
+- Preview of `all`: add `--render --backend=manifold`, the plain preview exceeds the CSG normalization limit and stays empty
+- README image: see "Exporting STL files" in README.md
 
 ## Workflow
 - No git push

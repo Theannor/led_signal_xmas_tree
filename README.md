@@ -27,7 +27,7 @@ It is part of the LED signal project:
 ## Materials
 
 - 1 × ESP32 D1 mini
-- 1 × tactile push button 6 × 6 mm, 8 mm high without the pins, THT with 4 pins
+- 1 × tactile push button 6 × 6 mm, 11 mm high without the pins, THT with 4 pins
 - Addressable LED strip, 10 mm wide, 10 mm LED pitch, up to 2 mm high. `N_corners × N_leds` LEDs are required.
 - Filament in brown, green, white for the snow cap, gold for the star and translucent
 - Glue for the LED strips
@@ -50,7 +50,7 @@ It is part of the LED signal project:
 ## Design
 
 - **Pot:** Flower pot with a rim and an internal holder for the ESP32, whose rear corners merge into the pot wall. The USB socket sits in a niche with a vertical back wall, whose ceiling runs out into the pot wall at 45°. A hole in the floor is used to push out the board. The version number is raised on the floor inside, next to the holder, and can be read with the board installed and the lid off. A holder at the top of the wall carries the push button directly below the lid, at the back in the gap between two branches nearest to the USB side (+y). If that gap lies closer than `a_button_usb` to +y, as with an odd `N_corners`, the button moves to `a_button_usb` beside +y, so that its pins stay clear of the material around the USB niche. The holder lies about 13 mm above a corner of the board, insert the board before the button. It is a rib between the two pin rows, as wide as the body, whose underside falls at 45° toward the pot wall, with a stop at its inner end. The holder is open at both sides, so the button can be put on with the wires already soldered to its pins. The stop and the pot wall hold it along the radius, the hole in the lid holds its stem across. The body sits completely below the lid. A key rib on the wall above the lid seat, opposite the button, makes the position of the lid unique.
-- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a 45° countersink at its top carries the cone of the holder. The stem of the push button pokes through a hole near the edge, and the area around it is free of crumbs. The underside of the lid is flat, without overhang, and keeps the button on its holder with `a_button_play` of vertical play without pressing on it. The stem then stands only about 0.2 mm above the top face, because the stem of the 6 × 6 × 8 mm button is only 0.5 mm longer than the lid is thick. A 45° lead-in at the underside of the hole guides the stem when the lid is put on. A notch in the edge receives the key rib of the pot.
+- **Lid:** Sits lowered in the pot, snaps in with noses and has a crumb texture on top as potting soil. A center hole with a notch receives the LED holder, a 45° countersink at its top carries the cone of the holder. The stem of the push button pokes through a hole near the edge, and the area around it is free of crumbs. The underside of the lid is flat, without overhang, and keeps the button on its holder with `a_button_play` of vertical play without pressing on it. The stem of the 6 × 6 × 11 mm button then stands about 3.2 mm above the top face and about 0.2 mm above the rim of the pot. A 45° lead-in at the underside of the hole guides the stem when the lid is put on. A notch in the edge receives the key rib of the pot.
 - **LED holder:** Separate printed part consisting of trunk, cone, key and column. It is inserted through the lid from above and snaps in without glue. A 45° cone at the trunk foot sits flush in the countersink of the lid hole, it carries all forces from above, such as pushing on the tree or changing the tip, and centers the holder. The key sets the rotational position. The trunk reaches `h_stem_below` below the lid, where `N_stem_snap` spring tongues are slit into its wall, each attached to a closed ring at the lower end and free at the top. Their noses have a 45° lead-in below and a flat top face that catches the underside of the lid, so the holder cannot be pulled out. To remove it, press the tongues inward from below. The logo is engraved small in the trunk wall between the two rear tongues, hidden in the pot.
 - **Column:** Regular polygon with 3 to 6 corners, hollow for the wires. Each side face carries an LED strip and has a cable slot below it and a notch above it.
 - **Trunk:** The lower part of the column is round. Its grooves receive the branches, center the tree and carry it. A crush rib in the middle of each groove bottom is squeezed by the inner edge of the branch when the tree is pushed on and holds it without glue. Between the lid and the tree it carries a bark texture of irregular vertical furrows, which is only cut inward, so the outer radius stays the same.
@@ -74,13 +74,19 @@ A single part or a preview:
 
 ```bash
 openscad -o tree.stl -D 'build_mode="tree"' build.scad
-openscad -o preview.png --imgsize=1024,1024 -D 'build_mode="all"' build.scad
+openscad -o preview.png --imgsize=1024,1024 --render --backend=manifold -D 'build_mode="all"' build.scad
 openscad -o section.png --imgsize=1024,1024 -D 'build_mode="section"' build.scad
 ```
 
 The `section` mode shows the assembly cut open in the y-z plane. It is not a printed part and is therefore not exported by `generator.sh`.
 
-The colors of the `all` and `section` views are only visible in the OpenSCAD preview (F5).
+The colors of the `all` and `section` views are visible in the OpenSCAD preview (F5) and in a render with the Manifold backend. The preview of the `all` view exceeds the CSG normalization limit of OpenSCAD and stays empty, so it is rendered with `--render --backend=manifold`.
+
+The README image `images/xmas_tree.png` is created with:
+
+```bash
+openscad -o images/xmas_tree.png --imgsize=1200,1600 --colorscheme=Tomorrow --viewall --autocenter --render --backend=manifold build.scad
+```
 
 ## Key parameters
 
@@ -137,16 +143,17 @@ The photos show the test print. Click a photo to enlarge it.
 
 2. Start with the lid and the LED holder.
 
-   <a href="images/build02.jpg"><img src="images/build02.jpg" width="260" alt="LED holder and lid"></a>
+   **TODO:** Insert image for this step
 
 3. Insert the LED holder through the lid from above, guide the key into the notch and press until the cone rests in the countersink and the noses snap in under the lid. No glue is needed.
 
-   <a href="images/build03.jpg"><img src="images/build03.jpg" width="195" alt="LED holder inserted into the lid"></a>
+   **TODO:** Insert image for this step
 
 4. Prepare the tree and the `N_corners` light channels. Slide each light channel between the legs of the tree from the outside until the ridges on its side walls snap into the grooves of the legs and it stands on the tree floor. No glue is needed.
 
+   **TODO:** Insert image for this step
+
    <a href="images/build05.jpg"><img src="images/build05.jpg" width="260" alt="Tree and light channels"></a>
-   <a href="images/build06.jpg"><img src="images/build06.jpg" width="260" alt="Bottom of a light channel"></a>
 
 5. Prepare `N_corners` LED strips with `N_leds` LEDs each and some wire. Do not glue the strips to the column yet.
 
@@ -167,22 +174,25 @@ The photos show the test print. Click a photo to enlarge it.
 
 9. Solder strip 3 to these wires and continue in the same way with the remaining strips. The connections alternate between the notches at the top and the cable slots at the bottom, so no wire runs the length of the column. Tape the wires coming out under the lid to its underside.
 
-   <a href="images/build13.jpg"><img src="images/build13.jpg" width="195" alt="Wires under the lid"></a>
+   **TODO:** Insert image for this step
 
 10. Glue the strips onto the side faces of the column and hold them with short rubber bands until the glue is dry.
 
     <a href="images/build14.jpg"><img src="images/build14.jpg" width="260" alt="Strips glued to the column and held with rubber bands"></a>
 
-11. Solder the wires coming out under the lid to the ESP32 and press it into the holder in the pot, with the USB socket facing the opening.
+11. Solder two wires to diagonally opposite pins of the push button, the pins of one row are connected inside. Solder on the outside of the pins, so the rib of the holder still fits between the rows. Solder the wires coming out under the lid and the two wires of the button to the ESP32, the button to a GPIO and to GND. Press the ESP32 into the holder in the pot, with the USB socket facing the opening. Insert the board before the button, the holder of the button lies above a corner of the board.
+
+    **TODO:** Insert image for this step
 
     <a href="images/build15.jpg"><img src="images/build15.jpg" width="195" alt="Wires soldered to the ESP32"></a>
-    <a href="images/build16.jpg"><img src="images/build16.jpg" width="195" alt="ESP32 in the holder of the pot"></a>
 
-12. Solder two wires to diagonally opposite pins of the push button, the pins of one row are connected inside. Put the button onto the holder at the top of the pot, pins down, with the rib between the two pin rows and the body against the stop. The rib fills the space between the rows, bend the pins slightly outward if they do not slip over it. Solder on the outside of the pins and lead the wires down beside the rib and solder them to the ESP32, to a GPIO and to GND.
+12. Put the button onto the holder at the top of the pot, pins down, with the rib between the two pin rows and the body against the stop. The rib fills the space between the rows, bend the pins slightly outward if they do not slip over it. Lead the wires down beside the rib.
 
-13. Tuck the wires into the pot and snap the lid in, with its notch on the key rib of the pot, so that the stem of the button pokes through the hole. Be gentle so the solder joints do not break.
+    **TODO:** Insert image for this step
 
-    <a href="images/build17.jpg"><img src="images/build17.jpg" width="195" alt="Lid snapped into the pot"></a>
+13. Tuck the wires into the pot and snap the lid in, with its notch on the key rib of the pot, so that the stem of the button pokes through the hole and stands about 3 mm above the lid. Be gentle so the solder joints do not break.
+
+    **TODO:** Insert image for this step
 
 14. Lower the tree over the column from above until the branches engage the grooves in the trunk. Press it down the last few millimeters until it stands on the bottom of the grooves, the crush ribs hold it. If it jams, check the wires and the strips.
 

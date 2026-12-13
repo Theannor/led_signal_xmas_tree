@@ -66,7 +66,7 @@ a_lid_key_gap = 0.2;    // Clearance of the key rib in the notch of the lid per 
 // Push button: tactile switch 6×6 mm, THT, in a pocket below the lid, the stem pokes through a hole in the lid
 s_button = 6;           // Edge length of the body (see README.md)
 h_button_body = 3.5;    // Height of the body without the stem (see README.md)
-h_button = 8;           // Height from the underside of the body to the top of the stem (see README.md)
+h_button = 11;          // Height from the underside of the body to the top of the stem (see README.md)
 d_button_stem = 3.5;    // Diameter of the round stem (see README.md)
 w_button_pins = 6.5;    // Distance of the two pin rows, across the pocket
 l_button_pins = 4.5;    // Distance of the two pins in a row
@@ -360,7 +360,6 @@ assert(len([for (l = button_pin_room) if (usb_body_top(button_global(l)) >= z_bu
     str("Pins of the push button run into the material around the USB niche, increase a_button_usb, a_button = ", a_button));
 assert(z_button_pin_end > a_wall_thick + h_esp_air + h_esp + h_usb, "Pins of the push button reach down to the ESP32");
 assert(h_button_proud > 0, str("Stem of the push button does not reach above the lid, h_button_proud = ", h_button_proud));
-assert(z_button_top <= h_pot, "Stem of the push button reaches above the pot");
 assert(norm([r_button + x_button_pocket, y_button_pocket]) + a_wall_thin <= r_pot(min(z_button_base, z_pot_rim)),
     "Button pocket cuts through the pot wall, increase a_button_edge");
 assert(w_button_web > 0 && w_button_web <= s_button, "w_button_web must be greater than 0 and at most s_button, the rib must not stick out beside the body");
