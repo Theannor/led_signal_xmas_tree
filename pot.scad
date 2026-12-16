@@ -24,7 +24,11 @@ module pot() {
                 pot_outer();
                 usb_shape(d_usb_plug + 2*a_wall_thick, y_usb_inner, true);
             }
-            esp_holder();
+            // Rear corners of the holder are cut off at the outer side of the pot wall
+            intersection() {
+                pot_outer();
+                esp_holder();
+            }
             version_text();
             button_frame();
             lid_key();
@@ -195,10 +199,11 @@ module esp_nose_tongue(s) {
     mirror([s < 0 ? 1 : 0, 0, 0]) {
         translate([w_esp/2, y_nose_rear, 0])
             cube([a_wall_thin, l_esp_nose + epsilon, z_esp_holder_top]);
-        // Nose: bead stack on the inner side, overhang below 45°
-        for (i = [0:3])
-            translate([w_esp/2, y_nose_rear, z_esp_top + a_esp_clamp/2 + i*a_esp_clamp/2])
-                rotate([-90, 0, 0]) cylinder(d = a_esp_clamp, h = l_esp_nose, $fn = 16);
+        // Nose on the inner side from the top of the board up to the top of the holder, rounded at both ends
+        hull()
+            for (z = [z_esp_top + a_esp_clamp/2, z_esp_holder_top - a_esp_clamp/2])
+                translate([w_esp/2, y_nose_rear, z])
+                    rotate([-90, 0, 0]) cylinder(d = a_esp_clamp, h = l_esp_nose, $fn = 24);
     }
 }
 

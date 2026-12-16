@@ -38,18 +38,18 @@ fn_pot = 96;            // Segments of pot and lid
 a_esp_gap = 0.5;        // Minimum clearance to the inner wall, for the front holder corners and the board, the rear holder corners may reach into the wall
 
 // ESP32 D1 mini
-w_esp = 31.7;           // Width of the board
+w_esp = 31.5;           // Width of the board
 l_esp_min = 38.5;       // Length of the shortest board, the boards of different makers differ
 l_esp_max = 40;         // Length of the longest board
 h_esp = 1.2;            // Thickness of the board
 h_esp_air = 3;          // Air gap below the board
 a_esp_overlap = 2.4;    // Support width of the board, both sides combined
 l_esp_clamp = 5;        // Width of the rear corner pieces of the holder, the spring leaf hangs on one of them
-a_esp_clamp = 0.5;      // Diameter of the bead on the side noses, it protrudes by half of it
+a_esp_clamp = 1;        // Diameter of the rounded side noses, they overlap the board edge by half of it
 l_esp_nose = 6;         // Length of the flexible side tongues with the noses
 a_esp_nose_inset = 1;   // Distance of the free end of the tongues from the rear edge of the shortest board
 a_esp_nose_slot = 0.5;  // Slot around the side tongues
-t_esp_spring = 1;       // Thickness of the spring leaf behind the board
+t_esp_spring = 1.5;     // Thickness of the spring leaf behind the board
 a_esp_preload = 0.4;    // Preload of the spring leaf against the shortest board
 a_esp_spring_gap = 0.4; // Clearance around the spring leaf and in the floor slots
 a_esp_spring_tip = 3;   // Distance of the free end of the spring leaf from the rear corner piece at +x, keeps its floor slot clear of the pot wall
@@ -255,14 +255,19 @@ r_esp_cavity = (r_pot(a_wall_thick) - a_wall_thick)*cos(180/fn_pot);    // Inner
 
 assert(k_pot >= 0 && k_pot < 1, str("Pot wall must be steeper than 45°, k_pot = ", k_pot));
 assert(h_pot_rim >= a_pot_rim + h_lid + h_lid_drop, "h_pot_rim too small for 45° transition and lowered lid seat");
-// The rear corners of the holder may reach into the pot wall, but not through it, and the board itself must stay clear of the wall
-assert(norm([w_esp_holder/2, l_esp_holder - y_usb_inner]) <= r_pot(a_wall_thick)*cos(180/fn_pot),
-    "ESP32 holder reaches through the pot wall, increase d_pot_bottom");
+// The rear corners of the holder may reach into the pot wall and are cut off at its outer side,
+// the root of the spring leaf in the corner piece and the board itself must stay clear of the wall
+assert(norm([x_esp_corner + l_esp_clamp/2, l_esp_holder - y_usb_inner]) <= r_esp_cavity,
+    "Root of the spring leaf reaches into the pot wall, increase d_pot_bottom");
 assert(norm([w_esp/2, l_esp_max - y_usb_inner]) + a_esp_gap <= r_esp_cavity,
     "ESP32 board does not fit into the pot, increase d_pot_bottom");
 assert(l_esp_min <= l_esp_max, "l_esp_min must not be larger than l_esp_max");
 assert(1.5*t_esp_spring*d_spring/pow(l_spring, 2) <= 0.02,
     str("Spring leaf bends too much, strain = ", 1.5*t_esp_spring*d_spring/pow(l_spring, 2), ", decrease t_esp_spring or the length range"));
+assert(a_esp_nose_slot >= a_esp_clamp/2, "Slot behind the side tongues too narrow for the noses to snap over the board, increase a_esp_nose_slot");
+assert(z_esp_top + a_esp_clamp <= z_esp_holder_top, "Side noses do not fit below the top of the holder, decrease a_esp_clamp");
+assert(1.5*a_wall_thin*a_esp_clamp/2/pow(l_esp_nose, 2) <= 0.02,
+    str("Side tongues bend too much, strain = ", 1.5*a_wall_thin*a_esp_clamp/2/pow(l_esp_nose, 2), ", decrease a_esp_clamp or increase l_esp_nose"));
 assert(l_spring >= x_esp_corner, "Bump of the spring leaf too large, decrease the length range of the board or l_esp_clamp");
 assert(norm([x_spring_tip + a_esp_spring_gap, y_spring_slot]) <= r_esp_cavity, "Floor slot of the spring leaf reaches into the pot wall");
 assert(norm([x_nose_slot, y_nose_rear - a_esp_nose_slot]) <= r_esp_cavity, "Floor slot of the side tongues reaches into the pot wall");
