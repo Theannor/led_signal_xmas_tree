@@ -9,8 +9,10 @@ use <fonts/Space_Mono/SpaceMono-Bold.ttf>
 use <fonts/Pathway_Gothic_One/PathwayGothicOne-Regular.ttf>
 
 module pot() {
-    y_press_hole = y_usb_inner - l_esp + d_press_hole/2;
+    y_press_hole = y_usb_inner - l_esp_min + d_press_hole/2;     // below every board
 
+    // The spring leaf and the side tongues come last, they start in floor slots on the build plate
+    union() {
     difference() {
         union() {
             difference() {
@@ -55,6 +57,11 @@ module pot() {
         rotate([0, 0, 180]) mirror([1, 0, 0]) translate([0, -d_pot_bottom/6, -epsilon])
             linear_extrude(height = a_logo_depth + epsilon)
                 text(txt_logo, font = "Space Mono:style=Bold", size = h_logo, valign = "center", halign = "center");
+
+        esp_holder_cut();
+    }
+    esp_spring();
+    for (s = [-1, 1]) esp_nose_tongue(s);
     }
 }
 
@@ -125,30 +132,73 @@ module version_text() {
             text(txt_version_print, font = "Pathway Gothic One:style=Regular", size = h_version, valign = "center", halign = "center");
 }
 
-// Holder for the board, the USB edge rests against the inner wall of the niche
+// Holder for the board, the USB edge rests against the inner wall of the niche.
+// The pocket has room for the longest board, the spring leaf pushes every board forward,
+// the noses on the side tongues hold it down.
 module esp_holder() {
-    h = h_esp_air + h_esp + h_usb/2;
+    h = z_esp_holder_top - a_wall_thick;
     l = l_esp_holder;
 
     translate([0, y_usb_inner - l/2 + epsilon, a_wall_thick + h/2 - epsilon])
     difference() {
-        union() {
-            difference() {
-                cube([w_esp_holder, l, h], center = true);
-                // Space below the board
-                translate([0, a_wall_thick/2 + epsilon, 0])
-                    cube([w_esp - a_esp_overlap, l_esp, h + epsilon], center = true);
-                // Space for the board and above it
-                translate([0, a_wall_thick/2 + epsilon, h - h_usb/2 - h_esp])
-                    cube([w_esp, l_esp, h + epsilon], center = true);
-            }
-            // Clamp for the board
-            for (i = [0:3])
-                translate([0, -l_esp/2 + a_wall_thick/2, h/2 - h_usb/2 + a_esp_clamp/2 + i*a_esp_clamp/2])
-                    rotate([0, 90, 0]) cylinder(d = a_esp_clamp, h = w_esp, center = true);
+        cube([w_esp_holder, l, h], center = true);
+        // Space below the board
+        translate([0, (l - l_esp_max)/2 + epsilon, 0])
+            cube([w_esp - a_esp_overlap, l_esp_max, h + epsilon], center = true);
+        // Space for the board and above it
+        translate([0, (l - l_esp_max)/2 + epsilon, h - h_usb/2 - h_esp])
+            cube([w_esp, l_esp_max, h + epsilon], center = true);
+        // Remove the center section, only the side rails and the rear corner pieces remain
+        cube([2*x_esp_corner, l + epsilon, h + epsilon], center = true);
+    }
+}
+
+// Cuts in holder and floor, so that the spring leaf and the side tongues can move
+module esp_holder_cut() {
+    // Side tongues: the rail around them, without the support below the board, and the floor below them
+    for (s = [-1, 1]) mirror([s < 0 ? 1 : 0, 0, 0]) {
+        translate([(w_esp - a_esp_overlap)/2 - epsilon, y_nose_rear - a_esp_nose_slot, a_wall_thick - epsilon])
+            cube([x_nose_slot - (w_esp - a_esp_overlap)/2 + epsilon, y_nose_front - y_nose_rear + a_esp_nose_slot,
+                z_esp_holder_top - a_wall_thick + 2*epsilon]);
+        translate([w_esp/2 - a_esp_spring_gap, y_nose_rear - a_esp_nose_slot, -epsilon])
+            cube([x_nose_slot - w_esp/2 + a_esp_spring_gap, y_nose_front - y_nose_rear + a_esp_nose_slot, a_wall_thick + 2*epsilon]);
+    }
+    // Spring leaf: floor slot along the leaf and its way backward, and below the bump
+    translate([-x_esp_corner, y_spring_slot, -epsilon])
+        cube([x_spring_tip + a_esp_spring_gap + x_esp_corner, y_spring_front + a_esp_spring_gap - y_spring_slot, a_wall_thick + 2*epsilon]);
+    translate([x_spring_tip - 2*r_spring_bump - a_esp_spring_gap, y_spring_slot, -epsilon])
+        cube([2*r_spring_bump + 2*a_esp_spring_gap, y_spring_front + r_spring_bump + a_esp_spring_gap - y_spring_slot, a_wall_thick + 2*epsilon]);
+}
+
+// Spring leaf behind the board, from the build plate up to the top of the holder
+module esp_spring() {
+    h = z_esp_holder_top;
+    // Leaf, reaches into the rear corner piece at -x
+    translate([-x_esp_corner - l_esp_clamp/2, y_spring_front - t_esp_spring, 0])
+        cube([x_spring_tip + x_esp_corner + l_esp_clamp/2, t_esp_spring, h]);
+    // Bump at the free end, full height at the board, below it narrows at 45°
+    intersection() {
+        translate([x_spring_tip - r_spring_bump, y_spring_front - t_esp_spring/2, 0]) union() {
+            translate([0, 0, z_spring_bump]) cylinder(r = r_spring_bump, h = h - z_spring_bump, $fn = 48);
+            z_cone = max(0, z_spring_bump - r_spring_bump);
+            translate([0, 0, z_cone]) cylinder(r1 = r_spring_bump - (z_spring_bump - z_cone), r2 = r_spring_bump,
+                h = z_spring_bump - z_cone + epsilon, $fn = 48);
+            cylinder(r = t_esp_spring/2, h = h);
         }
-        // Remove the center section, only the corner pieces remain
-        cube([w_esp - 2*l_esp_clamp, l + epsilon, h + epsilon], center = true);
+        translate([x_spring_tip - 2*r_spring_bump, y_spring_front - t_esp_spring, 0])
+            cube([2*r_spring_bump, r_spring_bump + t_esp_spring, h]);
+    }
+}
+
+// Side tongue at +x (s = 1) or -x (s = -1), fixed at its front end, with the nose for the board at the top
+module esp_nose_tongue(s) {
+    mirror([s < 0 ? 1 : 0, 0, 0]) {
+        translate([w_esp/2, y_nose_rear, 0])
+            cube([a_wall_thin, l_esp_nose + epsilon, z_esp_holder_top]);
+        // Nose: bead stack on the inner side, overhang below 45°
+        for (i = [0:3])
+            translate([w_esp/2, y_nose_rear, z_esp_top + a_esp_clamp/2 + i*a_esp_clamp/2])
+                rotate([-90, 0, 0]) cylinder(d = a_esp_clamp, h = l_esp_nose, $fn = 16);
     }
 }
 

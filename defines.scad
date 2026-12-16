@@ -39,12 +39,20 @@ a_esp_gap = 0.5;        // Minimum clearance to the inner wall, for the front ho
 
 // ESP32 D1 mini
 w_esp = 31.7;           // Width of the board
-l_esp = 39.5;           // Length of the board
+l_esp_min = 38.5;       // Length of the shortest board, the boards of different makers differ
+l_esp_max = 40;         // Length of the longest board
 h_esp = 1.2;            // Thickness of the board
 h_esp_air = 3;          // Air gap below the board
-a_esp_overlap = 1.4;    // Support width of the board, both sides combined
-l_esp_clamp = 5;        // Length of the holder pieces at the corners
-a_esp_clamp = 0.5;      // Protrusion of the clamp
+a_esp_overlap = 2.4;    // Support width of the board, both sides combined
+l_esp_clamp = 5;        // Width of the rear corner pieces of the holder, the spring leaf hangs on one of them
+a_esp_clamp = 0.5;      // Diameter of the bead on the side noses, it protrudes by half of it
+l_esp_nose = 6;         // Length of the flexible side tongues with the noses
+a_esp_nose_inset = 1;   // Distance of the free end of the tongues from the rear edge of the shortest board
+a_esp_nose_slot = 0.5;  // Slot around the side tongues
+t_esp_spring = 1;       // Thickness of the spring leaf behind the board
+a_esp_preload = 0.4;    // Preload of the spring leaf against the shortest board
+a_esp_spring_gap = 0.4; // Clearance around the spring leaf and in the floor slots
+a_esp_spring_tip = 3;   // Distance of the free end of the spring leaf from the rear corner piece at +x, keeps its floor slot clear of the pot wall
 
 // USB socket
 w_usb = 9.4;            // Width of the opening
@@ -213,21 +221,48 @@ z_lid_seat = h_pot - h_lid - h_lid_drop;    // Height of the lid seat in the pot
 // Position of ESP32 and USB: board as close as possible to the pot wall
 r_esp_free = r_pot(a_wall_thick) - a_wall_thick - a_esp_gap;    // usable radius at the floor
 w_esp_holder = w_esp + 2*a_wall_thick;      // Outer width of the holder
-l_esp_holder = l_esp + a_wall_thick;        // Outer length of the holder
+l_esp_holder = l_esp_max + a_esp_spring_gap + t_esp_spring;    // Outer length of the holder, the rear wall carries only the spring leaf
 y_usb_inner = sqrt(max(0, pow(r_esp_free, 2) - pow(w_esp_holder/2, 2)));    // Stop for the board
 y_usb_face = y_usb_inner + a_usb_wall;      // vertical back wall of the USB niche
-z_usb = a_wall_thick + h_esp_air + h_esp + h_usb/2;     // Center of the USB socket
+z_esp_top = a_wall_thick + h_esp_air + h_esp;   // Top side of the board
+z_esp_holder_top = z_esp_top + h_usb/2;     // Top of the holder
+z_usb = z_esp_top + h_usb/2;                // Center of the USB socket
 z_usb_niche_top = z_usb + d_usb_plug/2;     // Top edge of the niche at the back wall
 z_usb_chamfer = (r_pot_bottom - y_usb_face + z_usb_niche_top) / (1 - k_pot);    // End of the 45° chamfer
 z_usb_body_lid = z_usb_niche_top + a_wall_thick + r_pot_seat - y_usb_inner;     // Top of the material around the niche at the edge of the lid seat
+
+// Spring leaf: cantilever along x behind the board, hanging on the rear corner piece at -x, with a bump at its free end
+// that pushes the board against the USB wall. Like the side tongues it starts on the build plate in a slot through the floor.
+y_esp_rear = y_usb_inner - l_esp_max;       // Rear end of the pocket, room for the longest board
+x_esp_corner = w_esp/2 - l_esp_clamp;       // Inner side of the rear corner pieces
+y_spring_front = y_esp_rear - a_esp_spring_gap;     // Front side of the leaf
+x_spring_tip = x_esp_corner - a_esp_spring_tip;     // Free end of the leaf
+r_spring_bump = l_esp_max - l_esp_min + a_esp_preload + a_esp_spring_gap;   // Radius of the bump, also its protrusion
+d_spring = r_spring_bump;                   // Largest bending at the bump, with the longest board plus the clearance
+l_spring = x_spring_tip - r_spring_bump + x_esp_corner;     // Lever from the corner piece to the bump
+y_spring_slot = y_spring_front - t_esp_spring - d_spring - a_esp_spring_gap;    // Rear end of the floor slot
+z_spring_bump = z_esp_top - h_esp - 0.5;   // Lower end of the full bump, below it narrows at 45°, room for parts below the board
+// Side tongues: thin walls with a nose at the top, free at their rear end, they hold the board down at any length
+y_nose_rear = y_usb_inner - l_esp_min + a_esp_nose_inset;   // Free end of the tongues
+y_nose_front = y_nose_rear + l_esp_nose;    // Fixed end of the tongues
+x_nose_slot = w_esp/2 + a_wall_thin + a_esp_nose_slot;  // Outer side of the slot behind the tongues
+r_esp_cavity = (r_pot(a_wall_thick) - a_wall_thick)*cos(180/fn_pot);    // Inner radius of the pot at the floor
 
 assert(k_pot >= 0 && k_pot < 1, str("Pot wall must be steeper than 45°, k_pot = ", k_pot));
 assert(h_pot_rim >= a_pot_rim + h_lid + h_lid_drop, "h_pot_rim too small for 45° transition and lowered lid seat");
 // The rear corners of the holder may reach into the pot wall, but not through it, and the board itself must stay clear of the wall
 assert(norm([w_esp_holder/2, l_esp_holder - y_usb_inner]) <= r_pot(a_wall_thick)*cos(180/fn_pot),
     "ESP32 holder reaches through the pot wall, increase d_pot_bottom");
-assert(norm([w_esp/2, l_esp - y_usb_inner]) + a_esp_gap <= (r_pot(a_wall_thick) - a_wall_thick)*cos(180/fn_pot),
+assert(norm([w_esp/2, l_esp_max - y_usb_inner]) + a_esp_gap <= r_esp_cavity,
     "ESP32 board does not fit into the pot, increase d_pot_bottom");
+assert(l_esp_min <= l_esp_max, "l_esp_min must not be larger than l_esp_max");
+assert(1.5*t_esp_spring*d_spring/pow(l_spring, 2) <= 0.02,
+    str("Spring leaf bends too much, strain = ", 1.5*t_esp_spring*d_spring/pow(l_spring, 2), ", decrease t_esp_spring or the length range"));
+assert(l_spring >= x_esp_corner, "Bump of the spring leaf too large, decrease the length range of the board or l_esp_clamp");
+assert(norm([x_spring_tip + a_esp_spring_gap, y_spring_slot]) <= r_esp_cavity, "Floor slot of the spring leaf reaches into the pot wall");
+assert(norm([x_nose_slot, y_nose_rear - a_esp_nose_slot]) <= r_esp_cavity, "Floor slot of the side tongues reaches into the pot wall");
+assert(y_nose_rear - a_esp_nose_slot >= y_esp_rear, "Side tongues reach behind the pocket, decrease a_esp_nose_inset");
+assert(x_nose_slot < w_esp_holder/2, "Slot behind the side tongues cuts through the holder wall, decrease a_wall_thin or a_esp_nose_slot");
 assert(y_usb_face < r_pot(z_usb), "USB back wall lies outside the pot wall");
 assert(z_usb_chamfer < z_pot_rim, str("45° chamfer ends at z = ", z_usb_chamfer, ", above the rim at z = ", z_pot_rim));
 assert(z_usb_body_lid <= z_lid_seat, str("USB niche reaches into the lid, increase h_pot, z_usb_body_lid = ", z_usb_body_lid, ", lid seat at z = ", z_lid_seat));
