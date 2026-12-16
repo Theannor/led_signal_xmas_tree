@@ -88,6 +88,7 @@ a_button_gap = 0.2;     // Clearance of the body in the pocket per side
 w_button_web = 6;       // Width of the rib below the body that carries the button, between the pin rows, the pins may be bent slightly outward (see README.md)
 a_button_solder = 1;    // Room for solder joint and wire around each pin, soldered on the outside of the pin rows
 c_button_hole = 0.5;    // 45° lead-in at the underside of the hole in the lid, guides the stem when the lid is put on
+t_button_stop = 2;      // Thickness of the stop at the inner end of the button holder, thinner stops break off
 a_button_edge = 0.5;    // Distance of the button pocket from the lid edge, in addition to a_wall_thin, moves the button inward
 a_button_hole_gap = 0.3;    // Clearance of the stem in the hole of the lid per side
 a_button_play = 0.3;    // Vertical play of the button between its holder and the underside of the lid, the lid must not press on it (see README.md)
@@ -371,7 +372,7 @@ d_button = [for (i = [0 : N_corners - 1]) if (button_keys[i] == min(button_keys)
 a_button = 90 + (abs(d_button) >= a_button_usb ? d_button : d_button < 0 ? -a_button_usb : a_button_usb);  // Direction of the button
 x_button_pocket = s_button/2 + a_button_gap;    // Half size of the pocket along the radius
 y_button_pocket = (w_button_pins + t_button_pin)/2 + a_button_gap;  // Half width of the button with its pins, plus clearance
-x_button_frame = x_button_pocket + a_wall_thin; // Inner edge of the stop, from the center of the button
+x_button_frame = x_button_pocket + t_button_stop; // Inner edge of the stop, from the center of the button
 x_button_edge = x_button_pocket + a_button_edge;   // Half size of the pocket plus its distance from the lid edge
 r_button = sqrt(pow(d_lid/2 - c_pot - a_wall_thin, 2) - pow(x_button_edge, 2)) - x_button_edge;  // Center of the button, the pocket stays inside the flat underside of the lid
 r_button_hole = d_button_stem/2 + a_button_hole_gap;   // Radius of the hole in the lid
