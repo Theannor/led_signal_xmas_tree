@@ -15,6 +15,7 @@ module lid() {
             cylinder(d1 = d_lid - 2*c_pot, d2 = d_lid, h = c_pot, $fn = fn_pot);
             translate([0, 0, c_pot]) cylinder(d = d_lid, h = h_lid - c_pot, $fn = fn_pot);
             soil();
+            lid_ribs();
         }
 
         // Center hole for the trunk
@@ -49,6 +50,22 @@ module lid() {
             translate([0, s*d_lid/2, h_lid/2])
                 rotate([0, 90, 0]) cylinder(d = d_lid_nose, h = l_lid_nose + 2*a_lid_nose_gap, center = true);
     }
+}
+
+// Vertical crush ribs on the edge of the lid, squeezed by the pot wall, they center the lid without play,
+// so both snap-fit noses engage fully. The 45° lead-in at the lower end continues the bottom chamfer of the lid.
+module lid_ribs() {
+    x_face = d_lid/2;                           // Edge of the lid, distance from the axis
+
+    module rib_profile(x) {
+        polygon([[x - w_lid_rib/2, -w_lid_rib/2], [x, 0], [x - w_lid_rib/2, w_lid_rib/2]]);
+    }
+
+    for (i = [0 : N_lid_rib - 1])
+        rotate(lid_rib_angle(i)) hull() {
+            linear_extrude(height = epsilon) rib_profile(x_face - c_pot);
+            translate([0, 0, z_lid_rib]) linear_extrude(height = h_lid - z_lid_rib) rib_profile(x_face + a_lid_gap + d_lid_rib);
+        }
 }
 
 // Crumbs as truncated cones with 45° flanks, print without overhang

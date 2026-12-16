@@ -70,6 +70,10 @@ h_lid_drop = 3;         // Drop of the lid's top face below the top edge of the 
 w_lid_key = 3;          // Width of the key rib on the pot wall, makes the position of the lid unique
 d_lid_key = 1.2;        // Protrusion of the key rib beyond the lid seat
 a_lid_key_gap = 0.2;    // Clearance of the key rib in the notch of the lid per side
+N_lid_rib = 6;          // Number of crush ribs on the edge of the lid, they center it in the pot without play (see README.md)
+a_lid_rib = 45;         // Angle of the first crush rib from +x, the others follow evenly, clear of the snap-fit noses at ±y and of the key rib (see README.md)
+d_lid_rib = 0.2;        // Overlap of the crush ribs with the pot wall (see README.md)
+w_lid_rib = 1.2;        // Base width of the crush ribs (see README.md)
 
 // Push button: tactile switch 6×6 mm, THT, in a pocket below the lid, the stem pokes through a hole in the lid
 s_button = 6;           // Edge length of the body (see README.md)
@@ -400,6 +404,19 @@ assert(norm([r_button + x_button_pocket, y_button_pocket]) + a_wall_thin <= r_po
 assert(w_button_web > 0 && w_button_web <= s_button, "w_button_web must be greater than 0 and at most s_button, the rib must not stick out beside the body");
 assert(c_button_hole < h_lid/2, "c_button_hole must be smaller than half the lid thickness");
 assert(d_lid_key > a_lid_gap + a_lid_key_gap, "d_lid_key too small, the key rib does not reach the lid");
+
+// Crush ribs on the edge of the lid
+function lid_rib_angle(i) = a_lid_rib + i*360/N_lid_rib;
+function angle_dist(a, b) = abs(wrap180(a - b));
+a_lid_rib_half = (w_lid_rib/2 + a_wall_thin)/r_pot_seat*180/PI;     // Half angle of a rib plus a margin of a_wall_thin
+a_lid_nose_half = (l_lid_nose/2 + a_lid_nose_gap)/r_pot_seat*180/PI;  // Half angle of a groove for the snap-fit noses
+a_lid_key_half = (w_lid_key/2 + a_lid_key_gap)/r_pot_seat*180/PI;     // Half angle of the notch for the key rib
+z_lid_rib = c_pot + a_lid_gap + d_lid_rib;  // Upper end of the 45° lead-in, which continues the bottom chamfer of the lid
+assert(z_lid_rib < h_lid/2, "Lead-in of the crush ribs reaches the snap-fit grooves, decrease d_lid_rib or a_lid_gap");
+assert(len([for (i = [0 : N_lid_rib - 1], a = [90, 270]) if (angle_dist(lid_rib_angle(i), a) < a_lid_rib_half + a_lid_nose_half) i]) == 0,
+    "Crush ribs of the lid run into the grooves of the snap-fit noses, change a_lid_rib or N_lid_rib");
+assert(len([for (i = [0 : N_lid_rib - 1]) if (angle_dist(lid_rib_angle(i), a_lid_key) < a_lid_rib_half + a_lid_key_half) i]) == 0,
+    str("Crush ribs of the lid run into the notch for the key rib, change a_lid_rib or N_lid_rib, a_lid_key = ", a_lid_key));
 
 // Logo
 y_logo_lid = (r_lid_hole + d_lid/2 - c_pot) / 2;   // Midway between center hole and chamfer
