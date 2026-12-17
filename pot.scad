@@ -212,9 +212,10 @@ module button_place() {
     rotate(a_button) translate([r_button, 0, 0]) children();
 }
 
-// Holder of the push button below the lid, open at both sides, so the button can be put on with the wires soldered on
+// Holder of the push button below the lid, open at the top, so the button can be put on with the wires soldered on
 // A rib between the pin rows carries the body, its underside falls at 45° toward the pot wall
 // A stop at its inner end and the pot wall hold the button along the radius, the hole in the lid holds its stem across
+// A guide on each side, the same bracket without the stop, leads pins and wires down and limits the wobble of the button
 module button_frame() {
     x_out = r_pot_rim - r_button;
     z_in = z_button_base - a_wall_thick;    // Underside at the inner end
@@ -222,15 +223,26 @@ module button_frame() {
 
     intersection() {
         pot_outer();
-        button_place() rotate([90, 0, 0]) linear_extrude(height = w_button_web, center = true)
-            polygon([
-                [-x_button_frame, z_in],
-                [-x_button_frame, z_lid_seat],
-                [-x_button_pocket, z_lid_seat],
-                [-x_button_pocket, z_button_base],
-                [x_out, z_button_base],
-                [x_out, z_out]
-            ]);
+        button_place() rotate([90, 0, 0]) {
+            linear_extrude(height = w_button_web, center = true)
+                polygon([
+                    [-x_button_frame, z_in],
+                    [-x_button_frame, z_lid_seat],
+                    [-x_button_pocket, z_lid_seat],
+                    [-x_button_pocket, z_button_base],
+                    [x_out, z_button_base],
+                    [x_out, z_out]
+                ]);
+            for (s = [-1, 1])
+                translate([0, 0, s*(w_button_web/2 + a_button_guide + t_button_guide/2)])
+                    linear_extrude(height = t_button_guide, center = true)
+                        polygon([
+                            [-x_button_frame, z_in],
+                            [-x_button_frame, z_button_base],
+                            [x_out, z_button_base],
+                            [x_out, z_out]
+                        ]);
+        }
     }
 }
 

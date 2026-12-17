@@ -89,6 +89,8 @@ w_button_web = 6;       // Width of the rib below the body that carries the butt
 a_button_solder = 1;    // Room for solder joint and wire around each pin, soldered on the outside of the pin rows
 c_button_hole = 0.5;    // 45° lead-in at the underside of the hole in the lid, guides the stem when the lid is put on
 t_button_stop = 2;      // Thickness of the stop at the inner end of the button holder, thinner stops break off
+a_button_guide = 1.5;   // Gap between the rib and the guide on each side of it, for the pins and their wires
+t_button_guide = 2;     // Thickness of the guides beside the rib
 a_button_edge = 0.5;    // Distance of the button pocket from the lid edge, in addition to a_wall_thin, moves the button inward
 a_button_hole_gap = 0.3;    // Clearance of the stem in the hole of the lid per side
 a_button_play = 0.3;    // Vertical play of the button between its holder and the underside of the lid, the lid must not press on it (see README.md)
@@ -408,6 +410,7 @@ assert(h_button_proud > 0, str("Stem of the push button does not reach above the
 assert(norm([r_button + x_button_pocket, y_button_pocket]) + a_wall_thin <= r_pot(min(z_button_base, z_pot_rim)),
     "Button pocket cuts through the pot wall, increase a_button_edge");
 assert(w_button_web > 0 && w_button_web <= s_button, "w_button_web must be greater than 0 and at most s_button, the rib must not stick out beside the body");
+assert(w_button_web/2 + a_button_guide >= y_button_pocket, "a_button_guide too small, the pins do not fit between the rib and its guides");
 assert(c_button_hole < h_lid/2, "c_button_hole must be smaller than half the lid thickness");
 assert(d_lid_key > a_lid_gap + a_lid_key_gap, "d_lid_key too small, the key rib does not reach the lid");
 
