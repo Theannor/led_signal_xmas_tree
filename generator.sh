@@ -7,11 +7,12 @@
 set -euo pipefail
 
 TARGET_DIR="$(realpath -m "${1:-$(dirname "${BASH_SOURCE[0]}")/stl}")"
-PARTS=(pot lid stem tree light_channel snowcap snowcap_hole star)
+PARTS=(pot_d1_mini pot_s3_mini lid stem tree light_channel snowcap snowcap_hole star)
 
 # Readable part names for the output
 declare -A NAMES=(
-    [pot]="Flower pot"
+    [pot_d1_mini]="Pot D1 mini"
+    [pot_s3_mini]="Pot S3 mini"
     [lid]="Lid"
     [stem]="LED holder"
     [tree]="Tree"

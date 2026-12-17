@@ -27,7 +27,7 @@ a_strip_gap = 0.3;      // Clearance between LED strip and tree when sliding it 
 a_wall_thick = 2;       // normal walls
 a_wall_thin = 0.8;      // thin walls
 
-// Flower pot for ESP32 D1 mini
+// Flower pot for ESP32 D1 mini or ESP32-S3 Super Mini
 d_pot_bottom = 57;      // Outer diameter at the bottom (see README.md)
 d_pot_top = 67;         // Largest outer diameter, at the rim (see README.md)
 h_pot = 35;             // Total height (see README.md)
@@ -37,22 +37,37 @@ c_pot = 0.6;            // Chamfer at top and bottom
 fn_pot = 96;            // Segments of pot and lid
 a_esp_gap = 0.5;        // Minimum clearance to the inner wall, for the front holder corners and the board, the rear holder corners may reach into the wall
 
+// ESP32 board in the pot: d1_mini (part pot_d1_mini) or s3_mini (part pot_s3_mini), set automatically for the parts,
+// set by hand for the all and section views (see README.md)
+esp_board = build_mode == "pot_s3_mini" ? "s3_mini" : "d1_mini";
+
 // ESP32 D1 mini
-w_esp = 31.5;           // Width of the board
-l_esp_min = 38.5;       // Length of the shortest board, the boards of different makers differ
-l_esp_max = 40;         // Length of the longest board
-h_esp = 1.2;            // Thickness of the board
+w_esp_d1 = 31.5;        // Width of the board
+l_esp_min_d1 = 38.5;    // Length of the shortest board, the boards of different makers differ
+l_esp_max_d1 = 40;      // Length of the longest board
+h_esp_d1 = 1.2;         // Thickness of the board
+l_esp_clamp_d1 = 5;     // Width of the rear corner pieces of the holder, the spring leaf hangs on one of them
+t_esp_spring_d1 = 1.5;  // Thickness of the spring leaf behind the board
+a_esp_spring_tip_d1 = 3;    // Distance of the free end of the spring leaf from the rear corner piece at +x, keeps its floor slot clear of the pot wall
+
+// ESP32-S3 Super Mini, USB-C flush with the front edge, on top of the board
+w_esp_s3 = 18.2;        // Width of the board
+l_esp_min_s3 = 23.2;    // Length of the shortest board
+l_esp_max_s3 = 23.7;    // Length of the longest board
+h_esp_s3 = 1.0;         // Thickness of the board
+l_esp_clamp_s3 = 3;     // Width of the rear corner pieces of the holder, the spring leaf hangs on one of them
+t_esp_spring_s3 = 1.0;  // Thickness of the spring leaf behind the board
+a_esp_spring_tip_s3 = 1;    // Distance of the free end of the spring leaf from the rear corner piece at +x
+
+// Holder, the same for both boards
 h_esp_air = 3;          // Air gap below the board
 a_esp_overlap = 2.4;    // Support width of the board, both sides combined
-l_esp_clamp = 5;        // Width of the rear corner pieces of the holder, the spring leaf hangs on one of them
 a_esp_clamp = 1;        // Diameter of the rounded side noses, they overlap the board edge by half of it
 l_esp_nose = 6;         // Length of the flexible side tongues with the noses
 a_esp_nose_inset = 1;   // Distance of the free end of the tongues from the rear edge of the shortest board
 a_esp_nose_slot = 0.5;  // Slot around the side tongues
-t_esp_spring = 1.5;     // Thickness of the spring leaf behind the board
 a_esp_preload = 0.4;    // Preload of the spring leaf against the shortest board
 a_esp_spring_gap = 0.4; // Clearance around the spring leaf and in the floor slots
-a_esp_spring_tip = 3;   // Distance of the free end of the spring leaf from the rear corner piece at +x, keeps its floor slot clear of the pot wall
 
 // USB socket
 w_usb = 9.4;            // Width of the opening
@@ -224,6 +239,17 @@ function r_pot(z) = r_pot_bottom + k_pot*z;         // Outer radius of the cone
 r_pot_seat = r_pot_rim - a_wall_thick;      // Radius of the lid seat
 d_lid = 2*(r_pot_seat - a_lid_gap);         // Diameter of the lid
 z_lid_seat = h_pot - h_lid - h_lid_drop;    // Height of the lid seat in the pot
+
+// Values of the selected board
+esp_s3 = esp_board == "s3_mini";
+w_esp = esp_s3 ? w_esp_s3 : w_esp_d1;
+l_esp_min = esp_s3 ? l_esp_min_s3 : l_esp_min_d1;
+l_esp_max = esp_s3 ? l_esp_max_s3 : l_esp_max_d1;
+h_esp = esp_s3 ? h_esp_s3 : h_esp_d1;
+l_esp_clamp = esp_s3 ? l_esp_clamp_s3 : l_esp_clamp_d1;
+t_esp_spring = esp_s3 ? t_esp_spring_s3 : t_esp_spring_d1;
+a_esp_spring_tip = esp_s3 ? a_esp_spring_tip_s3 : a_esp_spring_tip_d1;
+assert(esp_board == "d1_mini" || esp_board == "s3_mini", str("esp_board must be d1_mini or s3_mini, is ", esp_board));
 
 // Position of ESP32 and USB: board as close as possible to the pot wall
 r_esp_free = r_pot(a_wall_thick) - a_wall_thick - a_esp_gap;    // usable radius at the floor

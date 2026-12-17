@@ -11,14 +11,14 @@ set -uo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")" || exit 1
 
-PARTS=(pot lid stem tree light_channel snowcap snowcap_hole star)
+PARTS=(pot_d1_mini pot_s3_mini lid stem tree light_channel snowcap snowcap_hole star)
 # Parts only shown in the assembly views, not printed
 NON_PRINTED=(button)
 VIEWS=(all section)
 CORNERS=(3 4 5 6)
 TIERS=(3 4 5)
 # Parts whose shape depends on N_corners only, and on N_corners and N_tiers
-CORNER_PARTS=(pot lid stem)
+CORNER_PARTS=(pot_d1_mini pot_s3_mini lid stem)
 GRID_PARTS=(tree light_channel snowcap snowcap_hole star)
 
 COMPARE=0
@@ -133,9 +133,9 @@ job_part() {  # result part defines...
     rm -f "$log" "$stl"
 }
 
-job_view() {  # result view
-    local result="$1" stl="${1%.result}.stl" log="${1%.result}.log"
-    if ! openscad -o "$stl" --export-format asciistl -D "build_mode=\"$2\"" build.scad > "$log" 2>&1; then
+job_view() {  # result view defines...
+    local result="$1" view="$2" stl="${1%.result}.stl" log="${1%.result}.log"; shift 2
+    if ! openscad -o "$stl" --export-format asciistl -D "build_mode=\"$view\"" "$@" build.scad > "$log" 2>&1; then
         printf 'fail\tOpenSCAD failed: %s\n' "$(first_problem "$log")" > "$result"
     elif grep -qE 'ERROR|WARNING' "$log"; then
         printf 'fail\t%s\n' "$(first_problem "$log")" > "$result"
@@ -215,7 +215,7 @@ run_queue() {
 
 # Wrappers with the result file as first argument, as appended by run_queue
 wrap_part() { local part="$1" result="${*: -1}"; local defs=("${@:2:$#-2}"); job_part "$result" "$part" "${defs[@]+"${defs[@]}"}"; }
-wrap_view() { job_view "$2" "$1"; }
+wrap_view() { local result="${*: -1}"; job_view "$result" "${@:1:$#-1}"; }
 wrap_reject() { local result="${*: -1}"; job_reject "$result" "${@:1:$#-1}"; }
 wrap_compare() { job_compare "$2" "$1"; }
 
@@ -260,9 +260,9 @@ expected=$(sorted "${PARTS[@]}")
 same_list "Parts in generator.sh" "$expected" \
     "$(sorted "$(sed -nE 's/^PARTS=\((.*)\)/\1/p' generator.sh)")"
 same_list "build_mode branches" "$(sorted "${PARTS[@]}" "${VIEWS[@]}")" \
-    "$(sorted "$(grep -oE 'build_mode == "[a-z_]+"' build.scad | cut -d'"' -f2 | tr '\n' ' ')")"
+    "$(sorted "$(grep -oE 'build_mode == "[a-z0-9_]+"' build.scad | cut -d'"' -f2 | tr '\n' ' ')")"
 same_list "Parts in assembly()" "$(sorted "${PARTS[@]}" "${NON_PRINTED[@]}")" \
-    "$(sorted "$(sed -n '/^assembly_parts = \[/,/^\];/p' build.scad | grep -oE '\["[a-z_]+"' | cut -d'"' -f2 | tr '\n' ' ')")"
+    "$(sorted "$(sed -n '/^assembly_parts = \[/,/^\];/p' build.scad | grep -oE '\["[a-z0-9_]+"' | cut -d'"' -f2 | tr '\n' ' ')")"
 
 version_number=$(sed -nE 's/^txt_version = "([^"]*)";.*/\1/p' defines.scad)
 if [[ "$version_number" =~ ^20[0-9]{2}\.[1-9][0-9]*$ ]]; then
@@ -282,6 +282,7 @@ run_queue
 section "Assembly views"
 for view in "${VIEWS[@]}"; do
     queue "$view" wrap_view "$view"
+    queue "$view esp_board=s3_mini" wrap_view "$view" -D 'esp_board="s3_mini"'
 done
 run_queue
 
@@ -303,15 +304,16 @@ run_queue
 
 # ---------------------------------------------------------------------------
 section "Invalid values are rejected"
-queue "N_corners=2" wrap_reject -D 'build_mode="pot"' -D N_corners=2
-queue "N_corners=7" wrap_reject -D 'build_mode="pot"' -D N_corners=7
-queue "N_tiers=2" wrap_reject -D 'build_mode="pot"' -D N_tiers=2
-queue "N_tiers=6" wrap_reject -D 'build_mode="pot"' -D N_tiers=6
-queue "h_pot=33" wrap_reject -D 'build_mode="pot"' -D h_pot=33
-queue "d_pot_bottom=56" wrap_reject -D 'build_mode="pot"' -D d_pot_bottom=56
-queue "h_trunk=5" wrap_reject -D 'build_mode="pot"' -D h_trunk=5
-queue "a_button_usb=10" wrap_reject -D 'build_mode="pot"' -D N_corners=3 -D a_button_usb=10
-queue "txt_version too long" wrap_reject -D 'build_mode="pot"' -D 'txt_version="2026.1000"'
+queue "N_corners=2" wrap_reject -D 'build_mode="pot_d1_mini"' -D N_corners=2
+queue "N_corners=7" wrap_reject -D 'build_mode="pot_d1_mini"' -D N_corners=7
+queue "N_tiers=2" wrap_reject -D 'build_mode="pot_d1_mini"' -D N_tiers=2
+queue "N_tiers=6" wrap_reject -D 'build_mode="pot_d1_mini"' -D N_tiers=6
+queue "h_pot=33" wrap_reject -D 'build_mode="pot_d1_mini"' -D h_pot=33
+queue "d_pot_bottom=56" wrap_reject -D 'build_mode="pot_d1_mini"' -D d_pot_bottom=56
+queue "h_trunk=5" wrap_reject -D 'build_mode="pot_d1_mini"' -D h_trunk=5
+queue "a_button_usb=10" wrap_reject -D 'build_mode="pot_d1_mini"' -D N_corners=3 -D a_button_usb=10
+queue "txt_version too long" wrap_reject -D 'build_mode="pot_d1_mini"' -D 'txt_version="2026.1000"'
+queue "esp_board unknown" wrap_reject -D 'build_mode="all"' -D 'esp_board="c3_mini"'
 queue "unknown build_mode" wrap_reject -D 'build_mode="does_not_exist"'
 run_queue
 
