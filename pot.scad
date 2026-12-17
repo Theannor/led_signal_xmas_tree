@@ -9,8 +9,6 @@ use <fonts/Space_Mono/SpaceMono-Bold.ttf>
 use <fonts/Pathway_Gothic_One/PathwayGothicOne-Regular.ttf>
 
 module pot() {
-    y_press_hole = y_usb_inner - l_esp_min + d_press_hole/2;     // below every board
-
     // The spring leaf and the side tongues come last, they start in floor slots on the build plate
     union() {
     difference() {
@@ -57,8 +55,8 @@ module pot() {
             cylinder(d1 = d_press_hole + 2*c_pot, d2 = d_press_hole, h = c_pot);
         }
 
-        // Logo on the underside
-        rotate([0, 0, 180]) mirror([1, 0, 0]) translate([0, -d_pot_bottom/6, -epsilon])
+        // Logo on the underside, on the side away from the floor slots
+        rotate([0, 0, 180]) mirror([1, 0, 0]) translate([0, -y_logo_pot, -epsilon])
             linear_extrude(height = a_logo_depth + epsilon)
                 text(txt_logo, font = "Space Mono:style=Bold", size = h_logo, valign = "center", halign = "center");
 

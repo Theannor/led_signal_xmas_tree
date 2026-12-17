@@ -190,6 +190,7 @@ a_star_gap = 0.5;       // Smallest distance between star and snow (see README.m
 txt_logo = "{kd}";      // Logo text
 h_logo = 12;            // Font size
 a_logo_depth = 0.6;     // Engraving depth in the floor
+a_logo_slot = 1;        // Smallest distance of the logo on the pot floor from the floor slots of the ESP32 holder
 h_logo_lid = 8;         // Font size on the underside of the lid
 h_logo_tree = 6;        // Font size on the underside of the tree floor, below the front branch (see README.md)
 h_logo_stem = 3;        // Font size on the trunk below the lid, between two spring tongues (see README.md)
@@ -280,6 +281,15 @@ y_nose_rear = y_usb_inner - l_esp_min + a_esp_nose_inset;   // Free end of the t
 y_nose_front = y_nose_rear + l_esp_nose;    // Fixed end of the tongues
 x_nose_slot = w_esp/2 + a_wall_thin + a_esp_nose_slot;  // Outer side of the slot behind the tongues
 r_esp_cavity = (r_pot(a_wall_thick) - a_wall_thick)*cos(180/fn_pot);    // Inner radius of the pot at the floor
+y_press_hole = y_usb_inner - l_esp_min + d_press_hole/2;     // Push-out hole, below every board
+// Logo on the underside of the pot: on the side away from the floor slots and the push-out hole,
+// at least d_pot_bottom/6 from the center, and at least a_logo_slot away from the slots
+y_floor_cut_min = min(y_spring_slot, y_press_hole - d_press_hole/2 - c_pot);   // Extent of slots and hole along y
+y_floor_cut_max = max(y_nose_front, y_press_hole + d_press_hole/2 + c_pot);
+h_logo_half = k_logo_height*h_logo/2;
+y_logo_pot = y_floor_cut_min + y_floor_cut_max < 0
+    ? max(d_pot_bottom/6, y_floor_cut_max + a_logo_slot + h_logo_half)
+    : min(-d_pot_bottom/6, y_floor_cut_min - a_logo_slot - h_logo_half);
 
 assert(k_pot >= 0 && k_pot < 1, str("Pot wall must be steeper than 45°, k_pot = ", k_pot));
 assert(h_pot_rim >= a_pot_rim + h_lid + h_lid_drop, "h_pot_rim too small for 45° transition and lowered lid seat");
@@ -300,6 +310,8 @@ assert(l_spring >= x_esp_corner, "Bump of the spring leaf too large, decrease th
 assert(norm([x_spring_tip + a_esp_spring_gap, y_spring_slot]) <= r_esp_cavity, "Floor slot of the spring leaf reaches into the pot wall");
 assert(norm([x_nose_slot, y_nose_rear - a_esp_nose_slot]) <= r_esp_cavity, "Floor slot of the side tongues reaches into the pot wall");
 assert(y_nose_rear - a_esp_nose_slot >= y_esp_rear, "Side tongues reach behind the pocket, decrease a_esp_nose_inset");
+assert(norm([k_logo_length*h_logo/2, abs(y_logo_pot) + h_logo_half]) <= r_pot_bottom - c_pot,
+    str("Logo does not fit on the pot floor beside the floor slots, decrease h_logo, y_logo_pot = ", y_logo_pot));
 assert(x_nose_slot < w_esp_holder/2, "Slot behind the side tongues cuts through the holder wall, decrease a_wall_thin or a_esp_nose_slot");
 assert(y_usb_face < r_pot(z_usb), "USB back wall lies outside the pot wall");
 assert(z_usb_chamfer < z_pot_rim, str("45° chamfer ends at z = ", z_usb_chamfer, ", above the rim at z = ", z_pot_rim));
