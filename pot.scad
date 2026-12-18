@@ -30,6 +30,7 @@ module pot() {
             version_text();
             button_frame();
             lid_key();
+            pot_ribs();
 
             // Snap-fit noses for the lid
             for (s = [-1, 1])
@@ -248,6 +249,22 @@ module button_frame() {
 module lid_key() {
     rotate(a_lid_key) translate([r_pot_seat - d_lid_key, -w_lid_key/2, z_lid_seat - epsilon])
         cube([d_lid_key + a_wall_thin, w_lid_key, h_lid + epsilon]);
+}
+
+// Vertical crush ribs on the pot wall at the lid seat, they squeeze the edge of the lid and center it without play,
+// also lids without crush ribs. They stand on the seat, the 45° lead-in at their upper end ends flush with the top face of the lid.
+module pot_ribs() {
+    x_tip = r_pot_seat - a_lid_gap - d_lid_rib;  // Inner edge of the ribs, d_lid_rib inside the edge of the lid
+
+    module rib_profile(x) {
+        polygon([[x + w_lid_rib/2, -w_lid_rib/2], [x, 0], [x + w_lid_rib/2, w_lid_rib/2]]);
+    }
+
+    for (i = [0 : N_pot_rib - 1])
+        rotate(pot_rib_angle(i)) hull() {
+            translate([0, 0, z_lid_seat - epsilon]) linear_extrude(height = z_pot_rib - z_lid_seat + epsilon) rib_profile(x_tip);
+            translate([0, 0, z_lid_seat + h_lid - epsilon]) linear_extrude(height = epsilon) rib_profile(r_pot_seat);
+        }
 }
 
 // Placeholder of the push button for the assembly view, not printed

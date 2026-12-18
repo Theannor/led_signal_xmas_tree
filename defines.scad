@@ -89,6 +89,8 @@ N_lid_rib = 6;          // Number of crush ribs on the edge of the lid, they cen
 a_lid_rib = 45;         // Angle of the first crush rib from +x, the others follow evenly, clear of the snap-fit noses at ±y and of the key rib (see README.md)
 d_lid_rib = 0.2;        // Overlap of the crush ribs with the pot wall (see README.md)
 w_lid_rib = 1.2;        // Base width of the crush ribs (see README.md)
+N_pot_rib = 6;          // Number of crush ribs on the pot wall at the lid seat, they also center lids without ribs (see README.md)
+a_pot_rib = 67.5;       // Angle of the first crush rib on the pot wall from +x, the others follow evenly, clear of the snap-fit noses, the key rib and the ribs of the lid (see README.md)
 
 // Push button: tactile switch 6×6 mm, THT, in a pocket below the lid, the stem pokes through a hole in the lid
 s_button = 6;           // Edge length of the body (see README.md)
@@ -464,6 +466,16 @@ assert(len([for (i = [0 : N_lid_rib - 1], a = [90, 270]) if (angle_dist(lid_rib_
     "Crush ribs of the lid run into the grooves of the snap-fit noses, change a_lid_rib or N_lid_rib");
 assert(len([for (i = [0 : N_lid_rib - 1]) if (angle_dist(lid_rib_angle(i), a_lid_key) < a_lid_rib_half + a_lid_key_half) i]) == 0,
     str("Crush ribs of the lid run into the notch for the key rib, change a_lid_rib or N_lid_rib, a_lid_key = ", a_lid_key));
+
+// Crush ribs on the pot wall at the lid seat, same profile and overlap as those of the lid, offset from them
+function pot_rib_angle(i) = a_pot_rib + i*360/N_pot_rib;
+z_pot_rib = z_lid_seat + h_lid - a_lid_gap - d_lid_rib;   // Lower end of the 45° lead-in at the top of the ribs
+assert(len([for (i = [0 : N_pot_rib - 1], a = [90, 270]) if (angle_dist(pot_rib_angle(i), a) < a_lid_rib_half + a_lid_nose_half) i]) == 0,
+    "Crush ribs of the pot run into the snap-fit noses, change a_pot_rib or N_pot_rib");
+assert(len([for (i = [0 : N_pot_rib - 1]) if (angle_dist(pot_rib_angle(i), a_lid_key) < a_lid_rib_half + a_lid_key_half) i]) == 0,
+    str("Crush ribs of the pot run into the key rib, change a_pot_rib or N_pot_rib, a_lid_key = ", a_lid_key));
+assert(len([for (i = [0 : N_pot_rib - 1], j = [0 : N_lid_rib - 1]) if (angle_dist(pot_rib_angle(i), lid_rib_angle(j)) < 2*a_lid_rib_half) i]) == 0,
+    "Crush ribs of the pot meet the crush ribs of the lid, change a_pot_rib or N_pot_rib");
 
 // Logo
 y_logo_lid = (r_lid_hole + d_lid/2 - c_pot) / 2;   // Midway between center hole and chamfer
