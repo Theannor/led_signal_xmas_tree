@@ -11,7 +11,7 @@ It is part of the LED signal project:
 
 ![Rendered model of the LED Christmas tree with the star on the pot](images/xmas_tree.png)
 
-> **Status:** Release 2026.2 has been test-printed and assembled in the default configuration. The glued joints between printed parts have been replaced by fits. The parts fit and the lighting effect works well.
+> **Status:** Release 2026.3 has been test-printed and assembled in the default configuration with the ESP32 D1 mini (`pot_d1_mini`). The lid is centered by crush ribs, the ESP32 holder and the push button holder hold their parts without play, and everything fits. The variant `pot_s3_mini` has not been test-printed yet.
 
 ## Default configuration
 
